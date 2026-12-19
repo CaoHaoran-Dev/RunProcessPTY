@@ -230,7 +230,7 @@ final class PersistentShell {
         var environment = ProcessInfo.processInfo.environment
         environment["TERM"] = "xterm-256color"
         environment["COLORTERM"] = "truecolor"
-        if environment["LANG"]?.isEmpty ?? true { environment["LANG"] = "en_US.UTF-8" }
+        Self.ensureUTF8Locale(&environment)
         task.environment = environment
 
         self.process = task
@@ -627,4 +627,16 @@ final class PersistentShell {
         esac
     done
     """
+
+    /// PTY 文本输入输出按 UTF-8 处理；系统未配置 UTF-8 locale 时补一个默认值。
+    private static func ensureUTF8Locale(_ environment: inout [String: String]) {
+        let localeKeys = ["LC_ALL", "LC_CTYPE", "LANG"]
+        let hasUTF8 = localeKeys.contains { key in
+            let value = (environment[key] ?? "").lowercased()
+            return value.contains("utf-8") || value.contains("utf8")
+        }
+        if !hasUTF8 {
+            environment["LANG"] = "en_US.UTF-8"
+        }
+    }
 }

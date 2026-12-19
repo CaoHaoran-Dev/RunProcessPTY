@@ -80,7 +80,7 @@ nonisolated final class PTYCommandRunner: @unchecked Sendable {
         var environment = ProcessInfo.processInfo.environment
         environment["TERM"] = "xterm-256color"
         environment["COLORTERM"] = "truecolor"
-        if environment["LANG"]?.isEmpty ?? true { environment["LANG"] = "en_US.UTF-8" }
+        Self.ensureUTF8Locale(&environment)
         task.environment = environment
 
         let masterHandle = FileHandle(fileDescriptor: masterFD, closeOnDealloc: true)
@@ -133,6 +133,17 @@ nonisolated final class PTYCommandRunner: @unchecked Sendable {
         guard !extraPath.isEmpty else { return command }
         let escaped = extraPath.replacingOccurrences(of: "'", with: "'\\''")
         return "export PATH=\"$PATH:'\(escaped)'\"; \(command)"
+    }
+
+    private static func ensureUTF8Locale(_ environment: inout [String: String]) {
+        let localeKeys = ["LC_ALL", "LC_CTYPE", "LANG"]
+        let hasUTF8 = localeKeys.contains { key in
+            let value = (environment[key] ?? "").lowercased()
+            return value.contains("utf-8") || value.contains("utf8")
+        }
+        if !hasUTF8 {
+            environment["LANG"] = "en_US.UTF-8"
+        }
     }
 }
 

@@ -57,6 +57,7 @@ struct TerminalView: NSViewRepresentable {
             }
         }
         textView.setAttributed(viewModel.terminalAttributed)
+        textView.setCursorCell(viewModel.terminalCursorPosition)
 
         viewModel.terminalFocusHandler = { [weak textView] in
             textView?.focusInWindow()
@@ -91,10 +92,19 @@ final class TerminalTextView: NSTextView {
 
     private var lastCols = 0
     private var lastRows = 0
+    private var cursorCell: (row: Int, col: Int) = (0, 0)
+    private var markedTextString = ""
+    private var markedTextSelectedRange = NSRange(location: 0, length: 0)
     private let terminalFont = NSFont.monospacedSystemFont(ofSize: 13, weight: .regular)
 
+    private static let specialKeyCodes: Set<UInt16> = [
+        36, 76, 48, 51, 53, 114, 117,
+        123, 124, 125, 126, 115, 119, 116, 121,
+        122, 120, 99, 118, 96, 97, 98, 100, 101, 109, 103, 111
+    ]
+
     func configure() {
-        isEditable = false
+        isEditable = true
         isSelectable = false
         isRichText = true
         drawsBackground = false
@@ -136,6 +146,20 @@ final class TerminalTextView: NSTextView {
         window?.makeFirstResponder(self)
     }
 
+    override func drawInsertionPoint(in rect: NSRect, color: NSColor, turnedOn flag: Bool) {
+        // 终端光标由 TerminalEmulator 渲染，不让 NSTextView 额外绘制系统插入点。
+    }
+
+    func setCursorCell(_ position: (row: Int, col: Int)) {
+        if cursorCell.row != position.row || cursorCell.col != position.col {
+            cursorCell = position
+            if hasMarkedText() {
+                needsDisplay = true
+                inputContext?.invalidateCharacterCoordinates()
+            }
+        }
+    }
+
     override func viewDidChangeEffectiveAppearance() {
         super.viewDidChangeEffectiveAppearance()
         onAppearanceChange?()
@@ -170,11 +194,157 @@ final class TerminalTextView: NSTextView {
             super.keyDown(with: event)
             return
         }
+        if hasMarkedText() {
+            interpretKeyEvents([event])
+            return
+        }
+        if isTextInputEvent(event) {
+            interpretKeyEvents([event])
+            return
+        }
         if let data = onKeyEvent?(event) ?? TerminalKeyEncoder.encode(event) {
             onKey?(data)
         } else {
             super.keyDown(with: event)
         }
+    }
+
+    private func isTextInputEvent(_ event: NSEvent) -> Bool {
+        let modifiers = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+        if modifiers.contains(.control) || modifiers.contains(.option) || modifiers.contains(.command) {
+            return false
+        }
+        if Self.specialKeyCodes.contains(event.keyCode) { return false }
+        return true
+    }
+
+    // MARK: - IME / 多语言输入
+
+    private static func stringValue(_ value: Any) -> String {
+        if let string = value as? String { return string }
+        if let attributed = value as? NSAttributedString { return attributed.string }
+        return ""
+    }
+
+    override func insertText(_ string: Any, replacementRange: NSRange) {
+        let text = Self.stringValue(string)
+        clearMarkedText()
+        guard !text.isEmpty else { return }
+        let normalized = text
+            .replacingOccurrences(of: "\r\n", with: "\r")
+            .replacingOccurrences(of: "\n", with: "\r")
+        onKey?(Data(normalized.utf8))
+    }
+
+    override func setMarkedText(_ string: Any, selectedRange: NSRange, replacementRange: NSRange) {
+        markedTextString = Self.stringValue(string)
+        markedTextSelectedRange = selectedRange
+        needsDisplay = true
+        if markedTextString.isEmpty {
+            clearMarkedText()
+        } else {
+            inputContext?.invalidateCharacterCoordinates()
+        }
+    }
+
+    override func unmarkText() {
+        clearMarkedText()
+    }
+
+    override func hasMarkedText() -> Bool {
+        !markedTextString.isEmpty
+    }
+
+    override func markedRange() -> NSRange {
+        if hasMarkedText() {
+            return NSRange(location: 0, length: markedTextString.utf16.count)
+        }
+        return NSRange(location: NSNotFound, length: 0)
+    }
+
+    override func selectedRange() -> NSRange {
+        if hasMarkedText() { return markedTextSelectedRange }
+        return NSRange(location: 0, length: 0)
+    }
+
+    override func attributedSubstring(forProposedRange range: NSRange,
+                                      actualRange: NSRangePointer?) -> NSAttributedString? {
+        actualRange?.pointee = NSRange(location: 0, length: 0)
+        return nil
+    }
+
+    override func validAttributesForMarkedText() -> [NSAttributedString.Key] {
+        [.underlineStyle, .foregroundColor, .backgroundColor]
+    }
+
+    override func firstRect(forCharacterRange range: NSRange,
+                            actualRange: NSRangePointer?) -> NSRect {
+        actualRange?.pointee = range
+        guard let window else { return .zero }
+        let rect = cellRect(row: cursorCell.row, col: cursorCell.col)
+        return window.convertToScreen(convert(rect, to: nil))
+    }
+
+    override func characterIndex(for point: NSPoint) -> Int { 0 }
+
+    override func doCommand(by selector: Selector) {
+        if selector == #selector(NSResponder.cancelOperation(_:)) {
+            if hasMarkedText() {
+                clearMarkedText()
+            } else {
+                onKey?(Data([0x1B]))
+            }
+            return
+        }
+        if selector == #selector(NSResponder.deleteBackward(_:)) {
+            if hasMarkedText() {
+                if !markedTextString.isEmpty {
+                    markedTextString.removeLast()
+                    markedTextSelectedRange = NSRange(location: 0, length: markedTextString.utf16.count)
+                    needsDisplay = true
+                    inputContext?.invalidateCharacterCoordinates()
+                }
+            } else {
+                onKey?(Data([0x7F]))
+            }
+            return
+        }
+        if selector == #selector(NSResponder.insertNewline(_:)) && !hasMarkedText() {
+            onKey?(Data([0x0D]))
+        }
+    }
+
+    private func clearMarkedText() {
+        guard !markedTextString.isEmpty else { return }
+        markedTextString = ""
+        markedTextSelectedRange = NSRange(location: 0, length: 0)
+        needsDisplay = true
+        inputContext?.invalidateCharacterCoordinates()
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        super.draw(dirtyRect)
+        guard !markedTextString.isEmpty else { return }
+        let widthInCells = max(1, markedTextString.count)
+        let rect = cellRect(row: cursorCell.row, col: cursorCell.col, widthInCells: widthInCells)
+        let attributes: [NSAttributedString.Key: Any] = [
+            .font: terminalFont,
+            .foregroundColor: NSColor.labelColor,
+            .backgroundColor: NSColor.selectedTextBackgroundColor.withAlphaComponent(0.35),
+            .underlineStyle: NSUnderlineStyle.single.rawValue
+        ]
+        NSAttributedString(string: markedTextString, attributes: attributes)
+            .draw(with: rect, options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine])
+    }
+
+    private func cellRect(row: Int, col: Int, widthInCells: Int = 1) -> NSRect {
+        let inset = textContainerInset
+        let charWidth = max(1, ("M" as NSString).size(withAttributes: [.font: terminalFont]).width)
+        let lineHeight = max(1, ceil(terminalFont.ascender - terminalFont.descender + terminalFont.leading))
+        let x = inset.width + CGFloat(col) * charWidth
+        let yTop = inset.height + CGFloat(row) * lineHeight
+        let y = isFlipped ? yTop : bounds.height - yTop - lineHeight
+        return NSRect(x: x, y: y, width: charWidth * CGFloat(widthInCells), height: lineHeight)
     }
 
     func setAttributed(_ attributed: NSAttributedString) {

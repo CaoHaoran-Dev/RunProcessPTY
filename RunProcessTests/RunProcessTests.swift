@@ -326,6 +326,15 @@ final class TerminalEmulatorTests: XCTestCase {
         XCTAssertTrue(graphicsText.contains("┘"))
     }
 
+    func testUTF8SplitAcrossChunks() {
+        let terminal = TerminalEmulator(cols: 10, rows: 2)
+        terminal.feed(Data([0xE4, 0xBD]))
+        terminal.feed(Data([0xA0]))
+        XCTAssertTrue(terminal.render().string.contains("你"))
+        terminal.feed(Data("好".utf8))
+        XCTAssertTrue(terminal.render().string.contains("好"))
+    }
+
     func testInsertModeAndTabStops() {
         let terminal = TerminalEmulator(cols: 16, rows: 2)
         terminal.feed(Data("abc\r\u{1B}[4h\u{1B}[1;1HX\u{1B}[4l".utf8))

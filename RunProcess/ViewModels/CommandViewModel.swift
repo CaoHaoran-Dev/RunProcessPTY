@@ -405,6 +405,10 @@ class CommandViewModel: ObservableObject {
         )
     }
 
+    var terminalCursorPosition: (row: Int, col: Int) {
+        terminalEmulator.cursorPosition
+    }
+
     func pasteTerminalText(_ text: String) {
         guard isTerminalActive, !text.isEmpty else { return }
         let normalized = text

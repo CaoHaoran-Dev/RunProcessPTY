@@ -77,6 +77,10 @@ final class TerminalEmulator {
     private(set) var mouseReportingEnabled = false
     var responseHandler: ((Data) -> Void)?
 
+    var cursorPosition: (row: Int, col: Int) {
+        (cursorRow, cursorCol)
+    }
+
     // Alternate screen (nano / vim / less)
     private var altActive = false
     private var mainGrid: [[TerminalCell]]?
