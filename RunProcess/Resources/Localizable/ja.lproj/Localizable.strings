@@ -129,6 +129,13 @@
 "settings.section.language" = "言語";
 "settings.language.hint" = "RunProcess PTY の言語を変更するには:\nシステム設定 → 一般 → 言語と地域 → アプリケーション";
 
+"settings.pty.header" = "PTY";
+"settings.pty.enabled" = "PTY モード";
+"settings.pty.hint" = "ローカルコマンドを疑似端末（PTY）で実行し、TTY に依存するコマンドや端末出力を利用できるようにします。セッションモードが有効な場合はそちらが優先されます。";
+"settings.pty.interaction" = "PTY 間インタラクション";
+"settings.pty.interaction.hint" = "PTY 間のリモートインタラクション用の実験的なスイッチです。現在は設定を保存するだけで、既存のリモート接続には影響しません。";
+
+
 /* ========== Settings — Shortcut ========== */
 "shortcut.toggle.window.label" = "ウィンドウの表示 / 非表示";
 

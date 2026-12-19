@@ -129,6 +129,13 @@
 "settings.section.language" = "Idioma";
 "settings.language.hint" = "Para usar otro idioma en RunProcess PTY:\nAjustes del Sistema → General → Idioma y región → Aplicaciones";
 
+"settings.pty.header" = "PTY";
+"settings.pty.enabled" = "Modo PTY";
+"settings.pty.hint" = "Ejecuta comandos locales en un pseudoterminal (PTY) para que funcionen los comandos que requieren TTY y la salida de terminal. El modo sesión tiene prioridad si está activado.";
+"settings.pty.interaction" = "Interacción PTY-PTY";
+"settings.pty.interaction.hint" = "Interruptor experimental reservado para la interacción remota PTY-PTY. Por ahora solo se guarda y no cambia las conexiones remotas existentes.";
+
+
 /* ========== Settings — Shortcut ========== */
 "shortcut.toggle.window.label" = "Mostrar/ocultar ventana";
 

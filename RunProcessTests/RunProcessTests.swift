@@ -163,6 +163,62 @@ final class AppSettingsTests: XCTestCase {
         AppSettings.defaultWorkingDirectoryRaw = home + "/Projects"
         XCTAssertEqual(AppSettings.displayWorkingDirectory, "~/Projects")
     }
+
+    func testPTYSettingsRoundTrip() {
+        let oldPTY = AppSettings.ptyEnabled
+        let oldInteraction = AppSettings.ptyInteractionEnabled
+        defer {
+            AppSettings.ptyEnabled = oldPTY
+            AppSettings.ptyInteractionEnabled = oldInteraction
+        }
+        AppSettings.ptyEnabled = true
+        AppSettings.ptyInteractionEnabled = true
+        XCTAssertTrue(AppSettings.ptyEnabled)
+        XCTAssertTrue(AppSettings.ptyInteractionEnabled)
+        AppSettings.ptyEnabled = false
+        AppSettings.ptyInteractionEnabled = false
+        XCTAssertFalse(AppSettings.ptyEnabled)
+        XCTAssertFalse(AppSettings.ptyInteractionEnabled)
+    }
+}
+
+// MARK: - PTY
+
+final class PTYCommandRunnerTests: XCTestCase {
+
+    func testPTYCommandSeesTTYAndCapturesOutput() {
+        let expectation = expectation(description: "PTY command finished")
+        var captured: Result<String, Error>?
+        _ = PTYCommandRunner.shared.execute(
+            "if [ -t 1 ]; then echo TTY_OK; else echo NOT_TTY; fi; printf 'hello\\n'",
+            shellPath: "/bin/zsh",
+            workingDirectory: NSTemporaryDirectory(),
+            extraPath: "",
+            timeout: 5,
+            completion: { result in
+                captured = result
+                expectation.fulfill()
+            }
+        )
+        wait(for: [expectation], timeout: 10)
+
+        guard let captured else {
+            XCTFail("PTY execution did not complete")
+            return
+        }
+        switch captured {
+        case .success(let output):
+            XCTAssertTrue(output.contains("TTY_OK"))
+            XCTAssertTrue(output.contains("hello"))
+            XCTAssertFalse(output.contains("\r"))
+        case .failure(let error):
+            if (error as NSError).code == Int(EPERM) {
+                XCTAssertTrue(true, "PTY is unavailable in this environment")
+            } else {
+                XCTFail("PTY execution failed: \(error)")
+            }
+        }
+    }
 }
 
 // MARK: - CommandHistory

@@ -230,7 +230,8 @@ class CommandViewModel: ObservableObject {
         }
         let isWorkflow = false
 
-        if !processedCommand.contains("\n") && CommandPreprocessor.isInteractive(processedCommand) {
+        let usesPTY = AppSettings.ptyEnabled && !usesSessionMode
+        if !usesPTY && !processedCommand.contains("\n") && CommandPreprocessor.isInteractive(processedCommand) {
             isRunning = false
             canCancel = false
             outputText = NSLocalizedString("error.interactive.command", comment: "")

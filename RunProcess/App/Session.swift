@@ -36,6 +36,10 @@ final class Session {
     private var activeRemoteExecutor: RemoteExecutor?
     private let remoteExecutorLock = NSLock()
 
+    /// 本地 PTY 执行句柄，用于取消当前 PTY 命令。
+    private var activePTYExecution: PTYCommandRunner.Execution?
+    private let activePTYLock = NSLock()
+
     var onClose: (() -> Void)?
     var onBecomeKey: (() -> Void)?
 
@@ -143,6 +147,12 @@ final class Session {
         }
         activeTask = nil
         activeTaskLock.unlock()
+        let pty: PTYCommandRunner.Execution? = activePTYLock.withLock {
+            let execution = activePTYExecution
+            activePTYExecution = nil
+            return execution
+        }
+        if let pty { PTYCommandRunner.shared.cancel(pty) }
     }
 
     // MARK: - Frame Calculation (Multi-Display Support)
@@ -319,9 +329,37 @@ final class Session {
                 case .failure(let e): completion(.failure(e))
                 }
             }
+        } else if AppSettings.ptyEnabled {
+            executeWithPTY(command, timeout: 10.0, onOutput: onOutput, completion: completion)
         } else {
             executeWithSelectedShell(command, timeout: 10.0, completion: completion)
         }
+    }
+
+    private func executeWithPTY(_ command: String,
+                                timeout: TimeInterval,
+                                onOutput: ((String) -> Void)?,
+                                completion: @escaping (Result<String, Error>) -> Void) {
+        let extraPath: String
+        if AppSettings.isZshShell && AppSettings.customPathEnabled {
+            extraPath = PathStore.shared.customPathString()
+        } else {
+            extraPath = ""
+        }
+
+        let execution = PTYCommandRunner.shared.execute(
+            command,
+            shellPath: AppSettings.resolvedShellPath,
+            workingDirectory: AppSettings.resolvedWorkingDirectory,
+            extraPath: extraPath,
+            timeout: timeout,
+            onOutput: onOutput,
+            completion: { [weak self] result in
+                self?.activePTYLock.withLock { self?.activePTYExecution = nil }
+                DispatchQueue.main.async { completion(result) }
+            }
+        )
+        activePTYLock.withLock { activePTYExecution = execution }
     }
 
     private func executeWithSelectedShell(_ command: String, timeout: TimeInterval,
@@ -456,6 +494,14 @@ final class Session {
         if let task = task, task.isRunning {
             Self.killProcessGroup(task)
         }
+
+        // 1.5 PTY：取消本窗口当前 PTY 命令。
+        let pty: PTYCommandRunner.Execution? = activePTYLock.withLock {
+            let execution = activePTYExecution
+            activePTYExecution = nil
+            return execution
+        }
+        if let pty { PTYCommandRunner.shared.cancel(pty) }
 
         // 2. sudo：只取消本窗口自己的那一次执行。
         sudoAuth.cancel()

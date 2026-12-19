@@ -129,6 +129,13 @@
 "settings.section.language" = "Sprache";
 "settings.language.hint" = "So verwenden Sie eine andere Sprache für RunProcess PTY:\nSystemeinstellungen → Allgemein → Sprache & Region → Programme";
 
+"settings.pty.header" = "PTY";
+"settings.pty.enabled" = "PTY-Modus";
+"settings.pty.hint" = "Führt lokale Befehle in einem Pseudo-Terminal (PTY) aus, damit TTY-abhängige Befehle und Terminalausgaben funktionieren. Der Sitzungsmodus hat Vorrang, wenn er aktiviert ist.";
+"settings.pty.interaction" = "PTY-zu-PTY-Interaktion";
+"settings.pty.interaction.hint" = "Experimenteller Schalter für die spätere PTY-zu-PTY-Interaktion. Er wird vorerst nur gespeichert und ändert bestehende Remote-Verbindungen nicht.";
+
+
 /* ========== Settings — Shortcut ========== */
 "shortcut.toggle.window.label" = "Fenster ein-/ausblenden";
 

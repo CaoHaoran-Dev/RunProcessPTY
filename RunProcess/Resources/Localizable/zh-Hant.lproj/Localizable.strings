@@ -129,6 +129,13 @@
 "settings.section.language" = "語言";
 "settings.language.hint" = "若要單獨為 RunProcess PTY 設定語言：\n系統設定 → 一般 → 語言與地區 → 應用程式";
 
+"settings.pty.header" = "PTY";
+"settings.pty.enabled" = "PTY 模式";
+"settings.pty.hint" = "在偽終端（PTY）中執行本機命令，讓依賴 TTY 的命令和終端輸出正常運作。工作階段模式開啟時優先生效。";
+"settings.pty.interaction" = "PTY 與 PTY 互動";
+"settings.pty.interaction.hint" = "實驗性的 PTY 與 PTY 遠端互動開關；目前僅儲存設定，不影響原有遠端連線。";
+
+
 /* ========== Settings — Shortcut ========== */
 "shortcut.toggle.window.label" = "顯示 / 隱藏視窗";
 
