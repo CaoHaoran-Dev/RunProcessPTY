@@ -217,6 +217,8 @@
 "settings.aliases.field.name" = "짧은 이름";
 "settings.aliases.field.expansion" = "확장 결과";
 "settings.aliases.editor.hint" = "짧은 이름에는 공백을 포함할 수 없습니다. 입력 필드에 입력하면 실행 전에 확장 결과로 바뀝니다.";
+"settings.aliases.keepAliasOnExecute" = "실행 시 별칭을 펼치지 않고 표시";
+"settings.aliases.keepAliasOnExecute.hint" = "확장된 명령은 실행되지만 입력창과 기록에는 별칭 이름이 유지됩니다.";
 "settings.aliases.error.empty" = "비워 둘 수 없습니다.";
 "settings.aliases.error.space" = "짧은 이름에는 공백을 포함할 수 없습니다.";
 "settings.aliases.error.duplicate" = "같은 이름의 별칭이 이미 있습니다.";

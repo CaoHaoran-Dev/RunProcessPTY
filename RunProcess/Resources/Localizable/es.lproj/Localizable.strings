@@ -217,6 +217,8 @@
 "settings.aliases.field.name" = "Nombre corto";
 "settings.aliases.field.expansion" = "Se expande a";
 "settings.aliases.editor.hint" = "El nombre corto no puede contener espacios. Al escribirlo en el campo de entrada, se sustituye por la expansión antes de la ejecución.";
+"settings.aliases.keepAliasOnExecute" = "Mantener el alias sin expandir al ejecutar";
+"settings.aliases.keepAliasOnExecute.hint" = "El comando expandido se ejecuta, pero el campo de entrada y el historial conservan el nombre del alias.";
 "settings.aliases.error.empty" = "No puede estar vacío.";
 "settings.aliases.error.space" = "El nombre corto no puede contener espacios.";
 "settings.aliases.error.duplicate" = "Ya existe un alias con este nombre.";

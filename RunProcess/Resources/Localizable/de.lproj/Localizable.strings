@@ -217,6 +217,8 @@
 "settings.aliases.field.name" = "Kurzname";
 "settings.aliases.field.expansion" = "Wird ersetzt durch";
 "settings.aliases.editor.hint" = "Der Kurzname darf keine Leerzeichen enthalten. Wenn Sie ihn im Eingabefeld eingeben, wird er vor der Ausführung durch den vollständigen Befehl ersetzt.";
+"settings.aliases.keepAliasOnExecute" = "Alias beim Ausführen nicht aufklappen";
+"settings.aliases.keepAliasOnExecute.hint" = "Der aufgeklappte Befehl wird ausgeführt, aber Eingabefeld und Verlauf behalten den Alias-Namen.";
 "settings.aliases.error.empty" = "Darf nicht leer sein.";
 "settings.aliases.error.space" = "Der Kurzname darf keine Leerzeichen enthalten.";
 "settings.aliases.error.duplicate" = "Ein Alias mit diesem Namen existiert bereits.";

@@ -217,6 +217,8 @@
 "settings.aliases.field.name" = "短名称";
 "settings.aliases.field.expansion" = "展开为";
 "settings.aliases.editor.hint" = "短名称不能包含空格。在输入框输入它时，执行前会被替换成展开内容。";
+"settings.aliases.keepAliasOnExecute" = "执行时显示不展开";
+"settings.aliases.keepAliasOnExecute.hint" = "仍会执行展开后的命令，但输入框和历史保留别名。";
 "settings.aliases.error.empty" = "不能为空。";
 "settings.aliases.error.space" = "短名称不能包含空格。";
 "settings.aliases.error.duplicate" = "已存在同名的别名。";

@@ -217,6 +217,8 @@
 "settings.aliases.field.name" = "短縮名";
 "settings.aliases.field.expansion" = "展開後";
 "settings.aliases.editor.hint" = "短縮名にスペースは使用できません。入力欄で短縮名を入力すると、実行前に展開後の文字列に置き換えられます。";
+"settings.aliases.keepAliasOnExecute" = "実行時はエイリアス名を展開せずに表示";
+"settings.aliases.keepAliasOnExecute.hint" = "展開されたコマンドは実行されますが、入力欄と履歴にはエイリアス名が残ります。";
 "settings.aliases.error.empty" = "空にはできません。";
 "settings.aliases.error.space" = "短縮名にスペースは使用できません。";
 "settings.aliases.error.duplicate" = "この名前のエイリアスはすでに存在します。";
