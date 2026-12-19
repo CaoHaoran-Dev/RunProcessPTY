@@ -2,7 +2,7 @@
 
 > English · [简体中文](../zh-Hans/Remote-Protocol.zh-Hans.md) · [繁體中文](../zh-Hant/Remote-Protocol.zh-Hant.md)
 
-Status: **v2**, shipped with RunProcess 3.6.3.
+Status: **v2**, inherited from RunProcess 3.6.3. This branch is experimental: the protocol and its identifiers may change without notice.
 
 This document describes the application-level protocol between two RunProcess installations:
 

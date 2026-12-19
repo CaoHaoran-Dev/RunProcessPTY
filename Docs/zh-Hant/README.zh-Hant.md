@@ -35,11 +35,14 @@
 RunProcess 是一款輕量的 macOS 指令啟動器，靈感來自 Windows 的「執行」對話框，但背後是真正的 shell。用一個快速鍵叫出它，輸入指令，直接看結果——支援 ANSI 色彩、Tab 補全、歷史、別名、sudo 和遠端 Mac。
 
 > [!NOTE]
-> **PTY 分支** — 本儲存庫（`RunProcessPTY`）是 RunProcess 的 PTY 分支。它只建置一個名為 **RunProcess PTY**（`RunProcessPTY.app`）的應用程式，沒有 Preview / Beta 通道。設定中帶有 `PTY` 分支標識（`PTY` 編譯條件、`RunProcessBranch = PTY`、`RunProcessPTY` bundle identifier、`RunProcess-PTY` 資料目錄、`pty.` 設定前綴，以及 `_runprocess-pty._tcp` Bonjour 服務），因此可以與上游 RunProcess 並存。
+> [!WARNING]
+> **實驗分支** — 本儲存庫（`RunProcessPTY`）是 RunProcess 的 PTY 實驗分支，不是正式發行版本。它沒有穩定版或 Preview / Beta 通道，行為、資料格式和設定都可能隨時變更。請從原始碼建置並自行承擔使用風險。
+>
+> 本分支只建置一個名為 **RunProcess PTY**（`RunProcessPTY.app`）的應用程式。設定中帶有 `PTY` 分支標識（`PTY` 編譯條件、`RunProcessBranch = PTY`、`RunProcessPTY` bundle identifier、`RunProcess-PTY` 資料目錄、`pty.` 設定前綴，以及 `_runprocess-pty._tcp` Bonjour 服務），因此可以與上游 RunProcess 並存。
 
 ## 安裝
 
-PTY 分支目前需要[從原始碼建置](#從原始碼建置)。
+實驗分支目前需要[從原始碼建置](#從原始碼建置)。
 
 ### 系統需求
 
@@ -308,9 +311,9 @@ xcodebuild -project RunProcess.xcodeproj \
 | 遠端連線 | RemoteLinkKit（Swift Package） |
 | 設定 | YAML（[Yams](https://github.com/jpsim/Yams)） |
 
-## PTY 分支
+## 實驗分支
 
-本分支用於在 RunProcess 上進行 PTY 相關開發。CI 在 `main`、`master`、`dev` 和 `pty` 分支執行。已移除只適用於上游儲存庫的檔案：每夜建置工作流、發行說明、預覽版分發頁面，以及貢獻/安全性文件。
+本分支用於在 RunProcess 上進行 PTY 相關實驗開發，尚不適合日常使用，也不提供穩定性保證；介面、儲存格式和遠端協定都可能隨時變更。CI 在 `main`、`master`、`dev` 和 `pty` 分支執行。已移除只適用於上游儲存庫的檔案：每夜建置工作流、發行說明、預覽版分發頁面，以及貢獻/安全性文件。
 
 本專案基於 [MIT License](../../LICENSE.md) 開源。
 

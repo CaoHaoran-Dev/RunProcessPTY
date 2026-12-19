@@ -2,7 +2,7 @@
 
 > [English](../en/Remote-Protocol.md) · [简体中文](../zh-Hans/Remote-Protocol.zh-Hans.md) · 繁體中文
 
-狀態：**v2**，隨 RunProcess 3.6.3 發布。
+狀態：**v2**，沿用 RunProcess 3.6.3 的協定。本分支屬於實驗分支，協定及其標識可能隨時變更。
 
 本文描述兩台 RunProcess 之間的應用層協定：
 

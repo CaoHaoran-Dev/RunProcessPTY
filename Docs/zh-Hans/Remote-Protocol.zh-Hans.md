@@ -2,7 +2,7 @@
 
 > [English](../en/Remote-Protocol.md) · 简体中文 · [繁體中文](../zh-Hant/Remote-Protocol.zh-Hant.md)
 
-状态：**v2**，随 RunProcess 3.6.3 发布。
+状态：**v2**，沿用 RunProcess 3.6.3 的协议。本分支属于实验分支，协议及其标识可能随时变更。
 
 本文描述两台 RunProcess 之间的应用层协议：
 

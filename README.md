@@ -35,11 +35,14 @@ One hotkey away, with a real shell and readable output.</p>
 RunProcess is a lightweight macOS command launcher in the spirit of the Windows Run dialog, rebuilt around a real shell. Summon it with a hotkey, type a command, and read the result — with ANSI colors, tab completion, history, aliases, sudo, and remote Macs.
 
 > [!NOTE]
-> **PTY branch** — This repository (`RunProcessPTY`) is the PTY branch of RunProcess. It builds a single app named **RunProcess PTY** (`RunProcessPTY.app`) and has no Preview/Beta channel. Its configs carry the `PTY` branch marker (`PTY` compile condition, `RunProcessBranch = PTY`, `RunProcessPTY` bundle identifier, `RunProcess-PTY` data directory, `pty.` defaults prefix, and the `_runprocess-pty._tcp` Bonjour service) so it can coexist with upstream RunProcess.
+> [!WARNING]
+> **Experimental branch** — This repository (`RunProcessPTY`) is an experimental PTY branch of RunProcess, not an official release. It has no Stable or Preview/Beta channel, and its behavior, data format, and configuration may change without notice. Build it from source and use it at your own risk.
+>
+> It builds a single app named **RunProcess PTY** (`RunProcessPTY.app`). Its configs carry the `PTY` branch marker (`PTY` compile condition, `RunProcessBranch = PTY`, `RunProcessPTY` bundle identifier, `RunProcess-PTY` data directory, `pty.` defaults prefix, and the `_runprocess-pty._tcp` Bonjour service) so it can coexist with upstream RunProcess.
 
 ## Installation
 
-PTY builds are currently built from source (see [Build from source](#build-from-source)).
+Experimental builds are currently built from source (see [Build from source](#build-from-source)).
 
 ### Requirements
 
@@ -308,9 +311,9 @@ The built app is at `build/Build/Products/Release/RunProcessPTY.app`. Requires X
 | Remote link | RemoteLinkKit (Swift package) |
 | Configuration | YAML via [Yams](https://github.com/jpsim/Yams) |
 
-## PTY branch
+## Experimental branch
 
-This branch is meant for PTY-related work on top of RunProcess. CI runs on `main`, `master`, `dev`, and `pty`. Removed upstream-only files include the nightly release workflow, release notes, preview distribution page, and community/governance docs.
+This branch is for experimental PTY work on top of RunProcess. It is not ready for general use and provides no stability guarantees; APIs, storage format, and the remote protocol may change at any time. CI runs on `main`, `master`, `dev`, and `pty`. Upstream-only files (the nightly release workflow, release notes, preview distribution page, and community/governance docs) were removed.
 
 RunProcess is released under the [MIT License](LICENSE.md).
 

@@ -37,13 +37,16 @@
 RunProcess 是一个轻量的 macOS 命令启动器，灵感来自 Windows 的「运行」对话框，但跑在真正的 shell 上。一个快捷键叫出来，输入命令，直接看结果——支持 ANSI 颜色、Tab 补全、历史、别名、sudo 和远程 Mac。
 
 > [!NOTE]
-> **PTY 分支** — 本仓库（`RunProcessPTY`）是 RunProcess 的 PTY 分支。它只构建一个名为 **RunProcess PTY**（`RunProcessPTY.app`）的应用，没有 Preview / Beta 通道。配置中带有 `PTY` 分支标识（`PTY` 编译条件、`RunProcessBranch = PTY`、`RunProcessPTY` bundle identifier、`RunProcess-PTY` 数据目录、`pty.` 设置前缀，以及 `_runprocess-pty._tcp` Bonjour 服务），因此可以和上游 RunProcess 并存。
+> [!WARNING]
+> **实验分支** — 本仓库（`RunProcessPTY`）是 RunProcess 的 PTY 实验分支，不是正式发布版本。它没有稳定版或 Preview / Beta 通道，行为、数据格式和配置都可能随时变更。请从源码构建并自行承担使用风险。
+>
+> 本分支只构建一个名为 **RunProcess PTY**（`RunProcessPTY.app`）的应用。配置中带有 `PTY` 分支标识（`PTY` 编译条件、`RunProcessBranch = PTY`、`RunProcessPTY` bundle identifier、`RunProcess-PTY` 数据目录、`pty.` 设置前缀，以及 `_runprocess-pty._tcp` Bonjour 服务），因此可以和上游 RunProcess 并存。
 
 <!-- 第 2 条：安装只有三步，但大多数人会跳过第三步。 -->
 
 ## 安装
 
-PTY 分支目前需要[从源码构建](#从源码构建)。
+实验分支目前需要[从源码构建](#从源码构建)。
 
 ### 系统要求
 
@@ -359,9 +362,9 @@ Okay.
 ❯_ _
 ```
 
-## PTY 分支
+## 实验分支
 
-本分支用于在 RunProcess 上进行 PTY 相关开发。CI 在 `main`、`master`、`dev` 和 `pty` 分支运行。已移除只适用于上游仓库的文件：每夜构建工作流、发行说明、预览版分发页面，以及贡献/安全文档。
+本分支用于在 RunProcess 上进行 PTY 相关实验开发，尚不适合日常使用，也不提供稳定性保证；接口、存储格式和远程协议都可能随时变化。CI 在 `main`、`master`、`dev` 和 `pty` 分支运行。已移除只适用于上游仓库的文件：每夜构建工作流、发行说明、预览版分发页面，以及贡献/安全文档。
 
 本项目基于 [MIT License](LICENSE.zh-Hans.md) 开源。
 
