@@ -379,6 +379,9 @@ class CommandViewModel: ObservableObject {
         terminalAttributed = terminalEmulator.render()
         terminalInputHandler = onInput
         terminalResizeHandler = onResize
+        terminalEmulator.responseHandler = { [weak self] data in
+            self?.terminalInputHandler?(data)
+        }
         isTerminalActive = true
     }
 
@@ -390,6 +393,27 @@ class CommandViewModel: ObservableObject {
 
     func sendTerminalInput(_ data: Data) {
         terminalInputHandler?(data)
+    }
+
+    func encodeTerminalKey(_ event: NSEvent) -> Data? {
+        TerminalKeyEncoder.encode(
+            event,
+            applicationCursorKeys: terminalEmulator.applicationCursorKeys
+        )
+    }
+
+    func pasteTerminalText(_ text: String) {
+        guard isTerminalActive, !text.isEmpty else { return }
+        let normalized = text
+            .replacingOccurrences(of: "\r\n", with: "\r")
+            .replacingOccurrences(of: "\n", with: "\r")
+        let payload: String
+        if terminalEmulator.bracketedPasteEnabled {
+            payload = "\u{1B}[200~" + normalized + "\u{1B}[201~"
+        } else {
+            payload = normalized
+        }
+        sendTerminalInput(Data(payload.utf8))
     }
 
     func terminalResize(cols: Int, rows: Int) {
@@ -431,6 +455,7 @@ class CommandViewModel: ObservableObject {
         terminalInputHandler = nil
         terminalResizeHandler = nil
         terminalFocusHandler = nil
+        terminalEmulator.responseHandler = nil
     }
 
     private func applySuggestion(_ suggestion: Suggestion) {

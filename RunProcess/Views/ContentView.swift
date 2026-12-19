@@ -160,9 +160,15 @@ struct ContentView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
             .background(
-                RoundedRectangle(cornerRadius: 10)
-                    .fill(Color(NSColor.controlBackgroundColor).opacity(0.6))
-                    .shadow(color: .black.opacity(0.08), radius: 4, x: 0, y: 2)
+                uiMode == .lite
+                    ? AnyView(AdaptiveGlassBackground(
+                        style: appearanceStyle,
+                        material: .headerView,
+                        blendingMode: .withinWindow,
+                        cornerRadius: 10))
+                    : AnyView(RoundedRectangle(cornerRadius: 10)
+                        .fill(Color(NSColor.controlBackgroundColor).opacity(0.6))
+                        .shadow(color: .black.opacity(0.08), radius: 4, x: 0, y: 2))
             )
 
             HStack(spacing: 8) {
@@ -189,6 +195,10 @@ struct ContentView: View {
             uiMode == .lite
                 ? AnyView(liteGlassBackground)
                 : AnyView(Color.clear)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .stroke(Color.primary.opacity(uiMode == .lite ? 0.08 : 0), lineWidth: 0.5)
         )
     }
 
@@ -291,6 +301,7 @@ struct ContentView: View {
         }
         .frame(maxWidth: .infinity)
         .background(liteGlassBackground)
+        .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                 .stroke(Color.primary.opacity(0.08), lineWidth: 0.5)
@@ -303,9 +314,22 @@ struct ContentView: View {
         case .none:
             RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                 .fill(Color(NSColor.windowBackgroundColor))
-        case .frostedGlass, .liquidGlass:
+        case .frostedGlass:
             RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                 .fill(.ultraThinMaterial)
+        case .liquidGlass:
+            #if compiler(>=6.2)
+            if #available(macOS 26.0, *) {
+                Color.clear
+                    .glassEffect(.regular, in: .rect(cornerRadius: cornerRadius))
+            } else {
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .fill(.ultraThinMaterial)
+            }
+            #else
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .fill(.ultraThinMaterial)
+            #endif
         }
     }
 

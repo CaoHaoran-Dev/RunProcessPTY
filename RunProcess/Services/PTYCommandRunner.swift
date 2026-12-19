@@ -75,6 +75,7 @@ nonisolated final class PTYCommandRunner: @unchecked Sendable {
         var environment = ProcessInfo.processInfo.environment
         environment["TERM"] = "xterm-256color"
         environment["COLORTERM"] = "truecolor"
+        if environment["LANG"]?.isEmpty ?? true { environment["LANG"] = "en_US.UTF-8" }
         task.environment = environment
 
         let masterHandle = FileHandle(fileDescriptor: masterFD, closeOnDealloc: true)

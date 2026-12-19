@@ -36,6 +36,12 @@ struct TerminalView: NSViewRepresentable {
         textView.onKey = { [weak viewModel] data in
             viewModel?.sendTerminalInput(data)
         }
+        textView.onKeyEvent = { [weak viewModel] event in
+            viewModel?.encodeTerminalKey(event)
+        }
+        textView.onPaste = { [weak viewModel] text in
+            viewModel?.pasteTerminalText(text)
+        }
         textView.onResize = { [weak viewModel] cols, rows in
             // 布局阶段触发 resize，必须延后发布，避免在视图更新过程中修改 @Published。
             DispatchQueue.main.async {
@@ -77,6 +83,8 @@ final class TerminalScrollView: NSScrollView {
 
 final class TerminalTextView: NSTextView {
     var onKey: ((Data) -> Void)?
+    var onKeyEvent: ((NSEvent) -> Data?)?
+    var onPaste: ((String) -> Void)?
     var onResize: ((Int, Int) -> Void)?
     var onToggleInput: (() -> Void)?
     var onAppearanceChange: (() -> Void)?
@@ -149,7 +157,7 @@ final class TerminalTextView: NSTextView {
             let key = event.charactersIgnoringModifiers?.lowercased() ?? ""
             if key == "v" {
                 if let text = NSPasteboard.general.string(forType: .string), !text.isEmpty {
-                    onKey?(Data(text.utf8))
+                    onPaste?(text)
                 }
                 return
             }
@@ -162,7 +170,7 @@ final class TerminalTextView: NSTextView {
             super.keyDown(with: event)
             return
         }
-        if let data = TerminalKeyEncoder.encode(event) {
+        if let data = onKeyEvent?(event) ?? TerminalKeyEncoder.encode(event) {
             onKey?(data)
         } else {
             super.keyDown(with: event)
@@ -178,6 +186,7 @@ final class TerminalTextView: NSTextView {
     }
 
     private func updateTerminalSize() {
+        guard bounds.width > 1, bounds.height > 1 else { return }
         let inset = textContainerInset
         let width = max(1, bounds.width - inset.width * 2)
         let height = max(1, bounds.height - inset.height * 2)
@@ -194,10 +203,89 @@ final class TerminalTextView: NSTextView {
 }
 
 enum TerminalKeyEncoder {
-    static func encode(_ event: NSEvent) -> Data? {
+    static func encode(_ event: NSEvent,
+                       applicationCursorKeys: Bool = false) -> Data? {
         let modifiers = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+        let shift = modifiers.contains(.shift)
+        let option = modifiers.contains(.option)
+        let control = modifiers.contains(.control)
+        let modifier = 1 + (shift ? 1 : 0) + (option ? 2 : 0) + (control ? 4 : 0)
 
-        if modifiers.contains(.control) {
+        func csi(_ code: String) -> Data? {
+            if modifier > 1 {
+                return Data("\u{1B}[1;\(modifier)\(code)".utf8)
+            }
+            return Data("\u{1B}[\(code)".utf8)
+        }
+        func tilde(_ number: Int) -> Data? {
+            if modifier > 1 {
+                return Data("\u{1B}[\(number);\(modifier)~".utf8)
+            }
+            return Data("\u{1B}[\(number)~".utf8)
+        }
+        func ss3(_ final: String) -> Data? {
+            if modifier > 1 {
+                return Data("\u{1B}[1;\(modifier)\(final)".utf8)
+            }
+            return Data("\u{1B}O\(final)".utf8)
+        }
+
+        switch event.keyCode {
+        case 36, 76: // Return / Enter
+            return Data([0x0D])
+        case 48: // Tab
+            if shift { return Data("\u{1B}[Z".utf8) }
+            return Data([0x09])
+        case 51: // Delete (Backspace)
+            if option { return Data([0x1B, 0x7F]) }
+            if control { return Data([0x08]) }
+            return Data([0x7F])
+        case 53: // Escape
+            if option { return Data([0x1B, 0x1B]) }
+            return Data([0x1B])
+        case 117: // Forward Delete
+            return tilde(3)
+        case 114: // Insert
+            return tilde(2)
+        case 123: // Left
+            if modifier > 1 { return csi("D") }
+            return Data((applicationCursorKeys ? "\u{1B}OD" : "\u{1B}[D").utf8)
+        case 124: // Right
+            if modifier > 1 { return csi("C") }
+            return Data((applicationCursorKeys ? "\u{1B}OC" : "\u{1B}[C").utf8)
+        case 125: // Down
+            if modifier > 1 { return csi("B") }
+            return Data((applicationCursorKeys ? "\u{1B}OB" : "\u{1B}[B").utf8)
+        case 126: // Up
+            if modifier > 1 { return csi("A") }
+            return Data((applicationCursorKeys ? "\u{1B}OA" : "\u{1B}[A").utf8)
+        case 115: // Home
+            if modifier > 1 { return csi("H") }
+            return Data((applicationCursorKeys ? "\u{1B}OH" : "\u{1B}[H").utf8)
+        case 119: // End
+            if modifier > 1 { return csi("F") }
+            return Data((applicationCursorKeys ? "\u{1B}OF" : "\u{1B}[F").utf8)
+        case 116: // Page Up
+            return tilde(5)
+        case 121: // Page Down
+            return tilde(6)
+        case 122: return ss3("P")
+        case 120: return ss3("Q")
+        case 99: return ss3("R")
+        case 118: return ss3("S")
+        case 96: return tilde(15)
+        case 97: return tilde(17)
+        case 98: return tilde(18)
+        case 100: return tilde(19)
+        case 101: return tilde(20)
+        case 109: return tilde(21)
+        case 103: return tilde(23)
+        case 111: return tilde(24)
+        default:
+            break
+        }
+
+        if control {
             if let chars = event.charactersIgnoringModifiers?.lowercased(),
                chars.count == 1,
                let scalar = chars.unicodeScalars.first {
@@ -217,45 +305,19 @@ enum TerminalKeyEncoder {
                 default: break
                 }
             }
+            return nil
         }
 
-        switch event.keyCode {
-        case 36, 76: // Return / Enter
-            return Data([0x0D])
-        case 48: // Tab
-            return Data([0x09])
-        case 51: // Delete (Backspace)
-            return Data([0x7F])
-        case 53: // Escape
-            return Data([0x1B])
-        case 117: // Forward Delete
-            return Data("\u{1B}[3~".utf8)
-        case 123: // Left
-            return Data("\u{1B}[D".utf8)
-        case 124: // Right
-            return Data("\u{1B}[C".utf8)
-        case 125: // Down
-            return Data("\u{1B}[B".utf8)
-        case 126: // Up
-            return Data("\u{1B}[A".utf8)
-        case 115: // Home
-            return Data("\u{1B}[H".utf8)
-        case 119: // End
-            return Data("\u{1B}[F".utf8)
-        case 116: // Page Up
-            return Data("\u{1B}[5~".utf8)
-        case 121: // Page Down
-            return Data("\u{1B}[6~".utf8)
-        default:
-            break
-        }
-
-        if modifiers.contains(.option), let chars = event.characters, !chars.isEmpty {
-            return Data(("\u{1B}" + chars).utf8)
+        if option {
+            let chars = event.charactersIgnoringModifiers ?? event.characters
+            if let chars, !chars.isEmpty {
+                return Data(("\u{1B}" + chars).utf8)
+            }
         }
         if let chars = event.characters, !chars.isEmpty {
             return Data(chars.utf8)
         }
         return nil
     }
+
 }

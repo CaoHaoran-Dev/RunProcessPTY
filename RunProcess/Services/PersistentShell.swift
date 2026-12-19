@@ -172,9 +172,10 @@ final class PersistentShell {
             }
         }
         
-        task.terminationHandler = { [weak self] _ in
+        task.terminationHandler = { [weak self] proc in
             guard let self = self else { return }
             self.queue.async {
+                guard self.process === proc else { return }
                 self.handleProcessTerminationLocked()
             }
         }
@@ -229,6 +230,7 @@ final class PersistentShell {
         var environment = ProcessInfo.processInfo.environment
         environment["TERM"] = "xterm-256color"
         environment["COLORTERM"] = "truecolor"
+        if environment["LANG"]?.isEmpty ?? true { environment["LANG"] = "en_US.UTF-8" }
         task.environment = environment
 
         self.process = task
@@ -250,9 +252,10 @@ final class PersistentShell {
             }
         }
 
-        task.terminationHandler = { [weak self] _ in
+        task.terminationHandler = { [weak self] proc in
             guard let self = self else { return }
             self.queue.async {
+                guard self.process === proc else { return }
                 self.ptyMaster?.readabilityHandler = nil
                 try? self.ptyMaster?.close()
                 self.ptyMaster = nil
@@ -260,11 +263,20 @@ final class PersistentShell {
             }
         }
 
-        try task.run()
-        let pid = task.processIdentifier
-        if pid > 0 { _ = setpgid(pid, pid) }
-        close(slaveFD)
-        isAlive = true
+        do {
+            try task.run()
+            let pid = task.processIdentifier
+            if pid > 0 { _ = setpgid(pid, pid) }
+            close(slaveFD)
+            isAlive = true
+        } catch {
+            close(slaveFD)
+            masterHandle.readabilityHandler = nil
+            try? masterHandle.close()
+            self.ptyMaster = nil
+            self.process = nil
+            throw error
+        }
     }
 
     private func handleProcessTerminationLocked() {

@@ -40,6 +40,7 @@ struct TerminalStyle: Equatable {
 struct TerminalCell {
     var ch: Character = " "
     var style = TerminalStyle()
+    var isContinuation = false
 }
 
 final class TerminalEmulator {
@@ -57,6 +58,24 @@ final class TerminalEmulator {
     private var cursorVisible = true
     private var autoWrap = true
     private var wrapPending = false
+    private var insertMode = false
+    private var originMode = false
+    private var tabStops: Set<Int>
+    private enum TerminalCharset {
+        case ascii
+        case decSpecialGraphics
+    }
+    private var g0Charset: TerminalCharset = .ascii
+    private var g1Charset: TerminalCharset = .ascii
+    private var useG1Charset = false
+    private var charsetTarget: UInt8 = 0x28
+    private var lastPrinted: (character: Character, width: Int)?
+
+    private(set) var applicationCursorKeys = false
+    private(set) var bracketedPasteEnabled = false
+    private(set) var applicationKeypad = false
+    private(set) var mouseReportingEnabled = false
+    var responseHandler: ((Data) -> Void)?
 
     // Alternate screen (nano / vim / less)
     private var altActive = false
@@ -73,6 +92,7 @@ final class TerminalEmulator {
         case osc
         case oscEscape
         case charset
+        case skipNext
     }
     private var parseState: ParseState = .ground
     private var csiBuffer = ""
@@ -89,6 +109,7 @@ final class TerminalEmulator {
         self.rows = max(1, rows)
         self.scrollBottom = self.rows - 1
         self.grid = Self.blankGrid(cols: self.cols, rows: self.rows)
+        self.tabStops = Set(stride(from: 8, to: max(9, self.cols), by: 8))
     }
 
     deinit {}
@@ -115,6 +136,17 @@ final class TerminalEmulator {
         cursorVisible = true
         autoWrap = true
         wrapPending = false
+        insertMode = false
+        originMode = false
+        tabStops = Set(stride(from: 8, to: max(9, newCols), by: 8))
+        g0Charset = .ascii
+        g1Charset = .ascii
+        useG1Charset = false
+        lastPrinted = nil
+        applicationCursorKeys = false
+        bracketedPasteEnabled = false
+        applicationKeypad = false
+        mouseReportingEnabled = false
         altActive = false
         mainGrid = nil
         parseState = .ground
@@ -139,6 +171,7 @@ final class TerminalEmulator {
         cursorRow = min(cursorRow, newRows - 1)
         cursorCol = min(cursorCol, newCols - 1)
         wrapPending = false
+        tabStops = Set(stride(from: 8, to: max(9, newCols), by: 8))
     }
 
     private static func resized(_ old: [[TerminalCell]],
@@ -194,6 +227,15 @@ final class TerminalEmulator {
                 parseState = .osc
             }
         case .charset:
+            let target = charsetTarget
+            let charset: TerminalCharset = (byte == 0x30) ? .decSpecialGraphics : .ascii
+            parseState = .ground
+            switch target {
+            case 0x28: g0Charset = charset
+            case 0x29: g1Charset = charset
+            default: break
+            }
+        case .skipNext:
             parseState = .ground
         }
     }
@@ -215,6 +257,9 @@ final class TerminalEmulator {
         case 0x0A: // LF
             wrapPending = false
             lineFeed()
+        case 0x0B, 0x0C: // VT / FF
+            wrapPending = false
+            lineFeed()
         case 0x0D: // CR
             wrapPending = false
             cursorCol = 0
@@ -223,9 +268,14 @@ final class TerminalEmulator {
             if cursorCol > 0 { cursorCol -= 1 }
         case 0x09: // TAB
             wrapPending = false
-            let next = min(cols - 1, (cursorCol / 8 + 1) * 8)
+            let candidates = tabStops.filter { $0 > cursorCol }.sorted()
+            let next = min(cols - 1, candidates.first ?? (cols - 1))
             cursorCol = next
-        case 0x07, 0x00, 0x0E, 0x0F, 0x7F:
+        case 0x0E: // SO -> G1
+            useG1Charset = true
+        case 0x0F: // SI -> G0
+            useG1Charset = false
+        case 0x07, 0x00, 0x7F:
             break
         default:
             if byte >= 0x20 {
@@ -277,7 +327,16 @@ final class TerminalEmulator {
         case 0x5D: // ]
             parseState = .osc
         case 0x28, 0x29, 0x2A, 0x2B: // ( ) * +
+            charsetTarget = byte
             parseState = .charset
+        case 0x23: // # DECALN / line attributes, consume next byte
+            parseState = .skipNext
+        case 0x3D: // = application keypad
+            applicationKeypad = true
+        case 0x3E: // > normal keypad
+            applicationKeypad = false
+        case 0x48: // H set tab stop
+            tabStops.insert(cursorCol)
         case 0x37: // 7
             saveCursor()
         case 0x38: // 8
@@ -291,6 +350,8 @@ final class TerminalEmulator {
             lineFeed()
         case 0x63: // c reset
             reset(cols: cols, rows: rows)
+        case 0x5A: // Z identify terminal (DECID)
+            respond("\u{1B}[?1;2c")
         default:
             break
         }
@@ -299,9 +360,11 @@ final class TerminalEmulator {
     private func handleCSI(final: Character, parameters buffer: String) {
         wrapPending = false
         var privateMode = false
+        var prefix: Character?
         var body = buffer
         if let first = body.first, first == "?" || first == ">" || first == "=" {
             privateMode = first == "?"
+            prefix = first
             body.removeFirst()
         }
         let values: [Int] = body
@@ -326,9 +389,17 @@ final class TerminalEmulator {
         case "G":
             cursorCol = clamp(max(1, p0) - 1, 0, cols - 1)
         case "d":
-            cursorRow = clamp(max(1, p0) - 1, 0, rows - 1)
+            if originMode {
+                cursorRow = clamp(scrollTop + max(1, p0) - 1, scrollTop, scrollBottom)
+            } else {
+                cursorRow = clamp(max(1, p0) - 1, 0, rows - 1)
+            }
         case "H", "f":
-            cursorRow = clamp(max(1, p0) - 1, 0, rows - 1)
+            if originMode {
+                cursorRow = clamp(scrollTop + max(1, p0) - 1, scrollTop, scrollBottom)
+            } else {
+                cursorRow = clamp(max(1, p0) - 1, 0, rows - 1)
+            }
             cursorCol = clamp(max(1, p1) - 1, 0, cols - 1)
         case "J":
             eraseDisplay(p0)
@@ -356,34 +427,93 @@ final class TerminalEmulator {
             restoreCursor()
         case "r":
             let top = max(1, values.first ?? 1) - 1
-            let bottom = max(1, values.count > 1 ? values[1] : rows) - 1
+            let bottomRaw = values.count > 1 ? values[1] : 0
+            let bottom = (bottomRaw > 0 ? bottomRaw : rows) - 1
             if top < bottom && bottom < rows {
                 scrollTop = top
                 scrollBottom = bottom
-                cursorRow = top
-                cursorCol = 0
+            } else {
+                scrollTop = 0
+                scrollBottom = rows - 1
             }
+            cursorRow = originMode ? scrollTop : 0
+            cursorCol = 0
         case "h", "l":
-            setModes(values, privateMode: privateMode, enable: final == "h")
+            let enable = final == "h"
+            if privateMode {
+                setModes(values, enable: enable)
+            } else {
+                setAnsiModes(values, enable: enable)
+            }
+        case "b":
+            if let last = lastPrinted {
+                for _ in 0..<max(1, p0) {
+                    put(last.character, widthOverride: last.width, recordLast: false)
+                }
+            }
+        case "g":
+            switch p0 {
+            case 0: tabStops.remove(cursorCol)
+            case 3: tabStops.removeAll()
+            default: break
+            }
+        case "n":
+            if p0 == 5 {
+                respond("\u{1B}[0n")
+            } else if p0 == 6 {
+                respond("\u{1B}[\(cursorRow + (originMode ? -scrollTop : 0) + 1);\(cursorCol + 1)R")
+            }
+        case "c":
+            if prefix == ">" {
+                respond("\u{1B}[>0;276;0c")
+            } else if prefix == nil {
+                respond("\u{1B}[?1;2c")
+            }
+        case "t":
+            if p0 == 14 {
+                respond("\u{1B}[4;\(rows * 16);\(cols * 8)t")
+            } else if p0 == 18 {
+                respond("\u{1B}[8;\(rows);\(cols)t")
+            }
         default:
             break
         }
     }
 
-    private func setModes(_ values: [Int], privateMode: Bool, enable: Bool) {
-        guard privateMode else { return }
+    private func setModes(_ values: [Int], enable: Bool) {
         for value in values {
             switch value {
+            case 1:
+                applicationCursorKeys = enable
             case 7:
                 autoWrap = enable
             case 25:
                 cursorVisible = enable
+            case 6:
+                originMode = enable
+                cursorRow = originMode ? scrollTop : 0
+                cursorCol = 0
+            case 1000, 1002, 1003, 1005, 1006, 1015:
+                mouseReportingEnabled = enable
+            case 2004:
+                bracketedPasteEnabled = enable
             case 47, 1047, 1049:
                 if enable {
                     enterAlternateScreen()
                 } else {
                     leaveAlternateScreen()
                 }
+            default:
+                break
+            }
+        }
+    }
+
+    private func setAnsiModes(_ values: [Int], enable: Bool) {
+        for value in values {
+            switch value {
+            case 4:
+                insertMode = enable
             default:
                 break
             }
@@ -418,22 +548,131 @@ final class TerminalEmulator {
         }
         mainGrid = nil
         style = TerminalStyle()
+        cursorVisible = true
     }
 
     // MARK: - 光标 / 打印
 
-    private func put(_ ch: Character) {
+    private static let decSpecialMap: [Character: Character] = [
+        "`": "◆", "a": "▒", "b": "␉", "c": "␌", "d": "␍", "e": "␊", "f": "°",
+        "g": "±", "h": "␤", "i": "␋", "j": "┘", "k": "┐", "l": "┌", "m": "└",
+        "n": "┼", "o": "⎺", "p": "⎻", "q": "─", "r": "⎼", "s": "⎽", "t": "├",
+        "u": "┤", "v": "┴", "w": "┬", "x": "│", "y": "≤", "z": "≥", "{": "π",
+        "|": "≠", "}": "£", "~": "·"
+    ]
+
+    private func mapped(_ ch: Character) -> Character {
+        let charset = useG1Charset ? g1Charset : g0Charset
+        guard charset == .decSpecialGraphics else { return ch }
+        return Self.decSpecialMap[ch] ?? ch
+    }
+
+    private func characterWidth(_ ch: Character) -> Int {
+        guard let scalar = ch.unicodeScalars.first else { return 1 }
+        let value = scalar.value
+        if value == 0 { return 0 }
+        if value < 0x20 || (value >= 0x7F && value < 0xA0) { return 0 }
+        if (value >= 0x0300 && value <= 0x036F)
+            || (value >= 0x1AB0 && value <= 0x1AFF)
+            || (value >= 0x1DC0 && value <= 0x1DFF)
+            || (value >= 0x20D0 && value <= 0x20FF)
+            || (value >= 0xFE00 && value <= 0xFE0F)
+            || (value >= 0xFE20 && value <= 0xFE2F)
+            || (value >= 0x200B && value <= 0x200F)
+            || value == 0x2060 {
+            return 0
+        }
+        if (value >= 0x1100 && value <= 0x115F)
+            || (value >= 0x2329 && value <= 0x232A)
+            || (value >= 0x2E80 && value <= 0xA4CF && value != 0x303F)
+            || (value >= 0xAC00 && value <= 0xD7A3)
+            || (value >= 0xF900 && value <= 0xFAFF)
+            || (value >= 0xFE10 && value <= 0xFE19)
+            || (value >= 0xFE30 && value <= 0xFE6F)
+            || (value >= 0xFF00 && value <= 0xFF60)
+            || (value >= 0xFFE0 && value <= 0xFFE6)
+            || (value >= 0x1F300 && value <= 0x1FAFF)
+            || (value >= 0x20000 && value <= 0x3FFFD) {
+            return 2
+        }
+        return 1
+    }
+
+    private func clearWideCell(row: Int, col: Int) {
+        guard row >= 0, row < rows, col >= 0, col < cols else { return }
+        if grid[row][col].isContinuation, col > 0 {
+            grid[row][col - 1] = TerminalCell()
+            grid[row][col] = TerminalCell()
+        } else if col + 1 < cols, grid[row][col + 1].isContinuation {
+            grid[row][col] = TerminalCell()
+            grid[row][col + 1] = TerminalCell()
+        } else {
+            grid[row][col] = TerminalCell()
+        }
+    }
+
+    private func appendCombining(_ ch: Character) {
+        guard cursorRow >= 0, cursorRow < rows, cols > 0 else { return }
+        var col = cursorCol
+        if col >= cols { col = cols - 1 }
+        if wrapPending { col = cols - 1 }
+        if col > 0 { col -= 1 }
+        while col > 0 && grid[cursorRow][col].isContinuation {
+            col -= 1
+        }
+        let combined = String(grid[cursorRow][col].ch) + String(ch)
+        if let merged = combined.first {
+            grid[cursorRow][col].ch = merged
+        }
+    }
+
+    private func put(_ ch: Character, widthOverride: Int? = nil, recordLast: Bool = true) {
+        let character = mapped(ch)
+        let rawWidth = widthOverride ?? characterWidth(character)
+        if rawWidth == 0 {
+            appendCombining(character)
+            return
+        }
+        let width = min(cols, rawWidth)
+
         if wrapPending {
             wrapPending = false
             cursorCol = 0
             lineFeed()
         }
         guard cursorRow >= 0, cursorRow < rows, cursorCol >= 0, cursorCol < cols else { return }
-        grid[cursorRow][cursorCol] = TerminalCell(ch: ch, style: style)
-        if cursorCol + 1 >= cols {
+
+        if cursorCol + width > cols {
+            if autoWrap {
+                cursorCol = 0
+                lineFeed()
+            } else {
+                cursorCol = max(0, cols - width)
+            }
+        }
+        if insertMode {
+            insertChars(width)
+        }
+        for offset in 0..<width {
+            clearWideCell(row: cursorRow, col: cursorCol + offset)
+        }
+        grid[cursorRow][cursorCol] = TerminalCell(ch: character, style: style)
+        if width > 1 {
+            for offset in 1..<width {
+                grid[cursorRow][cursorCol + offset] = TerminalCell(
+                    ch: " ",
+                    style: style,
+                    isContinuation: true
+                )
+            }
+        }
+        if recordLast {
+            lastPrinted = (character, width)
+        }
+        cursorCol += width
+        if cursorCol >= cols {
             if autoWrap { wrapPending = true }
-        } else {
-            cursorCol += 1
+            cursorCol = cols - 1
         }
     }
 
@@ -477,8 +716,10 @@ final class TerminalEmulator {
                     grid[r] = Array(repeating: TerminalCell(), count: cols)
                 }
             }
-        default:
+        case 2:
             grid = Self.blankGrid(cols: cols, rows: rows)
+        default:
+            break
         }
     }
 
@@ -700,7 +941,9 @@ final class TerminalEmulator {
                     flush()
                     runStyle = cell.style
                 }
-                runText.append(cell.ch == " " ? " " : cell.ch)
+                if !cell.isContinuation {
+                    runText.append(cell.ch)
+                }
             }
             flush()
             if r < rows - 1 {
@@ -749,5 +992,9 @@ final class TerminalEmulator {
 
     private func clamp(_ value: Int, _ lower: Int, _ upper: Int) -> Int {
         min(max(value, lower), upper)
+    }
+
+    private func respond(_ string: String) {
+        responseHandler?(Data(string.utf8))
     }
 }

@@ -256,6 +256,48 @@ final class TerminalEmulatorTests: XCTestCase {
         XCTAssertTrue(restored.contains("main"))
         XCTAssertFalse(restored.contains("ALT"))
     }
+
+    func testTerminalModesAndResponses() {
+        let terminal = TerminalEmulator(cols: 20, rows: 4)
+        var responses: [String] = []
+        terminal.responseHandler = { responses.append(String(decoding: $0, as: UTF8.self)) }
+
+        terminal.feed(Data("hi\u{1B}[6n".utf8))
+        XCTAssertEqual(responses.last, "\u{1B}[1;3R")
+
+        terminal.feed(Data("\u{1B}[?1h\u{1B}[?2004h".utf8))
+        XCTAssertTrue(terminal.applicationCursorKeys)
+        XCTAssertTrue(terminal.bracketedPasteEnabled)
+        terminal.feed(Data("\u{1B}[?1l\u{1B}[?2004l".utf8))
+        XCTAssertFalse(terminal.applicationCursorKeys)
+        XCTAssertFalse(terminal.bracketedPasteEnabled)
+    }
+
+    func testWideCharactersAndDECSpecialGraphics() {
+        let wide = TerminalEmulator(cols: 10, rows: 2)
+        wide.feed(Data("你好X".utf8))
+        let wideText = wide.render().string
+        XCTAssertTrue(wideText.contains("你"))
+        XCTAssertTrue(wideText.contains("好"))
+        XCTAssertTrue(wideText.contains("X"))
+
+        let graphics = TerminalEmulator(cols: 10, rows: 2)
+        graphics.feed(Data("\u{1B}(0qxj\u{1B}(B".utf8))
+        let graphicsText = graphics.render().string
+        XCTAssertTrue(graphicsText.contains("─"))
+        XCTAssertTrue(graphicsText.contains("│"))
+        XCTAssertTrue(graphicsText.contains("┘"))
+    }
+
+    func testInsertModeAndTabStops() {
+        let terminal = TerminalEmulator(cols: 16, rows: 2)
+        terminal.feed(Data("abc\r\u{1B}[4h\u{1B}[1;1HX\u{1B}[4l".utf8))
+        XCTAssertTrue(terminal.render().string.contains("Xabc"))
+
+        terminal.feed(Data("\r\n\tZ".utf8))
+        let lines = terminal.render().string.components(separatedBy: "\n")
+        XCTAssertTrue(lines[1].hasPrefix("        Z"))
+    }
 }
 
 // MARK: - CommandHistory
