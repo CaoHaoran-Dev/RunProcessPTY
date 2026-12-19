@@ -134,6 +134,8 @@
 "settings.pty.hint" = "세션 모드를 먼저 켜야 합니다. 켜면 로컬 세션 명령이 의사 터미널(PTY)에서 실행되어 nano, vim 같은 대화형 프로그램이 동작합니다. 새로 여는 창에만 적용됩니다.";
 "settings.pty.interaction" = "PTY 간 상호작용";
 "settings.pty.interaction.hint" = "PTY 간 원격 상호작용을 위한 실험적 스위치입니다. 현재는 설정만 저장하며 기존 원격 연결에는 영향을 주지 않습니다.";
+"terminal.input.hint" = "PTY 입력 ⇄ RunProcess 입력";
+"terminal.toggle.input" = "입력 전환 (⌘I)";
 
 
 /* ========== Settings — Shortcut ========== */

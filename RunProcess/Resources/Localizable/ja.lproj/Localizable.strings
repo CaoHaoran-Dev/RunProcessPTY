@@ -134,6 +134,8 @@
 "settings.pty.hint" = "セッションモードを先に有効にする必要があります。有効にするとローカルのセッションコマンドを疑似端末（PTY）で実行し、nano や vim などの対話型プログラムが動作します。新しく開くウィンドウにのみ適用されます。";
 "settings.pty.interaction" = "PTY 間インタラクション";
 "settings.pty.interaction.hint" = "PTY 間のリモートインタラクション用の実験的なスイッチです。現在は設定を保存するだけで、既存のリモート接続には影響しません。";
+"terminal.input.hint" = "PTY 入力 ⇄ RunProcess 入力";
+"terminal.toggle.input" = "入力を切り替え (⌘I)";
 
 
 /* ========== Settings — Shortcut ========== */

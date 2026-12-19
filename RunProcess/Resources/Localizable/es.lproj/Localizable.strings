@@ -134,6 +134,8 @@
 "settings.pty.hint" = "Requiere activar primero el modo sesión. Los comandos locales de sesión se ejecutan en un pseudoterminal (PTY) para que funcionen programas interactivos como nano y vim. Solo afecta a ventanas nuevas.";
 "settings.pty.interaction" = "Interacción PTY-PTY";
 "settings.pty.interaction.hint" = "Interruptor experimental reservado para la interacción remota PTY-PTY. Por ahora solo se guarda y no cambia las conexiones remotas existentes.";
+"terminal.input.hint" = "Entrada PTY ⇄ entrada RunProcess";
+"terminal.toggle.input" = "Cambiar entrada (⌘I)";
 
 
 /* ========== Settings — Shortcut ========== */

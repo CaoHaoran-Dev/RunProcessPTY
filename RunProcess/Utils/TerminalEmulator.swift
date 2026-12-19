@@ -79,8 +79,10 @@ final class TerminalEmulator {
     private var utf8Buffer: [UInt8] = []
     private var utf8Expected = 0
 
-    private let defaultFG = NSColor(calibratedWhite: 0.92, alpha: 1)
-    private let defaultBG = NSColor(calibratedWhite: 0.08, alpha: 1)
+    // 默认前景/背景使用系统动态颜色，跟随浅色/深色外观。
+    // 普通单元格不写入背景色，让终端区域保持透明底。
+    private var defaultFG: NSColor { .labelColor }
+    private var defaultBG: NSColor { .textBackgroundColor }
 
     init(cols: Int = 80, rows: Int = 24) {
         self.cols = max(1, cols)
@@ -641,22 +643,22 @@ final class TerminalEmulator {
 
     private static func ansiColor(_ index: Int) -> NSColor {
         switch index {
-        case 0: return NSColor(calibratedRed: 0.12, green: 0.12, blue: 0.12, alpha: 1)
-        case 1: return NSColor(calibratedRed: 0.80, green: 0.22, blue: 0.22, alpha: 1)
-        case 2: return NSColor(calibratedRed: 0.30, green: 0.72, blue: 0.30, alpha: 1)
-        case 3: return NSColor(calibratedRed: 0.85, green: 0.68, blue: 0.25, alpha: 1)
-        case 4: return NSColor(calibratedRed: 0.30, green: 0.50, blue: 0.85, alpha: 1)
-        case 5: return NSColor(calibratedRed: 0.72, green: 0.32, blue: 0.72, alpha: 1)
-        case 6: return NSColor(calibratedRed: 0.30, green: 0.75, blue: 0.78, alpha: 1)
-        case 7: return NSColor(calibratedWhite: 0.82, alpha: 1)
-        case 8: return NSColor(calibratedWhite: 0.45, alpha: 1)
-        case 9: return NSColor(calibratedRed: 0.95, green: 0.35, blue: 0.35, alpha: 1)
-        case 10: return NSColor(calibratedRed: 0.45, green: 0.85, blue: 0.45, alpha: 1)
-        case 11: return NSColor(calibratedRed: 0.95, green: 0.82, blue: 0.40, alpha: 1)
-        case 12: return NSColor(calibratedRed: 0.45, green: 0.65, blue: 0.98, alpha: 1)
-        case 13: return NSColor(calibratedRed: 0.85, green: 0.45, blue: 0.85, alpha: 1)
-        case 14: return NSColor(calibratedRed: 0.45, green: 0.88, blue: 0.90, alpha: 1)
-        default: return NSColor(calibratedWhite: 0.95, alpha: 1)
+        case 0: return .labelColor
+        case 1: return .systemRed
+        case 2: return .systemGreen
+        case 3: return .systemYellow
+        case 4: return .systemBlue
+        case 5: return .systemPurple
+        case 6: return .systemTeal
+        case 7: return .secondaryLabelColor
+        case 8: return .tertiaryLabelColor
+        case 9: return .systemRed
+        case 10: return .systemGreen
+        case 11: return .systemYellow
+        case 12: return .systemBlue
+        case 13: return .systemPurple
+        case 14: return .systemTeal
+        default: return .labelColor
         }
     }
 
@@ -729,7 +731,7 @@ final class TerminalEmulator {
             bg = newBg
         }
         if style.dim {
-            fg = fg.withAlphaComponent(0.65)
+            fg = style.fg == nil ? .secondaryLabelColor : fg.withAlphaComponent(0.65)
         }
 
         var attrs: [NSAttributedString.Key: Any] = [

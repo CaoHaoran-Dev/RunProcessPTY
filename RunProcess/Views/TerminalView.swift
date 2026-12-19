@@ -11,28 +11,66 @@ internal import AppKit
 struct TerminalView: NSViewRepresentable {
     @ObservedObject var viewModel: CommandViewModel
 
-    func makeNSView(context: Context) -> TerminalTextView {
-        let view = TerminalTextView(frame: .zero)
-        view.configure()
-        return view
+    final class Coordinator {
+        var didInitialFocus = false
     }
 
-    func updateNSView(_ nsView: TerminalTextView, context: Context) {
-        nsView.onKey = { [weak viewModel] data in
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeNSView(context: Context) -> TerminalScrollView {
+        let scrollView = TerminalScrollView()
+        scrollView.drawsBackground = false
+        scrollView.hasVerticalScroller = false
+        scrollView.hasHorizontalScroller = false
+        scrollView.borderType = .noBorder
+        scrollView.contentView.drawsBackground = false
+
+        let view = TerminalTextView(frame: NSRect(origin: .zero, size: scrollView.contentSize))
+        view.configure()
+        scrollView.documentView = view
+        return scrollView
+    }
+
+    func updateNSView(_ nsView: TerminalScrollView, context: Context) {
+        guard let textView = nsView.documentView as? TerminalTextView else { return }
+        textView.onKey = { [weak viewModel] data in
             viewModel?.sendTerminalInput(data)
         }
-        nsView.onResize = { [weak viewModel] cols, rows in
-            viewModel?.terminalResize(cols: cols, rows: rows)
-        }
-        nsView.setAttributed(viewModel.terminalAttributed)
-
-        viewModel.terminalFocusHandler = { [weak nsView] in
-            nsView?.focusInWindow()
-        }
-        if viewModel.isTerminalActive {
-            DispatchQueue.main.async { [weak nsView] in
-                nsView?.focusInWindow()
+        textView.onResize = { [weak viewModel] cols, rows in
+            // 布局阶段触发 resize，必须延后发布，避免在视图更新过程中修改 @Published。
+            DispatchQueue.main.async {
+                viewModel?.terminalResize(cols: cols, rows: rows)
             }
+        }
+        textView.onToggleInput = { [weak viewModel] in
+            viewModel?.toggleTerminalInput()
+        }
+        textView.onAppearanceChange = { [weak viewModel] in
+            DispatchQueue.main.async {
+                viewModel?.refreshTerminalRendering()
+            }
+        }
+        textView.setAttributed(viewModel.terminalAttributed)
+
+        viewModel.terminalFocusHandler = { [weak textView] in
+            textView?.focusInWindow()
+        }
+        if viewModel.isTerminalActive, !context.coordinator.didInitialFocus {
+            context.coordinator.didInitialFocus = true
+            DispatchQueue.main.async { [weak textView] in
+                textView?.focusInWindow()
+            }
+        }
+    }
+}
+
+final class TerminalScrollView: NSScrollView {
+    override func layout() {
+        super.layout()
+        guard let textView = documentView as? TerminalTextView else { return }
+        let target = contentView.bounds.size
+        if textView.frame.size != target {
+            textView.frame = NSRect(origin: .zero, size: target)
         }
     }
 }
@@ -40,6 +78,8 @@ struct TerminalView: NSViewRepresentable {
 final class TerminalTextView: NSTextView {
     var onKey: ((Data) -> Void)?
     var onResize: ((Int, Int) -> Void)?
+    var onToggleInput: (() -> Void)?
+    var onAppearanceChange: (() -> Void)?
 
     private var lastCols = 0
     private var lastRows = 0
@@ -49,22 +89,23 @@ final class TerminalTextView: NSTextView {
         isEditable = false
         isSelectable = false
         isRichText = true
-        drawsBackground = true
-        backgroundColor = NSColor(calibratedWhite: 0.08, alpha: 1)
+        drawsBackground = false
+        backgroundColor = .clear
         textContainerInset = NSSize(width: 8, height: 8)
         textContainer?.lineFragmentPadding = 0
-        textContainer?.widthTracksTextView = false
+        textContainer?.widthTracksTextView = true
         textContainer?.containerSize = NSSize(
-            width: CGFloat.greatestFiniteMagnitude,
+            width: 0,
             height: CGFloat.greatestFiniteMagnitude
         )
-        isHorizontallyResizable = true
-        isVerticallyResizable = true
+        isHorizontallyResizable = false
+        isVerticallyResizable = false
+        autoresizingMask = []
         font = terminalFont
     }
 
     override var acceptsFirstResponder: Bool { true }
-    override var isOpaque: Bool { true }
+    override var isOpaque: Bool { false }
 
     override func setFrameSize(_ newSize: NSSize) {
         super.setFrameSize(newSize)
@@ -85,6 +126,21 @@ final class TerminalTextView: NSTextView {
 
     override func mouseDown(with event: NSEvent) {
         window?.makeFirstResponder(self)
+    }
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        onAppearanceChange?()
+        needsDisplay = true
+    }
+
+    override func performKeyEquivalent(with event: NSEvent) -> Bool {
+        if event.modifierFlags.contains(.command),
+           event.charactersIgnoringModifiers?.lowercased() == "i" {
+            onToggleInput?()
+            return true
+        }
+        return super.performKeyEquivalent(with: event)
     }
 
     override func keyDown(with event: NSEvent) {
@@ -117,6 +173,7 @@ final class TerminalTextView: NSTextView {
         guard let storage = textStorage else { return }
         if !storage.isEqual(to: attributed) {
             storage.setAttributedString(attributed)
+            needsDisplay = true
         }
     }
 
@@ -124,6 +181,7 @@ final class TerminalTextView: NSTextView {
         let inset = textContainerInset
         let width = max(1, bounds.width - inset.width * 2)
         let height = max(1, bounds.height - inset.height * 2)
+        textContainer?.containerSize = NSSize(width: width, height: .greatestFiniteMagnitude)
         let charWidth = max(1, ("M" as NSString).size(withAttributes: [.font: terminalFont]).width)
         let lineHeight = max(1, ceil(terminalFont.ascender - terminalFont.descender + terminalFont.leading))
         let cols = max(20, Int(floor(width / charWidth)))

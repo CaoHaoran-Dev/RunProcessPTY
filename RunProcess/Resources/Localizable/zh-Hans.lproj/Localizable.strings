@@ -134,6 +134,8 @@
 "settings.pty.hint" = "需要先开启会话模式。开启后本地会话命令会在伪终端（PTY）中执行，nano、vim 等交互式终端程序可以正常运行。仅影响新打开的窗口。";
 "settings.pty.interaction" = "PTY 与 PTY 交互";
 "settings.pty.interaction.hint" = "实验性的 PTY 与 PTY 远程交互开关；目前仅保存设置，不影响原有远程连接。";
+"terminal.input.hint" = "PTY 输入 ⇄ RunProcess 输入";
+"terminal.toggle.input" = "切换输入 (⌘I)";
 
 
 /* ========== Settings — Shortcut ========== */

@@ -393,9 +393,37 @@ class CommandViewModel: ObservableObject {
     }
 
     func terminalResize(cols: Int, rows: Int) {
+        guard cols != terminalEmulator.cols || rows != terminalEmulator.rows else {
+            terminalResizeHandler?(cols, rows)
+            return
+        }
         terminalEmulator.resize(cols: cols, rows: rows)
         terminalAttributed = terminalEmulator.render()
         terminalResizeHandler?(cols, rows)
+    }
+
+    func refreshTerminalRendering() {
+        guard isTerminalActive else { return }
+        terminalAttributed = terminalEmulator.render()
+    }
+
+    /// 在 PTY 终端输入和 RunProcess 命令输入之间切换焦点（⌘I）。
+    func toggleTerminalInput() {
+        guard isTerminalActive else { return }
+        if let window = session?.window, window.firstResponder is TerminalTextView {
+            focusCommandInputDirect()
+        } else {
+            terminalFocusHandler?()
+        }
+    }
+
+    private func focusCommandInputDirect() {
+        if let coordinator = textFieldCoordinator {
+            coordinator.forceFocus()
+        } else if let tv = textField as? NSTextView, let win = session?.window {
+            win.makeKey()
+            win.makeFirstResponder(tv)
+        }
     }
 
     func endInteractiveTerminal() {

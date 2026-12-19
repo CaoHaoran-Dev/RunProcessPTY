@@ -96,7 +96,11 @@ struct ContentView: View {
             viewModel.session?.setContentHeight(newHeight)
         }
         .onChange(of: viewModel.isTerminalActive) { active in
-            if !active { restoreInputFocus() }
+            if active {
+                DispatchQueue.main.async { isFocused = false }
+            } else {
+                restoreInputFocus()
+            }
         }
         // 👇 新增：监听菜单栏切换远程主机的广播
         .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("RemoteHostDidChange"))) { notification in
@@ -122,7 +126,7 @@ struct ContentView: View {
 
     private var contentHeight: CGFloat {
         if viewModel.isTerminalActive {
-            return 420
+            return 480
         } else if uiMode == .classic {
             return viewModel.outputText.isEmpty ? 140 : 120 + outputHeight
         } else {
@@ -134,10 +138,58 @@ struct ContentView: View {
 
     // MARK: - Interactive PTY
     private var terminalLayout: some View {
-        TerminalView(viewModel: viewModel)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .padding(12)
+        VStack(spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: "terminal")
+                    .foregroundColor(.secondary)
+                    .font(.system(size: 18))
+                    .frame(width: 24, height: 44)
+
+                inputField.frame(maxWidth: .infinity)
+
+                if viewModel.isRunning && viewModel.canCancel {
+                    Button(action: viewModel.cancelExecution) {
+                        Image(systemName: "stop.circle.fill")
+                            .foregroundColor(.red)
+                            .font(.system(size: 22))
+                    }
+                    .buttonStyle(.plain)
+                    .frame(width: 24, height: 44)
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .background(
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(Color(NSColor.controlBackgroundColor).opacity(0.6))
+                    .shadow(color: .black.opacity(0.08), radius: 4, x: 0, y: 2)
+            )
+
+            HStack(spacing: 8) {
+                Text(NSLocalizedString("terminal.input.hint", comment: ""))
+                    .font(.system(size: 11))
+                    .foregroundColor(.secondary)
+                Spacer()
+                Button(NSLocalizedString("terminal.toggle.input", comment: "")) {
+                    viewModel.toggleTerminalInput()
+                }
+                .buttonStyle(.plain)
+                .font(.system(size: 11))
+                .foregroundColor(.accentColor)
+            }
+            .padding(.horizontal, 4)
+
+            TerminalView(viewModel: viewModel)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .background(Color.clear)
+        }
+        .padding(12)
+        .background(
+            uiMode == .lite
+                ? AnyView(liteGlassBackground)
+                : AnyView(Color.clear)
+        )
     }
 
     // MARK: - Classic
@@ -266,12 +318,15 @@ struct ContentView: View {
             onOptionEnter: executeWithSudoDirectly,
             onUp: { viewModel.navigateHistoryUp() },
             onDown: { viewModel.navigateHistoryDown() },
+            onToggleInput: { viewModel.toggleTerminalInput() },
             onCoordinatorReady: { coordinator in
                 viewModel.registerTextFieldCoordinator(coordinator)
             }
         )
         .focused($isFocused)
-        .onAppear { isFocused = true }
+        .onAppear {
+            if !viewModel.isTerminalActive { isFocused = true }
+        }
         .frame(height: 44)
         .overlay(
             NSViewAccessor { nsView in viewModel.registerTextField(nsView) }
