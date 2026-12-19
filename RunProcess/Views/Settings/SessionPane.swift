@@ -19,10 +19,6 @@ struct SessionPane: View {
                 .disabled(!isZsh)
                 .onChange(of: sessionModeEnabled) { enabled in
                     AppSettings.sessionModeEnabled = enabled
-                    if !enabled {
-                        ptyEnabled = false
-                        AppSettings.ptyEnabled = false
-                    }
                 }
 
             Text(NSLocalizedString("settings.session.description", comment: ""))
@@ -41,12 +37,7 @@ struct SessionPane: View {
 
             Toggle(NSLocalizedString("settings.pty.enabled", comment: ""), isOn: $ptyEnabled)
                 .font(.system(size: 13))
-                .disabled(!sessionModeEnabled || !isZsh)
                 .onChange(of: ptyEnabled) { enabled in
-                    if enabled && (!sessionModeEnabled || !isZsh) {
-                        ptyEnabled = false
-                        return
-                    }
                     AppSettings.ptyEnabled = enabled
                 }
 
@@ -57,17 +48,15 @@ struct SessionPane: View {
         }
         .onAppear {
             isZsh = AppSettings.isZshShell
+            ptyEnabled = AppSettings.ptyEnabled
             if !isZsh {
                 sessionModeEnabled = false
-                ptyEnabled = false
             }
-            if !sessionModeEnabled { ptyEnabled = false }
         }
         .onReceive(NotificationCenter.default.publisher(for: .runProcessShellDidChange)) { _ in
             isZsh = AppSettings.isZshShell
             if !isZsh {
                 sessionModeEnabled = false
-                ptyEnabled = false
             }
         }
     }

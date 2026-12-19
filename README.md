@@ -129,7 +129,7 @@ Choose the shell in **Settings → General → Shell**. RunProcess supports cust
 
 ### PTY mode
 
-PTY Mode is an option inside **Settings → Session** and requires **Session Mode** to be enabled first. With both enabled, newly opened session windows run commands in a persistent pseudo-terminal (PTY), and interactive programs such as `nano` and `vim` work with keyboard input and screen rendering.
+PTY Mode is available in **Settings → Session** and does not require Session Mode. When enabled, local commands run in a pseudo-terminal (PTY) so interactive programs such as `nano` and `vim` work with keyboard input and screen rendering. When Session Mode is also enabled, newly opened session windows use a persistent PTY shell.
 
 The experimental **PTY-to-PTY Interaction** switch in **Settings → General** is stored for future remote PTY interaction. It currently does not change existing remote connections, so older remote clients can still connect.
 

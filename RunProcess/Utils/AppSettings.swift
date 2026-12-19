@@ -149,12 +149,7 @@ enum AppSettings {
             guard isZshShell else { return false }
             return defaults.bool(forKey: Keys.sessionModeEnabled)
         }
-        set {
-            defaults.set(newValue, forKey: Keys.sessionModeEnabled)
-            if !newValue {
-                defaults.set(false, forKey: Keys.ptyEnabled)
-            }
-        }
+        set { defaults.set(newValue, forKey: Keys.sessionModeEnabled) }
     }
 
     // MARK: - 默认工作目录
@@ -332,17 +327,8 @@ enum AppSettings {
 
     /// 本地命令通过伪终端（PTY）执行。
     static var ptyEnabled: Bool {
-        get {
-            guard sessionModeEnabled, isZshShell else { return false }
-            return defaults.bool(forKey: Keys.ptyEnabled)
-        }
-        set {
-            guard newValue, sessionModeEnabled, isZshShell else {
-                defaults.set(false, forKey: Keys.ptyEnabled)
-                return
-            }
-            defaults.set(true, forKey: Keys.ptyEnabled)
-        }
+        get { defaults.bool(forKey: Keys.ptyEnabled) }
+        set { defaults.set(newValue, forKey: Keys.ptyEnabled) }
     }
 
     /// PTY 与 PTY 交互开关。当前仅保存配置，尚未改变原有远程连接行为。

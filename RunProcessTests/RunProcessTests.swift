@@ -190,15 +190,16 @@ final class AppSettingsTests: XCTestCase {
             AppSettings.ptyEnabled = oldPTY
             AppSettings.ptyInteractionEnabled = oldInteraction
         }
-        AppSettings.sessionModeEnabled = true
+        AppSettings.sessionModeEnabled = false
         AppSettings.ptyEnabled = true
         AppSettings.ptyInteractionEnabled = true
         XCTAssertTrue(AppSettings.ptyEnabled)
         XCTAssertTrue(AppSettings.ptyInteractionEnabled)
 
-        AppSettings.sessionModeEnabled = false
-        XCTAssertFalse(AppSettings.ptyEnabled, "PTY requires Session Mode")
         AppSettings.sessionModeEnabled = true
+        XCTAssertTrue(AppSettings.ptyEnabled)
+        AppSettings.sessionModeEnabled = false
+        XCTAssertTrue(AppSettings.ptyEnabled, "PTY should not depend on Session Mode")
 
         AppSettings.ptyEnabled = false
         AppSettings.ptyInteractionEnabled = false
