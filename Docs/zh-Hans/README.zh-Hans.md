@@ -1,299 +1,39 @@
-<div align="center">
+# RunProcess PTY
 
-<img src="../../Images/AppIcon.png" width="112" alt="RunProcess 应用图标">
+> [English](../../README.md) · 简体中文 · [繁體中文](../zh-Hant/README.zh-Hant.md)
 
-<h1>RunProcess PTY</h1>
-
-<p><strong>macOS 上的 Spotlight 风格命令启动器。</strong><br>
-一个快捷键，真实 shell，输出清晰可读。</p>
-
-<p>
-  <a href="#系统要求"><img src="https://img.shields.io/badge/macOS-13.0%2B-1c1c1e?style=flat-square&logo=apple&logoColor=white" alt="macOS 13+"></a>
-  <a href="#技术栈"><img src="https://img.shields.io/badge/SwiftUI-native-F05138?style=flat-square&logo=swift&logoColor=white" alt="SwiftUI"></a>
-  <a href="LICENSE.zh-Hans.md"><img src="https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square" alt="MIT License"></a>
-</p>
-
-<p>
-  <a href="#安装"><strong>下载</strong></a> ·
-  <a href="#功能">功能</a> ·
-  <a href="#快捷键">快捷键</a> ·
-  <a href="#远程-mac">远程 Mac</a> ·
-  <a href="#从源码构建">从源码构建</a>
-</p>
-
-<p><a href="../../README.md">English</a> · 简体中文 · <a href="../zh-Hant/README.zh-Hant.md">繁體中文</a></p>
-
-</div>
-
-<!-- 彩蛋线索：这篇 README 的源码里藏着 3 条注释。你找到了几条？ -->
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../Images/RunProcessDemo-Dark.png">
-    <img src="../../Images/RunProcessDemo-Light.png" alt="RunProcess 运行 fastfetch" width="100%">
-  </picture>
-</p>
-
-RunProcess 是一个轻量的 macOS 命令启动器，灵感来自 Windows 的「运行」对话框，但跑在真正的 shell 上。一个快捷键叫出来，输入命令，直接看结果——支持 ANSI 颜色、Tab 补全、历史、别名、sudo 和远程 Mac。
-
-> [!NOTE]
 > [!WARNING]
-> **实验分支** — 本仓库（`RunProcessPTY`）是 RunProcess 的 PTY 实验分支，不是正式发布版本。它没有稳定版或 Preview / Beta 通道，行为、数据格式和配置都可能随时变更。请从源码构建并自行承担使用风险。
->
-> 本分支只构建一个名为 **RunProcess PTY**（`RunProcessPTY.app`）的应用。配置中带有 `PTY` 分支标识（`PTY` 编译条件、`RunProcessBranch = PTY`、`RunProcessPTY` bundle identifier、`RunProcess-PTY` 数据目录、`pty.` 设置前缀，以及 `_runprocess-pty._tcp` Bonjour 服务），因此可以和上游 RunProcess 并存。
+> 本仓库（`RunProcessPTY`）是 [RunProcess](https://github.com/CaoHaoran-Dev/RunProcess) 的 **PTY 实验分支**。它不是正式发布版本，没有稳定版 / Preview 通道，行为、数据格式和配置都可能随时变更。
 
-<!-- 第 2 条：安装只有三步，但大多数人会跳过第三步。 -->
+本文档主要说明本分支与原版 RunProcess 的区别。原版的启动器界面、历史记录、工作流、远程 Mac、App Intents、外观风格等功能请参考上游文档。
 
-## 安装
+## 与原版 RunProcess 的区别
 
-实验分支目前需要[从源码构建](#从源码构建)。
-
-### 系统要求
-
-- macOS 13.0 或更高版本
-- Apple Silicon 或 Intel
-
-## 功能
-
-| 能力 | 你能得到 |
-| :--- | :--- |
-| **直接执行** | 任意 shell 命令，实时输出；完整 ANSI（8/16/256 色与 24 位真彩色）、Tab 补全、多行输入、拖拽文件路径、YAML 工作流。 |
-| **快速找回** | 按 frecency 排序的历史（`↑` / `↓`）、`⌘H` 模糊搜索、别名、命令建议、自定义可执行路径。 |
-| **原生体验** | 经典或极简窗口、无 / 毛玻璃 / 液态玻璃、紧凑的 Spotlight 风格面板、多窗口（各自独立会话）、失焦自动隐藏、应用内帮助。 |
-| **保持掌控** | sudo 密码只存在内存；可选「始终以 root 执行」、持久会话 shell、自定义 shell 和工作目录、可读的错误解释。 |
-| **远程 Mac** | 配对另一台 Mac，每台主机一条加密流式连接；被控端掌握 shell/PATH/超时，并按能力逐项授权、支持违禁词和审计日志。 |
-| **按你的习惯来** | App Intents 接入快捷指令和 Siri；自定义 `❯_` 菜单栏图标；八种界面语言。 |
-
-## 使用
-
-点击菜单栏的 `❯_` 图标（或按 `⌘⌥R`），输入命令，按 `Enter`。
-
-| 试试这个 | 会发生什么 |
-| :--- | :--- |
-| `ls ~/Downloads` | 列出文件 |
-| `open .` | 在 Finder 中打开当前目录 |
-| `git status` | 显示 Git 状态（带颜色） |
-| `/System/Applications/Calculator.app` | 启动计算器，`open` 前缀会自动补上 |
-
-> [!TIP]
-> 从 Finder 拖入文件会自动插入转义后的路径。`Tab` 打开补全浮窗，`↑` / `↓` 浏览历史，`⇧Enter` 换行。
-
-## 快捷键
-
-| 操作 | 按键 | 操作 | 按键 |
-| :--- | :--- | :--- | :--- |
-| 显示 / 隐藏窗口 | `⌘⌥R` | 执行 | `Enter` |
-| 新建窗口 | `⌘N` | 换行 | `⇧Enter` |
-| 隐藏窗口 | `⌘W` | 补全 | `Tab` |
-| 打开设置 | `⌘,` | 历史 | `↑` / `↓` |
-| 打开帮助 | `⌘/` | 历史搜索 | `⌘H` |
-| 检查更新 | `⌘U` | 重新执行上一条 | `⌘R` |
-| 退出 | `⌘Q` | | |
-
-`⌘⌥R` 可在 **设置 → 通用** 中自定义。
-
-## 界面
-
-### 界面模式
-
-在 **设置 → 外观 → 界面模式** 中：
-
-| 模式 | 长这样 | 适合 |
+| 方面 | 原版 RunProcess | 本 PTY 分支 |
 | :--- | :--- | :--- |
-| **经典** | 标准窗口，包含输入框、sudo 开关和输出区 | 长输出和仔细查看 |
-| **极简** | 类似 Spotlight 的单行输入，只有在有输出时才展开 | 快速执行一条命令 |
+| 分发方式 | 正式版 / 预览版、发布 ZIP、Homebrew、更新源 | 仅实验分支，从源码构建；没有 Preview / Beta 通道 |
+| 应用标识 | `RunProcess.app` | `RunProcessPTY.app`，显示名 **RunProcess PTY**，Bundle ID `com.HaoranCao.RunProcessPTY` |
+| PTY 支持 | 管道方式执行命令 | 可选的 **PTY 模式** 在真正的伪终端中执行本地命令，支持 `nano`、`vim`、`htop` 等交互式/TUI 程序 |
+| PTY 开关位置 | — | 位于 **设置 → 会话**，不依赖会话模式 |
+| 会话模式 + PTY | 常驻会话 shell 使用管道 | 两者同时开启时，常驻会话 shell 本身运行在 PTY 中 |
+| 交互程序识别 | 直接拒绝交互式命令 | 扩充白名单 + 运行时检测终端控制序列；小众 TUI/CLI 程序会自动切换到终端视图 |
+| 强制 PTY | — | 在命令输入框按 `⌘I` 可强制当前命令以 PTY 模式执行；终端激活时 `⌘I` 在 PTY 输入和 RunProcess 输入之间切换 |
+| 终端输入 | — | 完整转发键盘输入，支持 Ctrl / Option / 方向键 / 功能键、粘贴、Bracketed Paste、resize / SIGWINCH，以及 macOS 输入法组合输入（中文、日文、韩文等） |
+| 终端输出 | 输出区解析 ANSI 颜色 | 类 VT100/xterm 终端屏幕：备用屏幕、光标定位、清屏/擦除/滚动区域、宽字符、组合字符、跨 chunk UTF-8、256 色/真彩色、DEC 图形字符集 |
+| 终端外观 | — | 透明底 + 随浅色/深色外观变化的系统动态颜色；macOS 26+ 上 Lite UI 及其终端输入栏适配 Liquid Glass |
+| 别名显示 | 执行别名时输入框和历史替换为展开内容 | 每个别名可开启 **执行时显示不展开**（`keepAliasOnExecute: true`）：仍执行展开后的命令，但输入框和历史保留别名 |
+| PTY 交互开关 | — | 已移除，不再保留单独的 PTY-to-PTY 占位开关 |
+| 远程兼容性 | 远程协议 v2 | 远程服务端与协议未改动，原版远程客户端仍可连接 |
+| 数据/配置隔离 | `RunProcess` 标识与 `_runprocess._tcp` | 数据目录 `RunProcess-PTY`、设置前缀 `pty.`、Keychain 服务 `com.runprocess.pty.remote`、Bonjour `_runprocess-pty._tcp`、编译条件 `PTY`、`RunProcessBranch = PTY`；可与原版并存 |
+| 更新源 | 上游 `RunProcess` 发布页 | 更新源指向 `RunProcessPTY` 仓库 |
+| 清理的原仓库文件 | 上游包含 | 已移除 Preview target/scheme/testplan/beta plist、每夜构建工作流、发行说明、预览版分发页面、贡献/安全文档以及本地 Xcode 用户数据 |
 
-修改后只对新打开的窗口生效。
+## 新增快捷键
 
-### 外观样式
-
-在 **设置 → 外观** 中选择：
-
-| 模式 | 说明 | 支持系统 |
-| :--- | :--- | :--- |
-| 无 | 系统窗口纯色背景 | macOS 13.0 及以上 |
-| 毛玻璃 | `NSVisualEffectView` 模糊 | macOS 13.0 及以上 |
-| 液态玻璃 | 原生 Liquid Glass 材质 | macOS 26 及以上 |
-
-macOS 15 及以下默认毛玻璃，macOS 26 及以上默认液态玻璃。不支持的系统会隐藏液态玻璃选项。外观只作用于主窗口和「关于」窗口；设置和帮助窗口沿用系统外观。
-
-### 窗口行为
-
-RunProcess 是菜单栏应用：Dock 图标隐藏，主窗口是紧凑的 Spotlight 风格面板，会随输出内容展开。默认失去焦点后自动隐藏所有窗口，和 Spotlight 一致，可在 **设置 → 通用** 中关闭。
-
-### 帮助
-
-按 `⌘/` 或从菜单栏选择 **RunProcess 帮助**。帮助窗口有侧边栏，涵盖概述、键盘快捷键、命令技巧、会话模式、以 root 执行、别名、外观和远程执行。
-
-## Shell 与执行
-
-### Shell
-
-在 **设置 → 通用 → Shell** 中选择执行命令所用的 Shell。RunProcess 支持自定义 Shell，例如 `bash`、`fish`，但 **会话模式** 和 **自定义 PATH 注入** 需要 `zsh`。
-
-### PTY 模式
-
-**PTY 模式** 位于 **设置 → 会话**，不再依赖会话模式。开启后本地命令会在伪终端（PTY）中执行，`nano`、`vim` 等交互式程序可以正常接收键盘输入并渲染界面。程序还会根据输出中的终端控制序列在运行时自动识别交互式工具，小众 TUI 无需加入白名单。如果同时开启会话模式，新打开的会话窗口会使用常驻 PTY shell。
-
-在命令输入框中按 `⌘I`，可以强制让当前命令以交互式 PTY 模式执行。
-
-### 会话模式
-
-在 **设置 → 会话** 中开启。只影响新打开的窗口。
-
-会话模式下，每个窗口持有一个长驻 `zsh` 进程，`cd`、`export` 等命令会在该窗口的后续命令中生效，行为更像真实终端。
-
-窗口标题会显示为 `RunProcess - 会话模式 — <当前目录>`。
-
-| 行为 | 非会话模式 | 会话模式 |
-| :--- | :--- | :--- |
-| `cd` 后下一条命令 | 仍在默认工作目录 | 已切换到新目录 |
-| `export` 后下一条命令 | 环境变量丢失 | 环境变量保留 |
-| 启动开销 | 每条命令新开 shell | 一次启动，后续复用 |
-| 隔离性 | 完全隔离 | 会话内共享状态 |
-
-### Sudo
-
-勾选「以 root 执行」后执行命令，会弹出密码框。
-
-每次执行 sudo 命令都需要重新输入密码。密码仅在当次执行期间存在于内存中，不会被存储或记录。
-
-在 **设置 → Sudo** 中开启 **默认以 root 执行**，主界面的 sudo 开关会锁定为开且不可改，图标变成实心锁。每次执行仍会弹出密码框。
-
-### 路径
-
-**设置 → 路径** 面板有两个部分。
-
-**默认工作目录** 配置新窗口的工作目录。不设置时使用用户主目录；如果设置的路径不存在，会自动回退到用户主目录，并在设置面板中显示警告。
-
-**自定义路径** 添加文件夹，里面的命令行工具和 `.app` 可以直接用名字运行。
-
-| 输入 | 运行 |
+| 操作 | 按键 |
 | :--- | :--- |
-| `myscript`（在 `~/bin`，已添加到这里） | `~/bin/myscript` |
-| `fastfetch`（Homebrew 安装） | `/opt/homebrew/bin/fastfetch` |
-| `Safari`（`/Applications` 已添加到这里） | `/Applications/Safari.app` |
-
-这里的文件夹会被 **追加到 PATH**，所以系统 PATH 和你配置文件里设置的 PATH 都会保留。命令行工具由 Shell 自己按 PATH 查找。`.app` 会大小写不敏感匹配，并通过 `open` 启动。
-
-自定义路径存放在 `~/Library/Application Support/RunProcess-PTY/paths.yml`：
-
-```yml
-paths:
-  - /Applications
-  - ~/bin
-  - /opt/homebrew/bin
-```
-
-修改后立即生效。自定义 PATH 注入需要 `zsh`。
-
-### 别名
-
-别名让你为常用命令定义短名称。在补全浮窗里，别名排在历史和命令建议前面，工作流则排在最前。
-
-| 别名 | 展开为 |
-| :--- | :--- |
-| `gs` | `git status` |
-| `gp` | `git pull --rebase` |
-| `ll` | `ls -lah` |
-| `serve` | `python3 -m http.server 8000` |
-
-自定义别名存放在 `~/Library/Application Support/RunProcess-PTY/aliases.yml`：
-
-```yml
-aliases:
-  - name: gs
-    expansion: git status
-  - name: serve
-    expansion: python3 -m http.server 8000
-```
-
-手动改文件后需要重启应用；在 **设置 → 别名** 里做的修改会立即生效。
-
-### 命令历史
-
-你在窗口里执行的每条命令都会记录。历史支撑两个功能：
-
-- **`↑` / `↓` 浏览** —— 按 frecency 排序：频次高、最近用过的排前面
-- **`⌘H` 搜索** —— 全量模糊匹配（`gst` 能匹配到 `git status`）
-
-历史存放在 `~/Library/Application Support/RunProcess-PTY/history.yml`。最多 500 条，超出时先淘汰最久未用的。可以在菜单栏点 **清除命令历史** 清空全部。
-
-### 工作流
-
-在 **设置 → 工作流** 中保存多行脚本，然后在输入框里输入工作流名称即可执行。它们存放在 `~/Library/Application Support/RunProcess-PTY/workflows.yml`：
-
-```yml
-workflows:
-  - name: deploy
-    description: Deploy to production
-    commands: |
-      git pull
-      npm run build
-```
-
-## 远程 Mac
-
-RunProcess 可以操作另一台开启了 **设置 → 远程 → 允许远程控制** 的 Mac。
-
-| 角色 | 负责 |
-| :--- | :--- |
-| **被控端** | 掌握能力（命令、工作流、root、别名、历史、文件）、违禁词、最大超时、已配对客户端和审计日志。命令使用被控端自己的 shell、工作目录和 PATH；root 命令仍需要被控端的「以 root 执行」权限。 |
-| **控制端** | 在 **设置 → 远程 → 添加主机** 里配对一次，然后在菜单栏的「远程」子菜单里选择主机。配对过程加密，并使用挑战响应认证；token 存在 Keychain。 |
-| **链路** | 每台主机一条常驻加密连接，带心跳、流式输出、取消和超时；取消或超时会终止整个远端进程组。 |
-
-配对分三步：
-
-1. 在被控端开启 **允许远程控制**，并授予需要的能力。
-2. 在控制端打开 **设置 → 远程 → 添加主机**，填入地址、端口和 6 位配对码。
-3. 在菜单栏的「远程」子菜单里选择主机。
-
-> [!IMPORTANT]
-> 3.6.3 使用 v2 协议。两台 Mac 都更新后重新配对；v1 配对会被拒绝，不会降级。
-
-协议细节见 [远程协议 v2](Remote-Protocol.zh-Hans.md)。
-
-## 快捷指令 (App Intents)
-
-RunProcess 接入了 macOS 快捷指令和 Siri，你可以使用以下动作：
-
-- **运行命令** —— 在后台执行命令并返回输出
-- **搜索命令历史** —— 查找以前执行过的命令
-- **添加别名** —— 通过快捷指令自动创建别名
-- **清除命令历史** —— 清空所有记录
-- **运行远程命令** —— 在已配对的 Mac 上执行命令
-- **搜索远程历史** —— 搜索已配对 Mac 的命令历史
-
-## 更新
-
-RunProcess 使用 [Sparkle](https://sparkle-project.org) 分发更新。
-
-- **检查更新** —— 菜单栏，或按 `⌘U`
-- **自动检查** —— 每天一次，在 **设置 → 更新** 中切换
-- **自动下载** —— 在 **设置 → 更新** 中切换；安装仍需确认
-
-更新包经过加密签名，安装前会验证。
-
-## 数据文件
-
-RunProcess PTY 把用户数据存在 `~/Library/Application Support/RunProcess-PTY/`：
-
-```
-├── aliases.yml         # 命令别名
-├── history.yml         # 命令历史（最多 500 条）
-├── paths.yml           # 自定义可执行文件搜索路径
-├── workflows.yml       # 多行工作流
-├── remote_hosts.yml    # 本机可以控制的远程主机
-├── paired_clients.yml  # 允许控制本机的设备
-├── remote_access.yml   # 远程权限和违禁词
-└── remote_audit.jsonl  # 远程执行审计日志
-```
-
-旧的 JSON 文件（`aliases.json`、`history.json`）首次启动会自动迁移。
-
-## 语言
-
-RunProcess 支持英文、简体中文、繁体中文、日文、韩文、法文、德文和西班牙文。如果想单独给 RunProcess 换个语言，去 **系统设置 → 通用 → 语言与地区 → 应用程序** 里选。这个功能需要 macOS 13 及以上。
+| 强制当前命令以 PTY 模式执行（不在终端中时） | `⌘I` |
+| 在 PTY 输入和 RunProcess 输入之间切换焦点（终端激活时） | `⌘I` |
 
 ## 从源码构建
 
@@ -311,71 +51,25 @@ xcodebuild -project RunProcess.xcodeproj \
 
 产物在 `build/Build/Products/Release/RunProcessPTY.app`。需要 Xcode 16.0 或更高版本。
 
-## 技术栈
+## 数据文件
 
-| 层 | 使用 |
-| :--- | :--- |
-| 语言与界面 | Swift、SwiftUI |
-| 更新 | [Sparkle](https://sparkle-project.org) |
-| 全局快捷键 | [KeyboardShortcuts](https://github.com/sindresorhus/KeyboardShortcuts) |
-| 远程连接 | RemoteLinkKit（Swift Package） |
-| 配置 | YAML（[Yams](https://github.com/jpsim/Yams)） |
-| 开发方式 | 人类提需求，AI 写代码 |
+用户数据存放在 `~/Library/Application Support/RunProcess-PTY/`（内部文件布局与原版一致，数据与原版隔离）：
 
-> 代码 100% 由 AI 生成，人类负责审美、挑刺和说「再改改」。
-
-<!-- 第 3 条：能读到这里的人，耐心都不错。 -->
-
-## 开发故事
-
-B 站看多了「我修复了 Linux 运行框」的视频，手痒在 macOS 上也搞了一个。
-
-本质就是个外壳套了个玻璃皮肤，输入什么执行什么。只不过这个外壳后来学会了配对 Mac、记录历史，还会在 sudo 前认真问你密码。
-
-AI 写代码，人类提需求，一下午搞定。这就是 2026 年的开发方式。
-
-## 冷知识
-
-- 菜单栏图标是模板图：浅色菜单栏下自动变黑，深色下自动变白，不用两套图。
-- 命令历史按 frecency 排序，最多 500 条；你越用它，它越懂你。
-- 默认 shell 是 `/bin/zsh`，也可以换 `bash` 或 `fish`；只是会话模式和自定义 PATH 会罢工。
-- 「RunProcess」不是缩写，就是字面意思：run a process。
-
-## 彩蛋
-
-<details>
-<summary>点开有惊喜（真的）</summary>
-
-你居然真的点开了。
-
-好吧，告诉你几个秘密：
-
-1. 菜单栏图标里的 `❯` 是专门选的，尖角比 `>` 更圆，和 macOS 的圆角更搭。
-2. App 图标和菜单栏图标都保留了 `>_` 的轮廓：一个有玻璃底，一个是单色模板图。
-3. 这个项目最早是在一个下午写完的——至少人类是这么跟 AI 说的。
-4. 这篇 README 的源码里还藏着几条注释。你已经找到几条了？
-
-现在可以关掉了。去跑个 `fastfetch` 吧。
-
-</details>
-
-```console
-❯_ echo "there is no place like ~"
-there is no place like ~
-❯_ sudo make me a sandwich
-Password:
-Okay.
-❯_ _
+```
+├── aliases.yml
+├── history.yml
+├── paths.yml
+├── workflows.yml
+├── remote_hosts.yml
+├── paired_clients.yml
+├── remote_access.yml
+└── remote_audit.jsonl
 ```
 
-## 实验分支
-
-本分支用于在 RunProcess 上进行 PTY 相关实验开发，尚不适合日常使用，也不提供稳定性保证；接口、存储格式和远程协议都可能随时变化。CI 在 `main`、`master`、`dev` 和 `pty` 分支运行。已移除只适用于上游仓库的文件：每夜构建工作流、发行说明、预览版分发页面，以及贡献/安全文档。
+远程协议文档：[Remote Protocol v2](Remote-Protocol.zh-Hans.md)。
 
 本项目基于 [MIT License](LICENSE.zh-Hans.md) 开源。
 
 <div align="center">
   <sub>MIT © 2026 <a href="https://github.com/CaoHaoran-Dev">CaoHaoran-Dev</a></sub>
 </div>
-
-<!-- 骗你的，其实有 4 条。 -->

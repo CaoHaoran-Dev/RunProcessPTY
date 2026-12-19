@@ -1,295 +1,39 @@
-<div align="center">
+# RunProcess PTY
 
-<img src="Images/AppIcon.png" width="112" alt="RunProcess app icon">
+> English · [简体中文](Docs/zh-Hans/README.zh-Hans.md) · [繁體中文](Docs/zh-Hant/README.zh-Hant.md)
 
-<h1>RunProcess PTY</h1>
-
-<p><strong>A Spotlight-style command launcher for macOS.</strong><br>
-One hotkey away, with a real shell and readable output.</p>
-
-<p>
-  <a href="#requirements"><img src="https://img.shields.io/badge/macOS-13.0%2B-1c1c1e?style=flat-square&logo=apple&logoColor=white" alt="macOS 13+"></a>
-  <a href="#tech-stack"><img src="https://img.shields.io/badge/SwiftUI-native-F05138?style=flat-square&logo=swift&logoColor=white" alt="SwiftUI"></a>
-  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square" alt="MIT License"></a>
-</p>
-
-<p>
-  <a href="#installation"><strong>Download</strong></a> ·
-  <a href="#features">Features</a> ·
-  <a href="#keyboard-shortcuts">Keyboard shortcuts</a> ·
-  <a href="#remote-macs">Remote Macs</a> ·
-  <a href="#build-from-source">Build from source</a>
-</p>
-
-<p>English · <a href="Docs/zh-Hans/README.zh-Hans.md">简体中文</a> · <a href="Docs/zh-Hant/README.zh-Hant.md">繁體中文</a></p>
-
-</div>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="Images/RunProcessDemo-Dark.png">
-    <img src="Images/RunProcessDemo-Light.png" alt="RunProcess running fastfetch" width="100%">
-  </picture>
-</p>
-
-RunProcess is a lightweight macOS command launcher in the spirit of the Windows Run dialog, rebuilt around a real shell. Summon it with a hotkey, type a command, and read the result — with ANSI colors, tab completion, history, aliases, sudo, and remote Macs.
-
-> [!NOTE]
 > [!WARNING]
-> **Experimental branch** — This repository (`RunProcessPTY`) is an experimental PTY branch of RunProcess, not an official release. It has no Stable or Preview/Beta channel, and its behavior, data format, and configuration may change without notice. Build it from source and use it at your own risk.
->
-> It builds a single app named **RunProcess PTY** (`RunProcessPTY.app`). Its configs carry the `PTY` branch marker (`PTY` compile condition, `RunProcessBranch = PTY`, `RunProcessPTY` bundle identifier, `RunProcess-PTY` data directory, `pty.` defaults prefix, and the `_runprocess-pty._tcp` Bonjour service) so it can coexist with upstream RunProcess.
+> This repository (`RunProcessPTY`) is an **experimental PTY branch** of [RunProcess](https://github.com/CaoHaoran-Dev/RunProcess). It is not an official release, has no Stable/Preview channels, and its behavior, data format, and configuration may change without notice.
 
-## Installation
+This README only documents differences from the upstream RunProcess project. For the original feature set (launcher UI, history, workflows, remote Macs, App Intents, visual styles, and so on), refer to the upstream documentation.
 
-Experimental builds are currently built from source (see [Build from source](#build-from-source)).
+## Differences from upstream RunProcess
 
-### Requirements
-
-- macOS 13.0 or later
-- Apple Silicon or Intel
-
-## Features
-
-| Area | What you get |
-| :--- | :--- |
-| **Run anything** | Any shell command with live output, full ANSI (8/16/256 colors and 24-bit truecolor), tab completion, multi-line input, drag-and-drop file paths, and YAML workflows. |
-| **Find it again** | Frecency-ranked history (`↑` / `↓`), fuzzy search with `⌘H`, aliases, command suggestions, and custom executable paths. |
-| **Feel native** | Classic or Lite window, None / Frosted Glass / Liquid Glass, a compact Spotlight-style panel, multiple windows (each an independent session), hide on deactivate, and in-app Help. |
-| **Stay in control** | Sudo passwords are used only in memory; optional always-root mode, persistent session shell, custom shell and working directory, and readable error explanations. |
-| **Go remote** | Pair another Mac, keep one encrypted streaming connection per host, let the host own shell/PATH/timeout, and enforce per-capability permissions, blocked words, and an audit log. |
-| **Make it yours** | App Intents for Shortcuts and Siri; a custom `❯_` menu bar icon; eight interface languages. |
-
-## Usage
-
-Click the `❯_` icon in the menu bar (or press `⌘⌥R`), type a command, and press `Enter`.
-
-| Try this | What happens |
-| :--- | :--- |
-| `ls ~/Downloads` | List files |
-| `open .` | Open the current directory in Finder |
-| `git status` | Show Git status, with colors |
-| `/System/Applications/Calculator.app` | Opens Calculator; the `open` prefix is added for you |
-
-> [!TIP]
-> Drag a file from Finder to insert its escaped path. `Tab` opens the completion popup, `↑` / `↓` walk history, and `⇧Enter` adds a new line.
-
-## Keyboard shortcuts
-
-| Action | Key | Action | Key |
-| :--- | :--- | :--- | :--- |
-| Show / hide window | `⌘⌥R` | Execute | `Enter` |
-| New window | `⌘N` | New line | `⇧Enter` |
-| Hide window | `⌘W` | Completion | `Tab` |
-| Open Settings | `⌘,` | History | `↑` / `↓` |
-| Open Help | `⌘/` | History search | `⌘H` |
-| Check for updates | `⌘U` | Re-run last command | `⌘R` |
-| Quit | `⌘Q` | | |
-
-`⌘⌥R` is configurable in **Settings → General**.
-
-## Interface
-
-### Interface modes
-
-In **Settings → Appearance → Interface Mode**:
-
-| Mode | Looks like | Best for |
+| Area | Upstream RunProcess | This PTY branch |
 | :--- | :--- | :--- |
-| **Classic** | The standard window with input, sudo toggle, and output area | Long output and detailed inspection |
-| **Lite** | A minimal, Spotlight-style single line that expands only when there is output | Quick one-liners |
+| Distribution | Stable and Preview channels, release ZIPs, Homebrew, update feeds | Experimental branch only; build from source; no Preview/Beta channel |
+| App identity | `RunProcess.app` | `RunProcessPTY.app`, display name **RunProcess PTY**, bundle ID `com.HaoranCao.RunProcessPTY` |
+| PTY support | Pipe-based command execution | Optional **PTY Mode** runs local commands in a real pseudo-terminal; interactive programs such as `nano`, `vim`, `htop`, and other TUIs work |
+| PTY setting | — | Located under **Settings → Session**; independent of Session Mode |
+| Session Mode + PTY | Persistent shell uses pipes | When both are enabled, the persistent session shell itself runs inside a PTY |
+| Interactive detection | Interactive commands are rejected | Expanded whitelist plus runtime detection of terminal control sequences; niche TUI/CLI tools switch to the terminal automatically |
+| Force PTY | — | Press `⌘I` in the command input to force the current command into PTY mode; inside an active terminal `⌘I` toggles focus between PTY input and RunProcess input |
+| Terminal input | — | Full keyboard input forwarding, Ctrl/Option/navigation/function keys, paste, bracketed paste, resize/SIGWINCH, and macOS IME composition for multilingual text |
+| Terminal output | ANSI color parsing in the output view | VT100/xterm-style terminal screen with alternate screen, cursor movement, erase/scroll regions, wide characters, combining marks, UTF-8 split chunks, 256/truecolor, and DEC special graphics |
+| Terminal appearance | — | Transparent background with dynamic light/dark system colors; Lite UI and its terminal input bar follow Liquid Glass on macOS 26+ |
+| Alias display | Executing an alias replaces the input and history with its expansion | Per-alias option **Keep alias unexpanded when executing** (`keepAliasOnExecute: true`); the expansion still runs, but the input field and history keep the alias name |
+| PTY interaction switch | — | Removed; there is no separate PTY-to-PTY placeholder switch |
+| Remote compatibility | Remote protocol v2 | Remote server/protocol is unchanged, so original remote clients can still connect |
+| Data/config isolation | `RunProcess` identifiers and `_runprocess._tcp` | Data directory `RunProcess-PTY`, defaults prefix `pty.`, Keychain service `com.runprocess.pty.remote`, Bonjour `_runprocess-pty._tcp`, compile condition `PTY`, `RunProcessBranch = PTY`; coexists with upstream RunProcess |
+| Update feed | Upstream `RunProcess` releases | Update feeds point to the `RunProcessPTY` repository |
+| Removed upstream-only files | Included in upstream | Preview target/scheme/testplan/beta plist, nightly workflow, release notes, preview distribution page, contributing/security docs, and stale Xcode user data were removed |
 
-Changes take effect in newly opened windows.
+## New keyboard shortcut
 
-### Appearance styles
-
-Three modes are available in **Settings → Appearance**:
-
-| Mode | Description | Availability |
-| :--- | :--- | :--- |
-| None | Solid system window background | macOS 13.0 and later |
-| Frosted Glass | `NSVisualEffectView` blur | macOS 13.0 and later |
-| Liquid Glass | Native Liquid Glass material | macOS 26 and later |
-
-The default is Frosted Glass on macOS 15 and earlier, and Liquid Glass on macOS 26 and later. The Liquid Glass option is hidden on systems that do not support it. The style applies to the main window and the About window; Settings and Help keep the standard system appearance.
-
-### Window behavior
-
-RunProcess is a menu bar accessory: the Dock icon is hidden, and the main window is a compact Spotlight-style panel that expands as output appears. By default, all windows hide automatically when the app loses focus, matching Spotlight. Disable this in **Settings → General**.
-
-### Help
-
-Press `⌘/` or choose **RunProcess Help** from the menu bar. The help window has a sidebar covering Overview, Keyboard Shortcuts, Command Tips, Session Mode, Running as Root, Aliases, Appearance, and Remote Execution.
-
-## Shell & execution
-
-### Shell
-
-Choose the shell in **Settings → General → Shell**. RunProcess supports custom shells such as `bash` and `fish`, but **Session Mode** and **Custom PATH injection** require `zsh`.
-
-### PTY mode
-
-PTY Mode is available in **Settings → Session** and does not require Session Mode. When enabled, local commands run in a pseudo-terminal (PTY) so interactive programs such as `nano` and `vim` work with keyboard input and screen rendering. Interactive tools are also detected at runtime from terminal control sequences in their output, so niche TUIs do not need to be on a whitelist. When Session Mode is also enabled, newly opened session windows use a persistent PTY shell.
-
-Press `⌘I` in the command field to force the current command to run in interactive PTY mode.
-
-### Session mode
-
-Enable it in **Settings → Session**. This only affects newly opened windows.
-
-In session mode, each window keeps a long-running shell process (requires `zsh`). `cd` and `export` persist across commands in the same window, closer to a real terminal.
-
-The window title displays `RunProcess - Session — <current directory>`.
-
-| Behavior | Non-session | Session |
-| :--- | :--- | :--- |
-| After `cd` | Still in the default working directory | Switched to the new directory |
-| After `export` | Environment variable is lost | Environment variable is retained |
-| Startup overhead | A new shell per command | One shell, reused |
-| Isolation | Fully isolated | Shared state within the session |
-
-### Sudo
-
-Enable **Run as root** before executing a command to receive a password prompt.
-
-Every sudo command asks for the password again. The password is used only in memory during execution and is never stored or logged.
-
-In **Settings → Sudo**, **Always run as root** locks the main window's sudo toggle to the on position. The toggle becomes read-only, marked with a solid lock icon. Every command still prompts for the password.
-
-### Paths
-
-**Settings → Paths** has two sections.
-
-**Default Working Directory** sets the working directory for new windows. If unset, the home directory is used. If the configured path no longer exists, RunProcess falls back to the home directory and shows a warning in Settings.
-
-**Custom Paths** adds folders whose command-line tools and `.app` bundles can be run by name.
-
-| Input | Runs |
+| Action | Key |
 | :--- | :--- |
-| `myscript` (in `~/bin`, which is added here) | `~/bin/myscript` |
-| `fastfetch` (installed via Homebrew) | `/opt/homebrew/bin/fastfetch` |
-| `Safari` (`/Applications` added here) | `/Applications/Safari.app` |
-
-Folders here are **appended to PATH**, so the system PATH and any PATH from your shell profile are preserved. Command-line tools are resolved by the shell itself. `.app` bundles are matched case-insensitively and launched with `open`.
-
-Custom paths live in `~/Library/Application Support/RunProcess-PTY/paths.yml`:
-
-```yml
-paths:
-  - /Applications
-  - ~/bin
-  - /opt/homebrew/bin
-```
-
-Changes take effect immediately. Custom PATH injection requires `zsh`.
-
-### Aliases
-
-Aliases define short names for frequently used commands. In completion they rank above history and command suggestions; workflows rank highest.
-
-| Alias | Expands to |
-| :--- | :--- |
-| `gs` | `git status` |
-| `gp` | `git pull --rebase` |
-| `ll` | `ls -lah` |
-| `serve` | `python3 -m http.server 8000` |
-
-Custom aliases live in `~/Library/Application Support/RunProcess-PTY/aliases.yml`:
-
-```yml
-aliases:
-  - name: gs
-    expansion: git status
-  - name: serve
-    expansion: python3 -m http.server 8000
-```
-
-Restart the app after editing the file by hand; changes made in **Settings → Aliases** apply immediately.
-
-### Command history
-
-Every command you run in a window is recorded. History powers two features:
-
-- **`↑` / `↓` navigation** — ranked by frecency: frequently and recently used commands rise to the top
-- **`⌘H` search** — fuzzy matching across the whole history (`gst` matches `git status`)
-
-History lives at `~/Library/Application Support/RunProcess-PTY/history.yml`. It keeps up to 500 entries and prunes the oldest least-recently-used ones first. Clear it from the menu bar with **Clear Command History**.
-
-### Workflows
-
-Save multi-line scripts as workflows in **Settings → Workflows**, then type the workflow name in the input field to run it. They live in `~/Library/Application Support/RunProcess-PTY/workflows.yml`:
-
-```yml
-workflows:
-  - name: deploy
-    description: Deploy to production
-    commands: |
-      git pull
-      npm run build
-```
-
-## Remote Macs
-
-RunProcess can drive another Mac with **Settings → Remote → Allow Remote Control** enabled.
-
-| Role | Responsibility |
-| :--- | :--- |
-| **Host** | Owns capabilities (commands, workflows, root, aliases, history, files), blocked words, maximum timeout, paired clients, and the audit log. Commands run with the host's shell, working directory, and PATH; root commands still need the host's *Run as root* permission. |
-| **Client** | Pairs once with **Settings → Remote → Add Host**, then picks the host from the menu bar. The pairing exchange is encrypted and authenticated with a challenge-response proof; the token is stored in the Keychain. |
-| **Link** | One persistent encrypted connection per host, with heartbeat, streamed output, cancel, and timeout. Cancel or timeout terminates the remote process group. |
-
-Pairing takes three steps:
-
-1. On the host, enable **Allow Remote Control** and grant the capabilities you want.
-2. On the client, choose **Settings → Remote → Add Host** and enter the address, ports, and the 6-digit code.
-3. Pick the host from the menu bar's Remote submenu.
-
-> [!IMPORTANT]
-> 3.6.3 uses protocol v2. Update both Macs and pair the host again; v1 pairings are rejected rather than downgraded.
-
-For the wire-level details, see [Remote Protocol v2](Docs/en/Remote-Protocol.md).
-
-## App Intents
-
-RunProcess integrates with macOS Shortcuts and Siri:
-
-- **Run Command** — execute a command in the background and return the output
-- **Search Command History** — find previously executed commands
-- **Add Alias** — create a new alias programmatically
-- **Clear Command History** — wipe the history
-- **Run Remote Command** — execute a command on a paired Mac
-- **Search Remote History** — search a paired Mac's command history
-
-## Updates
-
-RunProcess uses [Sparkle](https://sparkle-project.org) to deliver updates.
-
-- **Check for Updates** — menu bar, or `⌘U`
-- **Automatic checks** — once a day, toggled in **Settings → Updates**
-- **Automatic downloads** — toggled in **Settings → Updates**; installation still requires confirmation
-
-Update packages are cryptographically signed and verified before installation.
-
-## Data files
-
-RunProcess PTY stores user data in `~/Library/Application Support/RunProcess-PTY/`:
-
-```
-├── aliases.yml         # command aliases
-├── history.yml         # command history (max 500 entries)
-├── paths.yml           # custom executable search paths
-├── workflows.yml       # multi-line workflows
-├── remote_hosts.yml    # remote hosts this Mac can control
-├── paired_clients.yml  # devices allowed to control this Mac
-├── remote_access.yml   # remote capabilities and blocked words
-└── remote_audit.jsonl  # remote execution audit log
-```
-
-Older JSON files (`aliases.json`, `history.json`) are migrated automatically on first launch.
-
-## Language
-
-RunProcess supports English, Simplified Chinese, Traditional Chinese, Japanese, Korean, French, German, and Spanish. To use a different language for RunProcess only, go to **System Settings → General → Language & Region → Applications** and select RunProcess. Requires macOS 13 or later.
+| Force current command to execute in PTY mode (outside terminal) | `⌘I` |
+| Toggle focus between PTY input and RunProcess input (inside terminal) | `⌘I` |
 
 ## Build from source
 
@@ -307,19 +51,22 @@ xcodebuild -project RunProcess.xcodeproj \
 
 The built app is at `build/Build/Products/Release/RunProcessPTY.app`. Requires Xcode 16.0 or later.
 
-## Tech stack
+## Data files
 
-| Layer | Built with |
-| :--- | :--- |
-| Language & UI | Swift, SwiftUI |
-| Updates | [Sparkle](https://sparkle-project.org) |
-| Global shortcuts | [KeyboardShortcuts](https://github.com/sindresorhus/KeyboardShortcuts) |
-| Remote link | RemoteLinkKit (Swift package) |
-| Configuration | YAML via [Yams](https://github.com/jpsim/Yams) |
+User data is stored in `~/Library/Application Support/RunProcess-PTY/` (same file layout as upstream, isolated from upstream data):
 
-## Experimental branch
+```
+├── aliases.yml
+├── history.yml
+├── paths.yml
+├── workflows.yml
+├── remote_hosts.yml
+├── paired_clients.yml
+├── remote_access.yml
+└── remote_audit.jsonl
+```
 
-This branch is for experimental PTY work on top of RunProcess. It is not ready for general use and provides no stability guarantees; APIs, storage format, and the remote protocol may change at any time. CI runs on `main`, `master`, `dev`, and `pty`. Upstream-only files (the nightly release workflow, release notes, preview distribution page, and community/governance docs) were removed.
+Remote protocol reference: [Remote Protocol v2](Docs/en/Remote-Protocol.md).
 
 RunProcess is released under the [MIT License](LICENSE.md).
 
