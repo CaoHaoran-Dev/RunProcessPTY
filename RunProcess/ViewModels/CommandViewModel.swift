@@ -672,10 +672,26 @@ enum CommandPreprocessor {
             return "open \(ShellQuoting.quote(unwrapped))"
         }
 
-        if unwrapped.contains(".app/Contents/") || unwrapped.contains(".app/Contents/MacOS/") {
-            if let range = unwrapped.range(of: ".app", options: .backwards) {
-                let appPath = String(unwrapped[..<range.upperBound])
-                return "open \(ShellQuoting.quote(appPath))"
+        if let range = unwrapped.range(of: ".app", options: .backwards) {
+            let appPath = String(unwrapped[..<range.upperBound])
+            let afterApp = String(unwrapped[range.upperBound...])
+            if afterApp.hasPrefix("/Contents/MacOS/") {
+                let executable = String(afterApp.dropFirst("/Contents/MacOS/".count))
+                // 只把「单个可执行文件名」视为主程序路径；CLI 工具可能位于
+                // xxx.app/Contents/MacOS/helper 或 Resources/...，不能误当 App 打开。
+                let components = executable.split(separator: "/", omittingEmptySubsequences: false)
+                let isSingleComponent = components.count == 1 && !executable.isEmpty && !executable.contains(" ")
+                if isSingleComponent {
+                    let infoPlist = (appPath as NSString).appendingPathComponent("Contents/Info.plist")
+                    if FileManager.default.fileExists(atPath: infoPlist) {
+                        let dict = NSDictionary(contentsOfFile: infoPlist)
+                        if let bundleExec = dict?["CFBundleExecutable"] as? String,
+                           bundleExec != executable {
+                            return trimmed
+                        }
+                    }
+                    return "open \(ShellQuoting.quote(appPath))"
+                }
             }
         }
         return trimmed
@@ -707,6 +723,7 @@ enum CommandPreprocessor {
 
         let firstPart = command.split(separator: "|").first.map(String.init) ?? command
         let trimmed = firstPart.trimmingCharacters(in: .whitespacesAndNewlines)
+        let executable = executableName(from: trimmed)
 
         // 带远程命令参数的 ssh / sftp / scp 不算交互：
         //   ssh host 'uname -a' / ssh -p 22 user@host ls -la / sftp host:path
@@ -720,19 +737,19 @@ enum CommandPreprocessor {
         }
 
         let interactive = [
-            "vim","vi","nano","emacs","top","htop","less","more",
-            "telnet","ftp",
-            "python","python3","ipython","irb","node",
+            "vim","vi","nvim","nano","pico","joe","micro","ne","emacs",
+            "top","htop","btop","glances","watch","tmux","screen",
+            "less","more","most","man","info",
+            "telnet","ftp","sftp","ssh",
+            "python","python3","ipython","irb","node","ruby","perl","php","lua",
             "mysql","psql","sqlite3",
-            "gdb","lldb","bc","dc",
+            "gdb","lldb","lldb-mi","bc","dc","fzf","ranger","mc","tig","lazygit",
             "sh","bash","zsh","fish",
             "mail","mutt","pine"
         ]
-        for cmd in interactive {
-            if trimmed == cmd || trimmed.hasPrefix(cmd + " ") {
-                if hasPipe || hasRedirect { return false }
-                return true
-            }
+        if interactive.contains(executable.lowercased()) {
+            if hasPipe || hasRedirect { return false }
+            return true
         }
         if unquoted.contains(" -i ") || unquoted.contains(" --interactive ") { return true }
         return false
@@ -747,7 +764,8 @@ enum CommandPreprocessor {
 
     private static func remoteCommandKind(_ trimmed: String) -> RemoteCommandKind? {
         let tokens = trimmed.split(separator: " ", omittingEmptySubsequences: true).map(String.init)
-        guard let tool = tokens.first?.lowercased() else { return nil }
+        guard let first = tokens.first else { return nil }
+        let tool = executableName(from: first).lowercased()
 
         switch tool {
         case "ssh":
@@ -780,6 +798,49 @@ enum CommandPreprocessor {
         default:
             return nil
         }
+    }
+
+    /// 提取命令的第一个可执行 token（支持引号包裹含空格的绝对路径）。
+    static func firstCommandToken(_ command: String) -> String {
+        let trimmed = command.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return "" }
+
+        var result = ""
+        var quote: Character?
+        var escaped = false
+        for ch in trimmed {
+            if escaped {
+                result.append(ch)
+                escaped = false
+                continue
+            }
+            if ch == "\\" && quote != "'" {
+                escaped = true
+                continue
+            }
+            if let q = quote {
+                if ch == q {
+                    quote = nil
+                } else {
+                    result.append(ch)
+                }
+                continue
+            }
+            if ch == "\"" || ch == "'" {
+                quote = ch
+                continue
+            }
+            if ch.isWhitespace { break }
+            result.append(ch)
+        }
+        return result
+    }
+
+    /// 绝对/相对路径命令取最后一段作为可执行名。
+    static func executableName(from command: String) -> String {
+        let token = firstCommandToken(command)
+        guard !token.isEmpty else { return "" }
+        return (token as NSString).lastPathComponent
     }
 
     private static let sshOptionsWithValue: Set<String> = [

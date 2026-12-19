@@ -89,6 +89,23 @@ final class CommandPreprocessorTests: XCTestCase {
         XCTAssertFalse(CommandPreprocessor.isInteractive("ls -la"))
         XCTAssertFalse(CommandPreprocessor.isInteractive("git status"))
     }
+
+    func testAbsolutePathInteractiveCommandIsDetected() {
+        XCTAssertTrue(CommandPreprocessor.isInteractive("/usr/bin/nano notes.txt"))
+        XCTAssertTrue(CommandPreprocessor.isInteractive("/opt/homebrew/bin/htop"))
+        XCTAssertTrue(CommandPreprocessor.isInteractive("\"/Users/me/My Tools/htop\""))
+        XCTAssertFalse(CommandPreprocessor.isInteractive("/bin/echo hi"))
+        XCTAssertFalse(CommandPreprocessor.isInteractive("/opt/homebrew/bin/htop | cat"))
+    }
+
+    func testAbsolutePathCLIInAppBundleIsNotOpenedAsApp() {
+        let cli = "/Applications/Code.app/Contents/Resources/app/bin/code --version"
+        XCTAssertEqual(CommandPreprocessor.process(cli), cli)
+        let helper = "/Applications/Demo.app/Contents/MacOS/helper --flag"
+        XCTAssertEqual(CommandPreprocessor.process(helper), helper)
+        XCTAssertEqual(CommandPreprocessor.process("/usr/local/bin/mytool --flag"),
+                       "/usr/local/bin/mytool --flag")
+    }
 }
 
 // MARK: - ShellQuoting
