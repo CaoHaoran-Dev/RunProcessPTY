@@ -35,8 +35,8 @@ class CommandViewModel: ObservableObject {
     var usesSessionMode: Bool = false
     weak var session: Session?
 
-    /// (command, isWorkflow, useSudo, password, onOutput, completion)
-    var executeHandler: ((String, Bool, Bool, String?, ((String) -> Void)?, @escaping (Result<String, Error>) -> Void) -> Void)?
+    /// (command, isWorkflow, useSudo, password, forcePTY, onOutput, completion)
+    var executeHandler: ((String, Bool, Bool, String?, Bool, ((String) -> Void)?, @escaping (Result<String, Error>) -> Void) -> Void)?
     var cancelHandler: (() -> Void)?
 
     private var historyIndex: Int = -1
@@ -226,7 +226,7 @@ class CommandViewModel: ObservableObject {
 
     // MARK: - 执行
 
-    func executeCommand(useSudo: Bool, password: String?,
+    func executeCommand(useSudo: Bool, password: String?, forcePTY: Bool = false,
                         completion: @escaping (String) -> Void) {
         guard !inputText.isEmpty else { return }
 
@@ -249,7 +249,7 @@ class CommandViewModel: ObservableObject {
         }
         let isWorkflow = false
 
-        let usesPTY = AppSettings.ptyEnabled
+        let usesPTY = AppSettings.ptyEnabled || forcePTY
         if !usesPTY && !processedCommand.contains("\n") && CommandPreprocessor.isInteractive(processedCommand) {
             isRunning = false
             canCancel = false
@@ -282,7 +282,7 @@ class CommandViewModel: ObservableObject {
             }
         }
 
-        handler(processedCommand, isWorkflow, useSudo, password, onOutput) { [weak self] result in
+        handler(processedCommand, isWorkflow, useSudo, password, forcePTY, onOutput) { [weak self] result in
             guard let self = self else { return }
             DispatchQueue.main.async {
                 self.isRunning = false

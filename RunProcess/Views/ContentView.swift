@@ -223,7 +223,9 @@ struct ContentView: View {
                     .frame(width: 24, height: 44)
                 }
 
-                Button(action: executeCommand) {
+                Button {
+                    executeCommand()
+                } label: {
                     Image(systemName: viewModel.isRunning ? "ellipsis.circle" : "return")
                         .foregroundColor(.secondary)
                         .font(.system(size: 20))
@@ -277,7 +279,9 @@ struct ContentView: View {
                         .padding(.trailing, 8)
                     }
                     
-                    Button(action: executeCommand) {
+                    Button {
+                        executeCommand()
+                    } label: {
                         Image(systemName: "return")
                             .foregroundColor(.secondary.opacity(0.3))
                             .font(.system(size: 16))
@@ -338,11 +342,11 @@ struct ContentView: View {
         RunTextField(
             text: $viewModel.inputText,
             onTab: viewModel.requestSuggestions,
-            onEnter: executeCommand,
+            onEnter: { executeCommand() },
             onOptionEnter: executeWithSudoDirectly,
             onUp: { viewModel.navigateHistoryUp() },
             onDown: { viewModel.navigateHistoryDown() },
-            onToggleInput: { viewModel.toggleTerminalInput() },
+            onToggleInput: { handleCommandI() },
             onCoordinatorReady: { coordinator in
                 viewModel.registerTextFieldCoordinator(coordinator)
             }
@@ -439,16 +443,25 @@ struct ContentView: View {
     }
 
     // MARK: - 逻辑
-    func executeCommand() {
+    func executeCommand(forcePTY: Bool = false) {
         guard !viewModel.inputText.isEmpty else { return }
         // 远程 root 由被控端弹出管理员授权，不需要在本机输入密码。
-        if useSudo && viewModel.activeRemoteHostId == nil {
+        if useSudo && viewModel.activeRemoteHostId == nil && !forcePTY {
             showSudoPasswordDialog = true
             sudoPassword = ""
         } else {
-            viewModel.executeCommand(useSudo: useSudo, password: nil) { _ in
+            viewModel.executeCommand(useSudo: useSudo, password: nil, forcePTY: forcePTY) { _ in
                 viewModel.closeSuggestions()
             }
+        }
+    }
+
+    /// 终端激活时切换 PTY / RunProcess 输入；否则强制用 PTY 执行当前命令。
+    func handleCommandI() {
+        if viewModel.isTerminalActive {
+            viewModel.toggleTerminalInput()
+        } else if !viewModel.inputText.isEmpty {
+            executeCommand(forcePTY: true)
         }
     }
 

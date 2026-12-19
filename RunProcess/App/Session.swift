@@ -103,11 +103,12 @@ final class Session {
             shell.start()
         }
 
-        viewModel.executeHandler = { [weak self] command, isWorkflow, useSudo, password, onOutput, completion in
+        viewModel.executeHandler = { [weak self] command, isWorkflow, useSudo, password, forcePTY, onOutput, completion in
             self?.execute(command: command,
                           isWorkflow: isWorkflow,
                           useSudo: useSudo,
                           password: password,
+                          forcePTY: forcePTY,
                           onOutput: onOutput,
                           completion: completion)
         }
@@ -270,6 +271,7 @@ final class Session {
                          isWorkflow: Bool,
                          useSudo: Bool,
                          password: String?,
+                         forcePTY: Bool,
                          onOutput: ((String) -> Void)?,
                          completion: @escaping (Result<String, Error>) -> Void) {
 
@@ -314,6 +316,16 @@ final class Session {
             return
         } else {
             print("💻 [Session.execute] 路由结论：执行【本地】")
+        }
+
+        if forcePTY {
+            let forcedCommand = useSudo ? "sudo \(command)" : command
+            executeWithPTY(forcedCommand,
+                           timeout: 0,
+                           onOutput: nil,
+                           forceInteractive: true,
+                           completion: completion)
+            return
         }
 
         if useSudo {
@@ -382,6 +394,7 @@ final class Session {
     private func executeWithPTY(_ command: String,
                                 timeout: TimeInterval,
                                 onOutput: ((String) -> Void)?,
+                                forceInteractive: Bool = false,
                                 completion: @escaping (Result<String, Error>) -> Void) {
         let extraPath: String
         if AppSettings.isZshShell && AppSettings.customPathEnabled {
@@ -390,7 +403,7 @@ final class Session {
             extraPath = ""
         }
 
-        let knownInteractive = CommandPreprocessor.isInteractive(command)
+        let knownInteractive = forceInteractive || CommandPreprocessor.isInteractive(command)
         let detector = TerminalInteractionDetector()
         let box = PTYExecutionBox()
         let onData: (Data) -> Void = { [weak self] data in
