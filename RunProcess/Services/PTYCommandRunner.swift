@@ -27,6 +27,11 @@ nonisolated final class PTYCommandRunner: @unchecked Sendable {
         func resize(cols: Int, rows: Int) {
             run?.resize(cols: cols, rows: rows)
         }
+
+        /// 运行时检测到交互输出后切到交互模式并取消超时。
+        func markInteractive() {
+            run?.markInteractive()
+        }
     }
 
     private let maxOutputSize = 10 * 1024 * 1024
@@ -149,6 +154,7 @@ private nonisolated final class Run: @unchecked Sendable {
     private var truncated = false
     private var timedOut = false
     private var cancelled = false
+    private var interactive = false
     private var eof = false
     private var exited = false
     private var exitStatus: Int32 = 0
@@ -222,7 +228,7 @@ private nonisolated final class Run: @unchecked Sendable {
         let work = DispatchWorkItem { [weak self] in
             guard let self else { return }
             self.queue.async {
-                guard !self.finished, !self.exited, !self.timedOut else { return }
+                guard !self.finished, !self.exited, !self.timedOut, !self.interactive else { return }
                 self.timedOut = true
                 self.killProcessGroup()
             }
@@ -232,6 +238,15 @@ private nonisolated final class Run: @unchecked Sendable {
             deadline: .now() + timeout,
             execute: work
         )
+    }
+
+    func markInteractive() {
+        queue.async {
+            guard !self.finished, !self.exited else { return }
+            self.interactive = true
+            self.timeoutWork?.cancel()
+            self.timeoutWork = nil
+        }
     }
 
     func cancel() {

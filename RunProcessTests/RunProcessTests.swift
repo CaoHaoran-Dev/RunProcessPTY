@@ -337,6 +337,35 @@ final class TerminalEmulatorTests: XCTestCase {
     }
 }
 
+// MARK: - Terminal Interaction Detector
+
+final class TerminalInteractionDetectorTests: XCTestCase {
+
+    func testPlainColoredOutputIsNotInteractive() {
+        let detector = TerminalInteractionDetector()
+        let data = Data("hello\r\n\u{1B}[31mred\u{1B}[0m\r\n".utf8)
+        XCTAssertFalse(detector.feed(data))
+        XCTAssertFalse(detector.isInteractive)
+    }
+
+    func testControlSequenceAcrossChunksIsDetected() {
+        let detector = TerminalInteractionDetector()
+        XCTAssertFalse(detector.feed(Data("\u{1B}[?104".utf8)))
+        XCTAssertTrue(detector.feed(Data("9h\u{1B}[H".utf8)))
+        XCTAssertTrue(detector.isInteractive)
+        let buffered = String(decoding: detector.takeBufferedData(), as: UTF8.self)
+        XCTAssertEqual(buffered, "\u{1B}[?1049h\u{1B}[H")
+    }
+
+    func testCursorAndQuerySequencesAreDetected() {
+        let cursor = TerminalInteractionDetector()
+        XCTAssertTrue(cursor.feed(Data("\u{1B}[2J".utf8)))
+
+        let query = TerminalInteractionDetector()
+        XCTAssertTrue(query.feed(Data("\u{1B}[6n".utf8)))
+    }
+}
+
 // MARK: - CommandHistory
 
 final class CommandHistoryTests: XCTestCase {

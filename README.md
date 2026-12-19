@@ -129,7 +129,7 @@ Choose the shell in **Settings → General → Shell**. RunProcess supports cust
 
 ### PTY mode
 
-PTY Mode is available in **Settings → Session** and does not require Session Mode. When enabled, local commands run in a pseudo-terminal (PTY) so interactive programs such as `nano` and `vim` work with keyboard input and screen rendering. When Session Mode is also enabled, newly opened session windows use a persistent PTY shell.
+PTY Mode is available in **Settings → Session** and does not require Session Mode. When enabled, local commands run in a pseudo-terminal (PTY) so interactive programs such as `nano` and `vim` work with keyboard input and screen rendering. Interactive tools are also detected at runtime from terminal control sequences in their output, so niche TUIs do not need to be on a whitelist. When Session Mode is also enabled, newly opened session windows use a persistent PTY shell.
 
 ### Session mode
 

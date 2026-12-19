@@ -446,6 +446,17 @@ final class PersistentShell {
         }
     }
 
+    /// 运行时检测到命令开始使用终端控制序列时，把当前命令切换为交互模式：
+    /// 取消超时并保留原始输出给终端视图。
+    func markCurrentCommandInteractive() {
+        queue.async { [weak self] in
+            guard let self = self, self.pendingCompletion != nil else { return }
+            self.pendingInteractive = true
+            self.pendingTimeoutWork?.cancel()
+            self.pendingTimeoutWork = nil
+        }
+    }
+
     func resize(cols: Int, rows: Int) {
         guard usesPTY, cols > 0, rows > 0 else { return }
         queue.async { [weak self] in

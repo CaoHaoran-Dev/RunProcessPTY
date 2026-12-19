@@ -323,28 +323,51 @@ final class Session {
             }
             sudoAuth.executeSudo(command, password: password, timeout: 10.0, completion: completion)
         } else if usesSessionMode, let shell = persistentShell {
-            let interactive = AppSettings.ptyEnabled && CommandPreprocessor.isInteractive(command)
-            if interactive {
+            let ptyEnabled = AppSettings.ptyEnabled
+            let knownInteractive = ptyEnabled && CommandPreprocessor.isInteractive(command)
+            let detector = TerminalInteractionDetector()
+            if knownInteractive {
                 viewModel.beginInteractiveTerminal(
                     onInput: { [weak shell] data in shell?.writeInput(data) },
                     onResize: { [weak shell] cols, rows in shell?.resize(cols: cols, rows: rows) }
                 )
             }
+            // PTY 开启时始终监听输出：即使不在白名单里，只要出现终端控制序列
+            // 就自动切换为交互式终端视图，兼容小众 TUI / 交互式 CLI。
+            let onData: ((Data) -> Void)? = ptyEnabled ? { [weak self, weak shell] data in
+                guard let self else { return }
+                if self.viewModel.isTerminalActive {
+                    self.viewModel.feedTerminal(data)
+                } else if detector.feed(data) {
+                    self.viewModel.beginInteractiveTerminal(
+                        onInput: { [weak shell] data in shell?.writeInput(data) },
+                        onResize: { [weak shell] cols, rows in shell?.resize(cols: cols, rows: rows) }
+                    )
+                    shell?.markCurrentCommandInteractive()
+                    self.viewModel.feedTerminal(detector.takeBufferedData())
+                }
+            } : nil
             shell.execute(
                 command,
-                timeout: interactive ? 0 : 10.0,
-                interactive: interactive,
-                onData: interactive ? { [weak self] data in
-                    self?.viewModel.feedTerminal(data)
-                } : nil,
+                timeout: knownInteractive ? 0 : 10.0,
+                interactive: knownInteractive,
+                onData: onData,
                 completion: { [weak self] result in
                     DispatchQueue.main.async {
-                        if interactive {
+                        let wasTerminal = self?.viewModel.isTerminalActive ?? false
+                        if wasTerminal {
                             self?.viewModel.endInteractiveTerminal()
                         }
-                        switch result {
-                        case .success(let r): completion(.success(r.output))
-                        case .failure(let e): completion(.failure(e))
+                        if wasTerminal {
+                            switch result {
+                            case .success: completion(.success(""))
+                            case .failure(let error): completion(.failure(error))
+                            }
+                        } else {
+                            switch result {
+                            case .success(let r): completion(.success(r.output))
+                            case .failure(let e): completion(.failure(e))
+                            }
                         }
                     }
                 }
@@ -367,29 +390,51 @@ final class Session {
             extraPath = ""
         }
 
-        let interactive = CommandPreprocessor.isInteractive(command)
+        let knownInteractive = CommandPreprocessor.isInteractive(command)
+        let detector = TerminalInteractionDetector()
+        let box = PTYExecutionBox()
+        let onData: (Data) -> Void = { [weak self] data in
+            guard let self else { return }
+            if self.viewModel.isTerminalActive {
+                self.viewModel.feedTerminal(data)
+            } else if detector.feed(data) {
+                self.viewModel.beginInteractiveTerminal(
+                    onInput: { [weak box] data in box?.execution?.write(data) },
+                    onResize: { [weak box] cols, rows in box?.execution?.resize(cols: cols, rows: rows) }
+                )
+                box.execution?.markInteractive()
+                self.viewModel.feedTerminal(detector.takeBufferedData())
+            }
+        }
         let execution = PTYCommandRunner.shared.execute(
             command,
             shellPath: AppSettings.resolvedShellPath,
             workingDirectory: AppSettings.resolvedWorkingDirectory,
             extraPath: extraPath,
-            timeout: interactive ? 0 : timeout,
-            onOutput: interactive ? nil : onOutput,
-            onData: interactive ? { [weak self] data in
-                DispatchQueue.main.async { self?.viewModel.feedTerminal(data) }
-            } : nil,
+            timeout: knownInteractive ? 0 : timeout,
+            onOutput: knownInteractive ? nil : onOutput,
+            onData: onData,
             completion: { [weak self] result in
                 self?.activePTYLock.withLock { self?.activePTYExecution = nil }
                 DispatchQueue.main.async {
-                    if interactive {
+                    let wasTerminal = self?.viewModel.isTerminalActive ?? false
+                    if wasTerminal {
                         self?.viewModel.endInteractiveTerminal()
                     }
-                    completion(result)
+                    if wasTerminal {
+                        switch result {
+                        case .success: completion(.success(""))
+                        case .failure(let error): completion(.failure(error))
+                        }
+                    } else {
+                        completion(result)
+                    }
                 }
             }
         )
+        box.execution = execution
         activePTYLock.withLock { activePTYExecution = execution }
-        if interactive {
+        if knownInteractive {
             viewModel.beginInteractiveTerminal(
                 onInput: { execution.write($0) },
                 onResize: { cols, rows in execution.resize(cols: cols, rows: rows) }
@@ -613,4 +658,8 @@ final class Session {
     func isVisible() -> Bool {
         window.isVisible
     }
+}
+
+private final class PTYExecutionBox {
+    var execution: PTYCommandRunner.Execution?
 }
