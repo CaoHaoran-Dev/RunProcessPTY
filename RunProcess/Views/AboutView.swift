@@ -20,7 +20,7 @@ struct AboutView: View {
     private var displayName: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
             ?? Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String
-            ?? "RunProcess"
+            ?? "RunProcess PTY"
     }
 
     var body: some View {
@@ -48,13 +48,13 @@ struct AboutView: View {
             Divider()
 
             VStack(alignment: .leading, spacing: 8) {
-                Link(destination: URL(string: "https://github.com/CaoHaoran-Dev/RunProcess")!) {
+                Link(destination: URL(string: "https://github.com/CaoHaoran-Dev/RunProcessPTY")!) {
                     HStack(spacing: 6) {
                         Image(systemName: "link").font(.system(size: 11))
                         Text(NSLocalizedString("about.repository", comment: "")).font(.system(size: 12))
                     }
                 }
-                Link(destination: URL(string: "https://github.com/CaoHaoran-Dev/RunProcess/blob/main/LICENSE.md")!) {
+                Link(destination: URL(string: "https://github.com/CaoHaoran-Dev/RunProcessPTY/blob/main/LICENSE.md")!) {
                     HStack(spacing: 6) {
                         Image(systemName: "doc.text").font(.system(size: 11))
                         Text(NSLocalizedString("about.license", comment: "")).font(.system(size: 12))

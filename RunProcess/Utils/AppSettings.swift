@@ -52,8 +52,7 @@ enum AppSettings {
 
     private static var keyPrefix: String {
         if AppEnvironment.isTest { return "test." }
-        if AppEnvironment.isBeta { return "beta." }
-        return ""
+        return "pty."
     }
 
     // MARK: - Update Channel

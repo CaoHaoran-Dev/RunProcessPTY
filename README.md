@@ -2,7 +2,7 @@
 
 <img src="Images/AppIcon.png" width="112" alt="RunProcess app icon">
 
-<h1>RunProcess</h1>
+<h1>RunProcess PTY</h1>
 
 <p><strong>A Spotlight-style command launcher for macOS.</strong><br>
 One hotkey away, with a real shell and readable output.</p>
@@ -10,7 +10,6 @@ One hotkey away, with a real shell and readable output.</p>
 <p>
   <a href="#requirements"><img src="https://img.shields.io/badge/macOS-13.0%2B-1c1c1e?style=flat-square&logo=apple&logoColor=white" alt="macOS 13+"></a>
   <a href="#tech-stack"><img src="https://img.shields.io/badge/SwiftUI-native-F05138?style=flat-square&logo=swift&logoColor=white" alt="SwiftUI"></a>
-  <a href="Docs/en/Releases-Notes/Stable/Release-Notes-3.6.3.md"><img src="https://img.shields.io/badge/release-3.6.3-0A84FF?style=flat-square" alt="Release 3.6.3"></a>
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square" alt="MIT License"></a>
 </p>
 
@@ -36,35 +35,11 @@ One hotkey away, with a real shell and readable output.</p>
 RunProcess is a lightweight macOS command launcher in the spirit of the Windows Run dialog, rebuilt around a real shell. Summon it with a hotkey, type a command, and read the result — with ANSI colors, tab completion, history, aliases, sudo, and remote Macs.
 
 > [!NOTE]
-> **New in 3.6.3** — Remote Execution 2.0, five new interface languages, and a refreshed app icon and menu bar glyph. [Read the release notes →](Docs/en/Releases-Notes/Stable/Release-Notes-3.6.3.md)
+> **PTY branch** — This repository (`RunProcessPTY`) is the PTY branch of RunProcess. It builds a single app named **RunProcess PTY** (`RunProcessPTY.app`) and has no Preview/Beta channel. Its configs carry the `PTY` branch marker (`PTY` compile condition, `RunProcessBranch = PTY`, `RunProcessPTY` bundle identifier, `RunProcess-PTY` data directory, `pty.` defaults prefix, and the `_runprocess-pty._tcp` Bonjour service) so it can coexist with upstream RunProcess.
 
 ## Installation
 
-### Download
-
-| Channel | What it is | Get it |
-| :--- | :--- | :--- |
-| **Stable** | The current release (3.6.3) | [RunProcess.zip](https://downloads.caohaoran.dpdns.org/downloads/runprocess/RunProcess.zip) |
-| **Preview** | Beta channel with its own data directory and update feed; builds may be unstable | [RunProcess-Preview.zip](https://downloads.caohaoran.dpdns.org/downloads/runprocess/RunProcess-Preview.zip) |
-
-1. Download and unzip the archive.
-2. Move `RunProcess.app` to `/Applications`.
-3. Launch the app, then press `⌘⌥R`.
-
-> [!WARNING]
-> RunProcess is not notarized by Apple. If macOS blocks the first launch, open **System Settings → Privacy & Security** and click **Open Anyway**.
-
-The Preview build stores data in `~/Library/Application Support/RunProcess-Beta/` and uses its own update feed, so it can sit next to the stable release. [About the Preview version →](Docs/en/About-Preview-Version.md)
-
-### Homebrew
-
-```bash
-brew tap CaoHaoran-Dev/apptap
-brew trust CaoHaoran-Dev/apptap
-brew install runprocess
-```
-
-> The cask in this tap can lag behind the download above. Run `brew info runprocess` to see which version it will install.
+PTY builds are currently built from source (see [Build from source](#build-from-source)).
 
 ### Requirements
 
@@ -188,7 +163,7 @@ In **Settings → Sudo**, **Always run as root** locks the main window's sudo to
 
 Folders here are **appended to PATH**, so the system PATH and any PATH from your shell profile are preserved. Command-line tools are resolved by the shell itself. `.app` bundles are matched case-insensitively and launched with `open`.
 
-Custom paths live in `~/Library/Application Support/RunProcess/paths.yml`:
+Custom paths live in `~/Library/Application Support/RunProcess-PTY/paths.yml`:
 
 ```yml
 paths:
@@ -210,7 +185,7 @@ Aliases define short names for frequently used commands. In completion they rank
 | `ll` | `ls -lah` |
 | `serve` | `python3 -m http.server 8000` |
 
-Custom aliases live in `~/Library/Application Support/RunProcess/aliases.yml`:
+Custom aliases live in `~/Library/Application Support/RunProcess-PTY/aliases.yml`:
 
 ```yml
 aliases:
@@ -229,11 +204,11 @@ Every command you run in a window is recorded. History powers two features:
 - **`↑` / `↓` navigation** — ranked by frecency: frequently and recently used commands rise to the top
 - **`⌘H` search** — fuzzy matching across the whole history (`gst` matches `git status`)
 
-History lives at `~/Library/Application Support/RunProcess/history.yml` (the Preview build uses `RunProcess-Beta`). It keeps up to 500 entries and prunes the oldest least-recently-used ones first. Clear it from the menu bar with **Clear Command History**.
+History lives at `~/Library/Application Support/RunProcess-PTY/history.yml`. It keeps up to 500 entries and prunes the oldest least-recently-used ones first. Clear it from the menu bar with **Clear Command History**.
 
 ### Workflows
 
-Save multi-line scripts as workflows in **Settings → Workflows**, then type the workflow name in the input field to run it. They live in `~/Library/Application Support/RunProcess/workflows.yml`:
+Save multi-line scripts as workflows in **Settings → Workflows**, then type the workflow name in the input field to run it. They live in `~/Library/Application Support/RunProcess-PTY/workflows.yml`:
 
 ```yml
 workflows:
@@ -288,7 +263,7 @@ Update packages are cryptographically signed and verified before installation.
 
 ## Data files
 
-RunProcess stores user data in `~/Library/Application Support/RunProcess/` (the Preview build uses `RunProcess-Beta`):
+RunProcess PTY stores user data in `~/Library/Application Support/RunProcess-PTY/`:
 
 ```
 ├── aliases.yml         # command aliases
@@ -303,16 +278,6 @@ RunProcess stores user data in `~/Library/Application Support/RunProcess/` (the 
 
 Older JSON files (`aliases.json`, `history.json`) are migrated automatically on first launch.
 
-## More ways to run it
-
-### Nightly build
-
-Preview builds are packaged by the [Night Build workflow](https://github.com/CaoHaoran-Dev/RunProcess/actions/workflows/nightly.yml), scheduled for 22:00 Beijing time and runnable on demand. Each run uploads `RunProcess-Preview.YYYY.MM.DD.zip` (date in Beijing time) to its **Artifacts**; GitHub sign-in is required to download.
-
-### Try it online
-
-Visit the GitHub Pages demo: [Process WebHub](https://CaoHaoran-Dev.github.io/Process-WebHub/runprocess).
-
 ## Language
 
 RunProcess supports English, Simplified Chinese, Traditional Chinese, Japanese, Korean, French, German, and Spanish. To use a different language for RunProcess only, go to **System Settings → General → Language & Region → Applications** and select RunProcess. Requires macOS 13 or later.
@@ -320,8 +285,8 @@ RunProcess supports English, Simplified Chinese, Traditional Chinese, Japanese, 
 ## Build from source
 
 ```bash
-git clone https://github.com/CaoHaoran-Dev/RunProcess.git
-cd RunProcess
+git clone https://github.com/CaoHaoran-Dev/RunProcessPTY.git
+cd RunProcessPTY
 xcodebuild -project RunProcess.xcodeproj \
   -scheme RunProcess \
   -configuration Release \
@@ -331,7 +296,7 @@ xcodebuild -project RunProcess.xcodeproj \
   build
 ```
 
-The built app is at `build/Build/Products/Release/RunProcess.app`. Replace `-scheme RunProcess` with `-scheme "RunProcess Preview"` to build the Preview app, which lands at `build/Build/Products/Release/RunProcess Preview.app`. Requires Xcode 16.0 or later.
+The built app is at `build/Build/Products/Release/RunProcessPTY.app`. Requires Xcode 16.0 or later.
 
 ## Tech stack
 
@@ -343,11 +308,9 @@ The built app is at `build/Build/Products/Release/RunProcess.app`. Replace `-sch
 | Remote link | RemoteLinkKit (Swift package) |
 | Configuration | YAML via [Yams](https://github.com/jpsim/Yams) |
 
-## Contributing
+## PTY branch
 
-Contributions are welcome! Read the [Contributing Guide](CONTRIBUTING.md) for development setup, code style, and pull request guidelines.
-
-Security issues: do not open a public issue. Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/CaoHaoran-Dev/RunProcess/security/advisories/new). See [SECURITY.md](SECURITY.md) for details.
+This branch is meant for PTY-related work on top of RunProcess. CI runs on `main`, `master`, `dev`, and `pty`. Removed upstream-only files include the nightly release workflow, release notes, preview distribution page, and community/governance docs.
 
 RunProcess is released under the [MIT License](LICENSE.md).
 

@@ -106,7 +106,7 @@ nonisolated final class RemoteServerManager: @unchecked Sendable {
     private init() {}
 
     static var bonjourServiceName: String {
-        Host.current().localizedName ?? "RunProcess Mac"
+        Host.current().localizedName ?? "RunProcess-PTY Mac"
     }
 
     // MARK: - Lifecycle
@@ -352,7 +352,7 @@ nonisolated final class RemoteServerManager: @unchecked Sendable {
             let serviceName = Self.bonjourServiceName
             listener.service = NWListener.Service(
                 name: serviceName,
-                type: "_runprocess._tcp",
+                type: "_runprocess-pty._tcp",
                 domain: nil,
                 txtRecord: NWTXTRecord([
                     "version": "\(RemoteProtocolV2.version)",

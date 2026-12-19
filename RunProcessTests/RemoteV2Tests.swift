@@ -8,11 +8,7 @@ import CryptoKit
 import RemoteProcessProtocol
 import RemoteLinkKit
 
-#if BETA
-@testable import RunProcess_Preview
-#else
-@testable import RunProcess
-#endif
+@testable import RunProcessPTY
 
 final class RemoteAuthV2Tests: XCTestCase {
 

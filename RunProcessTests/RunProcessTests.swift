@@ -9,11 +9,7 @@ import XCTest
 import AppKit
 import SwiftUI
 
-#if BETA
-@testable import RunProcess_Preview
-#else
-@testable import RunProcess
-#endif
+@testable import RunProcessPTY
 
 // MARK: - CommandPreprocessor
 
@@ -689,36 +685,21 @@ final class RemoteAccessPolicyTests: XCTestCase {
 // MARK: - 版本特定测试
 
 final class AppEnvironmentTests: XCTestCase {
-    #if BETA
-    func testPreviewIsBeta() {
-        XCTAssertTrue(AppEnvironment.isBeta)
+    func testAppSupportFolderName() {
+        XCTAssertEqual(AppEnvironment.appSupportFolderName, "RunProcess-PTY")
     }
 
-    func testPreviewAppSupportFolderName() {
-        XCTAssertEqual(AppEnvironment.appSupportFolderName, "RunProcess-Beta")
-    }
-
-    func testPreviewCustomPathEnabledDefaultsTrue() {
-        UserDefaults.standard.removeObject(forKey: AppSettings.Keys.customPathEnabled)
+    func testCustomPathAlwaysEnabled() {
         XCTAssertTrue(AppSettings.customPathEnabled)
     }
-    #else
-    func testReleaseIsNotBeta() {
-        XCTAssertFalse(AppEnvironment.isBeta)
-    }
-
-    func testReleaseAppSupportFolderName() {
-        XCTAssertEqual(AppEnvironment.appSupportFolderName, "RunProcess")
-    }
-
-    func testReleaseCustomPathAlwaysEnabled() {
-        XCTAssertTrue(AppSettings.customPathEnabled)
-    }
-    #endif
 
     func testShellDefaultsToZsh() {
         XCTAssertEqual(AppSettings.resolvedShellPath, "/bin/zsh")
         XCTAssertTrue(AppSettings.isZshShell)
+    }
+
+    func testPTYBranchIdentifier() {
+        XCTAssertEqual(AppEnvironment.branchIdentifier, "PTY")
     }
 
     #if RUNPROCESS_TEST

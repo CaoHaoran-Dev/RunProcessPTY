@@ -1,6 +1,6 @@
 /*
   Localizable.strings (한국어)
-  RunProcess
+  RunProcess PTY
 */
 
 /* ========== TextField ========== */
@@ -30,9 +30,9 @@
 "menu.history" = "명령 기록...";
 "menu.settings" = "설정...";
 "menu.clear.history" = "명령 기록 지우기";
-"menu.help" = "RunProcess 도움말";
+"menu.help" = "RunProcess PTY 도움말";
 "menu.check.updates" = "업데이트 확인…";
-"menu.about" = "RunProcess 정보";
+"menu.about" = "RunProcess PTY 정보";
 "menu.quit" = "종료";
 "menu.remote.title" = "원격 연결";
 "menu.remote.local" = "로컬";
@@ -92,10 +92,10 @@
 "error.explain.syntax" = "\n\n💡 설명: 셸 구문 오류입니다. 명령의 따옴표, 괄호, 특수 문자를 확인하세요.";
 
 /* ========== Window Titles ========== */
-"window.settings.title" = "RunProcess 설정";
-"window.about.title" = "RunProcess 정보";
-"window.help.title" = "RunProcess 도움말";
-"window.title.session" = "RunProcess - 세션";
+"window.settings.title" = "RunProcess PTY 설정";
+"window.about.title" = "RunProcess PTY 정보";
+"window.help.title" = "RunProcess PTY 도움말";
+"window.title.session" = "RunProcess PTY - 세션";
 
 /* ========== Settings — Categories ========== */
 "settings.category.general" = "일반";
@@ -111,7 +111,7 @@
 
 /* ========== Settings — Subtitles ========== */
 "settings.general.subtitle" = "전역 단축키와 윈도우 동작을 설정합니다.";
-"settings.appearance.subtitle" = "RunProcess의 모양과 분위기를 사용자화합니다.";
+"settings.appearance.subtitle" = "RunProcess PTY의 모양과 분위기를 사용자화합니다.";
 "settings.session.subtitle" = "명령 실행 및 보존 방식을 제어합니다.";
 "settings.paths.subtitle" = "기본 작업 디렉터리와 사용자 정의 실행 파일 검색 경로를 설정합니다.";
 "settings.sudo.subtitle" = "root 권한 실행을 설정합니다.";
@@ -119,7 +119,7 @@
 "settings.workflows.subtitle" = "한 번의 클릭으로 실행할 여러 줄 스크립트를 정의합니다.";
 "settings.remote.unsupported" = "원격 기능은 macOS 13 이상이 필요합니다.";
 "settings.remote.subtitle" = "원격 기기를 관리하고 페어링합니다.";
-"settings.startup.subtitle" = "RunProcess의 시작 방식을 제어합니다.";
+"settings.startup.subtitle" = "RunProcess PTY의 시작 방식을 제어합니다.";
 "settings.updates.subtitle" = "자동 업데이트와 버전 정보를 관리합니다.";
 
 /* ========== Settings — General ========== */
@@ -127,7 +127,7 @@
 "settings.shortcut.hint" = "단축키 필드를 눌러 새로운 키 조합을 기록하세요.";
 "settings.window.hideOnDeactivate" = "앱이 포커스를 잃으면 윈도우 가리기";
 "settings.section.language" = "언어";
-"settings.language.hint" = "RunProcess에서 다른 언어를 사용하려면:\n시스템 설정 → 일반 → 언어 및 지역 → 응용 프로그램";
+"settings.language.hint" = "RunProcess PTY에서 다른 언어를 사용하려면:\n시스템 설정 → 일반 → 언어 및 지역 → 응용 프로그램";
 
 /* ========== Settings — Shortcut ========== */
 "shortcut.toggle.window.label" = "윈도우 보기 / 가리기";
@@ -282,7 +282,7 @@
 
 /* ========== Settings — Startup ========== */
 "settings.startup.launchAtLogin" = "로그인 시 실행";
-"settings.startup.launchAtLogin.hint" = "로그인하면 RunProcess가 자동으로 시작됩니다.";
+"settings.startup.launchAtLogin.hint" = "로그인하면 RunProcess PTY가 자동으로 시작됩니다.";
 "settings.startup.launchAtLogin.unsupported" = "macOS 13 이상이 필요합니다.";
 "settings.startup.launchAtLogin.error" = "로그인 항목을 업데이트할 수 없습니다. 시스템 설정 → 일반 → 로그인 항목을 확인하세요.";
 "settings.startup.hideOnLaunch" = "실행 시 윈도우 가리기";
@@ -292,10 +292,10 @@
 "settings.updates.currentVersion" = "현재 버전";
 "settings.updates.currentVersion.hint" = "실행 중인 앱의 버전과 빌드 번호입니다.";
 "settings.updates.autoCheck" = "자동으로 업데이트 확인";
-"settings.updates.autoCheck.hint" = "RunProcess는 하루에 한 번 백그라운드에서 새 버전을 확인합니다.";
+"settings.updates.autoCheck.hint" = "RunProcess PTY는 하루에 한 번 백그라운드에서 새 버전을 확인합니다.";
 "settings.updates.autoDownload" = "자동으로 업데이트 다운로드";
 "settings.updates.autoDownload.hint" = "백그라운드에서 새 버전을 다운로드합니다. 설치는 여전히 확인이 필요합니다.";
-"settings.updates.note" = "RunProcess는 Sparkle을 사용해 업데이트를 제공합니다. 업데이트 패키지는 설치 전에 암호학적으로 서명되고 검증됩니다. 수동으로 확인하려면 메뉴 막대의 업데이트 확인(⌘U)을 사용하세요.";
+"settings.updates.note" = "RunProcess PTY는 Sparkle을 사용해 업데이트를 제공합니다. 업데이트 패키지는 설치 전에 암호학적으로 서명되고 검증됩니다. 수동으로 확인하려면 메뉴 막대의 업데이트 확인(⌘U)을 사용하세요.";
 
 "settings.updates.channel" = "업데이트 채널";
 "updates.channel.github" = "GitHub Releases";
@@ -326,7 +326,7 @@
 "help.topic.aliases" = "별칭";
 "help.topic.appearance" = "모양";
 
-"help.overview.p1" = "RunProcess는 macOS용 Spotlight 스타일 명령 실행기입니다. 셸 명령을 입력하고 Enter를 누르면 출력을 볼 수 있습니다.";
+"help.overview.p1" = "RunProcess PTY는 macOS용 Spotlight 스타일 명령 실행기입니다. 셸 명령을 입력하고 Enter를 누르면 출력을 볼 수 있습니다.";
 "help.overview.p2" = "메뉴 막대(❯_)에 상주하며 필요할 때까지 조용히 있습니다.";
 "help.overview.quick" = "빠른 참조";
 
@@ -340,7 +340,7 @@
 "help.shortcut.rerun" = "마지막 명령 다시 실행";
 "help.shortcut.settings" = "설정 열기";
 "help.shortcut.hide" = "윈도우 가리기";
-"help.shortcut.quit" = "RunProcess 종료";
+"help.shortcut.quit" = "RunProcess PTY 종료";
 "help.shortcut.enter" = "명령 실행";
 "help.shortcut.newline" = "줄바꿈 삽입 (여러 줄 입력)";
 "help.shortcut.complete" = "자동 완성 팝업 열기";
@@ -350,7 +350,7 @@
 "help.tip.drag.desc" = "아무 파일이나 입력 필드로 드래그하세요. 경로가 적절한 이스케이프와 함께 삽입되어 인수로 바로 사용할 수 있습니다.";
 
 "help.tip.app.title" = ".app 경로 입력";
-"help.tip.app.desc" = "앱 번들의 경로를 입력하면 RunProcess가 자동으로 open을 앞에 붙입니다.";
+"help.tip.app.desc" = "앱 번들의 경로를 입력하면 RunProcess PTY가 자동으로 open을 앞에 붙입니다.";
 "help.tip.app.example" = "이 경로에서 Enter를 누르면 Safari가 실행됩니다.";
 
 "help.tip.multiline.title" = "여러 줄 명령";
@@ -388,7 +388,7 @@
 
 /* ========== App Intents ========== */
 "intent.runCommand.title" = "명령 실행";
-"intent.runCommand.description" = "RunProcess에서 셸 명령을 실행하고 출력을 반환합니다.";
+"intent.runCommand.description" = "RunProcess PTY에서 셸 명령을 실행하고 출력을 반환합니다.";
 "intent.runCommand.shortTitle" = "명령 실행";
 "intent.runCommand.parameter.command" = "명령";
 "intent.runCommand.parameter.runAsRoot" = "root로 실행";

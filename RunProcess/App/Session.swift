@@ -49,7 +49,7 @@ final class Session {
         self.currentWorkingDirectory = initialCWD
         self.baseTitle = effectiveSessionMode
             ? NSLocalizedString("window.title.session", comment: "Session window title")
-            : "RunProcess"
+            : "RunProcess PTY"
 
         let viewModel = CommandViewModel()
         viewModel.usesSessionMode = effectiveSessionMode
@@ -308,7 +308,7 @@ final class Session {
 
         if useSudo {
             guard let password = password else {
-                completion(.failure(NSError(domain: "RunProcess", code: -1, userInfo: [NSLocalizedDescriptionKey: NSLocalizedString("error.sudo.missing.password", comment: "")])))
+                completion(.failure(NSError(domain: "RunProcess PTY", code: -1, userInfo: [NSLocalizedDescriptionKey: NSLocalizedString("error.sudo.missing.password", comment: "")])))
                 return
             }
             sudoAuth.executeSudo(command, password: password, timeout: 10.0, completion: completion)
@@ -415,7 +415,7 @@ final class Session {
                         ? "exit code: \(status)"
                         : combined
                     completion(.failure(NSError(
-                        domain: "RunProcess",
+                        domain: "RunProcess PTY",
                         code: Int(status),
                         userInfo: [NSLocalizedDescriptionKey: message])))
                 }

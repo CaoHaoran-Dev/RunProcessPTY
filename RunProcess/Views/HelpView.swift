@@ -484,7 +484,7 @@ private struct AliasesSection: View {
 
             HelpH2(NSLocalizedString("help.aliases.custom", comment: ""))
             HelpP(NSLocalizedString("help.aliases.custom.desc", comment: ""))
-            CodeBlock("~/Library/Application Support/RunProcess/aliases.yml")
+            CodeBlock("~/Library/Application Support/RunProcess-PTY/aliases.yml")
         }
     }
 }

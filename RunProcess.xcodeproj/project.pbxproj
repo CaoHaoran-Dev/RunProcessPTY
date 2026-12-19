@@ -7,19 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		AD110E3A3098A666002C940E /* SECURITY.md in Resources */ = {isa = PBXBuildFile; fileRef = AD110E393098A666002C940E /* SECURITY.md */; };
-		AD110E3B3098A666002C940E /* SECURITY.md in Resources */ = {isa = PBXBuildFile; fileRef = AD110E393098A666002C940E /* SECURITY.md */; };
-		AD1515D03084B3E500073710 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = AD1515CC3084B3E500073710 /* Sparkle */; };
-		AD1515D13084B3E500073710 /* Yams in Frameworks */ = {isa = PBXBuildFile; productRef = AD1515C83084B3E500073710 /* Yams */; };
-		AD1515D23084B3E500073710 /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = AD1515CA3084B3E500073710 /* KeyboardShortcuts */; };
-		AD1515D43084B3E500073710 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = ADF84791303D6F8A00462C27 /* README.md */; };
-		AD1515D63084B3E500073710 /* CONTRIBUTING.md in Resources */ = {isa = PBXBuildFile; fileRef = AD6BFBBE3071E01600689042 /* CONTRIBUTING.md */; };
-		AD1515D73084B3E500073710 /* LICENSE.md in Resources */ = {isa = PBXBuildFile; fileRef = AD8D43FA3036E17700B0576B /* LICENSE.md */; };
-		AD6BFBBF3071E01600689042 /* CONTRIBUTING.md in Resources */ = {isa = PBXBuildFile; fileRef = AD6BFBBE3071E01600689042 /* CONTRIBUTING.md */; };
 		AD79ED71309ED14200D6847D /* RemoteLinkKit in Frameworks */ = {isa = PBXBuildFile; productRef = AD79ED70309ED14200D6847D /* RemoteLinkKit */; settings = {ATTRIBUTES = (Weak, ); }; };
 		AD79ED73309ED14200D6847D /* RemoteProcessProtocol in Frameworks */ = {isa = PBXBuildFile; productRef = AD79ED72309ED14200D6847D /* RemoteProcessProtocol */; settings = {ATTRIBUTES = (Weak, ); }; };
-		AD79ED75309ED15000D6847D /* RemoteLinkKit in Frameworks */ = {isa = PBXBuildFile; productRef = AD79ED74309ED15000D6847D /* RemoteLinkKit */; settings = {ATTRIBUTES = (Weak, ); }; };
-		AD79ED77309ED15000D6847D /* RemoteProcessProtocol in Frameworks */ = {isa = PBXBuildFile; productRef = AD79ED76309ED15000D6847D /* RemoteProcessProtocol */; settings = {ATTRIBUTES = (Weak, ); }; };
 		AD8D43FB3036E17700B0576B /* LICENSE.md in Resources */ = {isa = PBXBuildFile; fileRef = AD8D43FA3036E17700B0576B /* LICENSE.md */; };
 		ADDC692930738CCB009B650E /* Yams in Frameworks */ = {isa = PBXBuildFile; productRef = ADDC692830738CCB009B650E /* Yams */; };
 		ADDC692C30738D21009B650E /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = ADDC692B30738D21009B650E /* KeyboardShortcuts */; };
@@ -35,68 +24,32 @@
 			remoteGlobalIDString = AD17FC6A3035CC7A00A52CD6;
 			remoteInfo = RunProcess;
 		};
-		AD71287630970B7800238EE5 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = AD17FC633035CC7A00A52CD6 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = AD17FC6A3035CC7A00A52CD6;
-			remoteInfo = RunProcess;
-		};
-		AD71288030970B9800238EE5 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = AD17FC633035CC7A00A52CD6 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = AD1515C73084B3E500073710;
-			remoteInfo = "RunProcess Preview";
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		AD110E393098A666002C940E /* SECURITY.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = SECURITY.md; sourceTree = "<group>"; };
-		AD1515DC3084B3E500073710 /* RunProcess Preview.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "RunProcess Preview.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		AD17FC6B3035CC7A00A52CD6 /* RunProcess.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RunProcess.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AD17FC6B3035CC7A00A52CD6 /* RunProcessPTY.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RunProcessPTY.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AD49D2853036EE5E007BD3A5 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 		AD682D58303E762B00A624CF /* RunProcessTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunProcessTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		AD6BFBBE3071E01600689042 /* CONTRIBUTING.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CONTRIBUTING.md; sourceTree = "<group>"; };
-		AD71287D30970B7800238EE5 /* RunProcessPreviewTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunProcessPreviewTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		AD712883309712F300238EE5 /* RunProcess Preview.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = "RunProcess Preview.xctestplan"; sourceTree = "<group>"; };
 		AD8D43FA3036E17700B0576B /* LICENSE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = LICENSE.md; sourceTree = "<group>"; };
 		ADE1CFF1303C5B8E0099A9EC /* ci.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = ci.yml; sourceTree = "<group>"; };
 		ADF84791303D6F8A00462C27 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		AD1516093084BD5D00073710 /* Exceptions for "RunProcess" folder in "RunProcess" target */ = {
+		AD1516093084BD5D00073710 /* Exceptions for "RunProcess" folder in "RunProcess PTY" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				"beta-Info.plist",
 				Info.plist,
 			);
-			target = AD17FC6A3035CC7A00A52CD6 /* RunProcess */;
+			target = AD17FC6A3035CC7A00A52CD6 /* RunProcess PTY */;
 		};
-		AD15160A3084BD5D00073710 /* Exceptions for "RunProcess" folder in "RunProcess Preview" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				"beta-Info.plist",
-				Info.plist,
-			);
-			target = AD1515C73084B3E500073710 /* RunProcess Preview */;
-		};
-		AD1886DC30A56041005EB390 /* Exceptions for "Images" folder in "RunProcess Preview" target */ = {
+		AD1886DD30A5606F005EB390 /* Exceptions for "Images" folder in "RunProcess PTY" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				"RunProcessDemo-Dark.png",
 				"RunProcessDemo-Light.png",
 			);
-			target = AD1515C73084B3E500073710 /* RunProcess Preview */;
-		};
-		AD1886DD30A5606F005EB390 /* Exceptions for "Images" folder in "RunProcess" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				"RunProcessDemo-Dark.png",
-				"RunProcessDemo-Light.png",
-			);
-			target = AD17FC6A3035CC7A00A52CD6 /* RunProcess */;
+			target = AD17FC6A3035CC7A00A52CD6 /* RunProcess PTY */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -104,8 +57,7 @@
 		AD17FC6D3035CC7A00A52CD6 /* RunProcess */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				AD1516093084BD5D00073710 /* Exceptions for "RunProcess" folder in "RunProcess" target */,
-				AD15160A3084BD5D00073710 /* Exceptions for "RunProcess" folder in "RunProcess Preview" target */,
+				AD1516093084BD5D00073710 /* Exceptions for "RunProcess" folder in "RunProcess PTY" target */,
 			);
 			path = RunProcess;
 			sourceTree = "<group>";
@@ -113,8 +65,7 @@
 		AD1886D530A55F57005EB390 /* Images */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				AD1886DD30A5606F005EB390 /* Exceptions for "Images" folder in "RunProcess" target */,
-				AD1886DC30A56041005EB390 /* Exceptions for "Images" folder in "RunProcess Preview" target */,
+				AD1886DD30A5606F005EB390 /* Exceptions for "Images" folder in "RunProcess PTY" target */,
 			);
 			path = Images;
 			sourceTree = "<group>";
@@ -132,18 +83,6 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		AD1515CF3084B3E500073710 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				AD1515D03084B3E500073710 /* Sparkle in Frameworks */,
-				AD79ED77309ED15000D6847D /* RemoteProcessProtocol in Frameworks */,
-				AD1515D13084B3E500073710 /* Yams in Frameworks */,
-				AD1515D23084B3E500073710 /* KeyboardShortcuts in Frameworks */,
-				AD79ED75309ED15000D6847D /* RemoteLinkKit in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		AD17FC683035CC7A00A52CD6 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -163,24 +102,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		AD71287830970B7800238EE5 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		AD17FC623035CC7A00A52CD6 = {
 			isa = PBXGroup;
 			children = (
-				AD110E393098A666002C940E /* SECURITY.md */,
 				AD1886D530A55F57005EB390 /* Images */,
-				AD712883309712F300238EE5 /* RunProcess Preview.xctestplan */,
 				AD17FC6D3035CC7A00A52CD6 /* RunProcess */,
-				AD6BFBBE3071E01600689042 /* CONTRIBUTING.md */,
 				ADF84791303D6F8A00462C27 /* README.md */,
 				ADF8478F303D6F5300462C27 /* Docs */,
 				AD49D2853036EE5E007BD3A5 /* .gitignore */,
@@ -195,10 +124,8 @@
 		AD17FC6C3035CC7A00A52CD6 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				AD17FC6B3035CC7A00A52CD6 /* RunProcess.app */,
+				AD17FC6B3035CC7A00A52CD6 /* RunProcessPTY.app */,
 				AD682D58303E762B00A624CF /* RunProcessTests.xctest */,
-				AD1515DC3084B3E500073710 /* RunProcess Preview.app */,
-				AD71287D30970B7800238EE5 /* RunProcessPreviewTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -229,39 +156,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		AD1515C73084B3E500073710 /* RunProcess Preview */ = {
+		AD17FC6A3035CC7A00A52CD6 /* RunProcess PTY */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AD1515D93084B3E500073710 /* Build configuration list for PBXNativeTarget "RunProcess Preview" */;
-			buildPhases = (
-				AD1515CE3084B3E500073710 /* Sources */,
-				AD1515CF3084B3E500073710 /* Frameworks */,
-				AD1515D33084B3E500073710 /* Resources */,
-				AD1515D83084B3E500073710 /* ShellScript */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				AD17FC6D3035CC7A00A52CD6 /* RunProcess */,
-				AD1886D530A55F57005EB390 /* Images */,
-				ADF8478F303D6F5300462C27 /* Docs */,
-			);
-			name = "RunProcess Preview";
-			packageProductDependencies = (
-				AD1515C83084B3E500073710 /* Yams */,
-				AD1515CA3084B3E500073710 /* KeyboardShortcuts */,
-				AD1515CC3084B3E500073710 /* Sparkle */,
-				AD79ED74309ED15000D6847D /* RemoteLinkKit */,
-				AD79ED76309ED15000D6847D /* RemoteProcessProtocol */,
-			);
-			productName = RunProcess;
-			productReference = AD1515DC3084B3E500073710 /* RunProcess Preview.app */;
-			productType = "com.apple.product-type.application";
-		};
-		AD17FC6A3035CC7A00A52CD6 /* RunProcess */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = AD17FC763035CC7E00A52CD6 /* Build configuration list for PBXNativeTarget "RunProcess" */;
+			buildConfigurationList = AD17FC763035CC7E00A52CD6 /* Build configuration list for PBXNativeTarget "RunProcess PTY" */;
 			buildPhases = (
 				AD17FC673035CC7A00A52CD6 /* Sources */,
 				AD17FC683035CC7A00A52CD6 /* Frameworks */,
@@ -277,7 +174,7 @@
 				AD1886D530A55F57005EB390 /* Images */,
 				ADF8478F303D6F5300462C27 /* Docs */,
 			);
-			name = RunProcess;
+			name = "RunProcess PTY";
 			packageProductDependencies = (
 				ADDC692830738CCB009B650E /* Yams */,
 				ADDC692B30738D21009B650E /* KeyboardShortcuts */,
@@ -285,8 +182,8 @@
 				AD79ED70309ED14200D6847D /* RemoteLinkKit */,
 				AD79ED72309ED14200D6847D /* RemoteProcessProtocol */,
 			);
-			productName = RunProcess;
-			productReference = AD17FC6B3035CC7A00A52CD6 /* RunProcess.app */;
+			productName = RunProcessPTY;
+			productReference = AD17FC6B3035CC7A00A52CD6 /* RunProcessPTY.app */;
 			productType = "com.apple.product-type.application";
 		};
 		AD682D57303E762B00A624CF /* RunProcessTests */ = {
@@ -312,30 +209,6 @@
 			productReference = AD682D58303E762B00A624CF /* RunProcessTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		AD71287430970B7800238EE5 /* RunProcessPreviewTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = AD71287A30970B7800238EE5 /* Build configuration list for PBXNativeTarget "RunProcessPreviewTests" */;
-			buildPhases = (
-				AD71287730970B7800238EE5 /* Sources */,
-				AD71287830970B7800238EE5 /* Frameworks */,
-				AD71287930970B7800238EE5 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				AD71287530970B7800238EE5 /* PBXTargetDependency */,
-				AD71288130970B9800238EE5 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				AD682D59303E762B00A624CF /* RunProcessTests */,
-			);
-			name = RunProcessPreviewTests;
-			packageProductDependencies = (
-			);
-			productName = RunProcessTests;
-			productReference = AD71287D30970B7800238EE5 /* RunProcessPreviewTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -352,9 +225,6 @@
 					AD682D57303E762B00A624CF = {
 						CreatedOnToolsVersion = 26.3;
 						TestTargetID = AD17FC6A3035CC7A00A52CD6;
-					};
-					AD71287430970B7800238EE5 = {
-						TestTargetID = AD1515C73084B3E500073710;
 					};
 				};
 			};
@@ -385,33 +255,18 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				AD17FC6A3035CC7A00A52CD6 /* RunProcess */,
+				AD17FC6A3035CC7A00A52CD6 /* RunProcess PTY */,
 				AD682D57303E762B00A624CF /* RunProcessTests */,
-				AD1515C73084B3E500073710 /* RunProcess Preview */,
-				AD71287430970B7800238EE5 /* RunProcessPreviewTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		AD1515D33084B3E500073710 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				AD1515D43084B3E500073710 /* README.md in Resources */,
-				AD1515D63084B3E500073710 /* CONTRIBUTING.md in Resources */,
-				AD1515D73084B3E500073710 /* LICENSE.md in Resources */,
-				AD110E3A3098A666002C940E /* SECURITY.md in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		AD17FC693035CC7A00A52CD6 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				ADF84792303D6F8A00462C27 /* README.md in Resources */,
-				AD6BFBBF3071E01600689042 /* CONTRIBUTING.md in Resources */,
-				AD110E3B3098A666002C940E /* SECURITY.md in Resources */,
 				AD8D43FB3036E17700B0576B /* LICENSE.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -423,35 +278,9 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		AD71287930970B7800238EE5 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		AD1515D83084B3E500073710 /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
-			);
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/zsh;
-			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\ncd \"${SRCROOT}\"\n\n# 获取当前的 tag 总数\nTAG_COUNT=$(git tag | wc -l | tr -d ' ')\n\n# 容错：空值或非数字按 0 处理\nif [ -z \"$TAG_COUNT\" ] || ! [[ \"$TAG_COUNT\" =~ ^[0-9]+$ ]]; then\n    TAG_COUNT=0\nfi\n\n# Beta 构建号 = 8 + tag 数\nBUILD_NUMBER=$((8 + TAG_COUNT))\n\n# 检查生成路径：优先用 Xcode 提供的构建目录变量，找不到再兜底\nif [ -f \"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\" ]; then\n    PLIST_PATH=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\nelif [ -f \"${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Info.plist\" ]; then\n    PLIST_PATH=\"${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Info.plist\"\nelse\n    echo \"❌ 找不到 Info.plist，请检查 Build Settings 里的配置\"\n    exit 1\nfi\n\n# 写入 CFBundleVersion\n/usr/libexec/PlistBuddy -c \"Set :CFBundleVersion $BUILD_NUMBER\" \"$PLIST_PATH\"\n\necho \"✅ RunProcess-Beta CFBundleVersion = $BUILD_NUMBER (tags=$TAG_COUNT + 8)\"\n";
-		};
 		AD6398DF30736E1000D9E56E /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -469,18 +298,11 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/zsh;
-			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\ncd \"${SRCROOT}\"\n\n# 获取当前的 tag 总数\nTAG_COUNT=$(git tag | wc -l | tr -d ' ')\n\n# 容错：空值或非数字按 0 处理\nif [ -z \"$TAG_COUNT\" ] || ! [[ \"$TAG_COUNT\" =~ ^[0-9]+$ ]]; then\n    TAG_COUNT=0\nfi\n\n# 构建号 = 8 + tag 数\nBUILD_NUMBER=$((8 + TAG_COUNT))\n\n# 检查生成路径：优先用 Xcode 提供的构建目录变量，找不到再兜底\nif [ -f \"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\" ]; then\n    PLIST_PATH=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\nelif [ -f \"${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Info.plist\" ]; then\n    PLIST_PATH=\"${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Info.plist\"\nelse\n    echo \"❌ 找不到 Info.plist，请检查 Build Settings 里的配置\"\n    exit 1\nfi\n\n# 写入 CFBundleVersion\n/usr/libexec/PlistBuddy -c \"Set :CFBundleVersion $BUILD_NUMBER\" \"$PLIST_PATH\"\n\necho \"✅ RunProcess-Beta CFBundleVersion = $BUILD_NUMBER (tags=$TAG_COUNT + 8)\"\n";
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\ncd \"${SRCROOT}\"\n\n# 获取当前的 tag 总数\nTAG_COUNT=$(git tag | wc -l | tr -d ' ')\n\n# 容错：空值或非数字按 0 处理\nif [ -z \"$TAG_COUNT\" ] || ! [[ \"$TAG_COUNT\" =~ ^[0-9]+$ ]]; then\n    TAG_COUNT=0\nfi\n\n# 构建号 = 8 + tag 数\nBUILD_NUMBER=$((8 + TAG_COUNT))\n\n# 检查生成路径：优先用 Xcode 提供的构建目录变量，找不到再兜底\nif [ -f \"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\" ]; then\n    PLIST_PATH=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\nelif [ -f \"${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Info.plist\" ]; then\n    PLIST_PATH=\"${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Info.plist\"\nelse\n    echo \"❌ 找不到 Info.plist，请检查 Build Settings 里的配置\"\n    exit 1\nfi\n\n# 写入 CFBundleVersion\n/usr/libexec/PlistBuddy -c \"Set :CFBundleVersion $BUILD_NUMBER\" \"$PLIST_PATH\"\n\necho \"✅ RunProcess-PTY CFBundleVersion = $BUILD_NUMBER (tags=$TAG_COUNT + 8)\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		AD1515CE3084B3E500073710 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		AD17FC673035CC7A00A52CD6 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -495,110 +317,17 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		AD71287730970B7800238EE5 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
 		AD682D5D303E762B00A624CF /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = AD17FC6A3035CC7A00A52CD6 /* RunProcess */;
+			target = AD17FC6A3035CC7A00A52CD6 /* RunProcess PTY */;
 			targetProxy = AD682D5C303E762B00A624CF /* PBXContainerItemProxy */;
-		};
-		AD71287530970B7800238EE5 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = AD17FC6A3035CC7A00A52CD6 /* RunProcess */;
-			targetProxy = AD71287630970B7800238EE5 /* PBXContainerItemProxy */;
-		};
-		AD71288130970B9800238EE5 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = AD1515C73084B3E500073710 /* RunProcess Preview */;
-			targetProxy = AD71288030970B9800238EE5 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		AD1515DA3084B3E500073710 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = MVKBMZMN48;
-				ENABLE_APP_SANDBOX = NO;
-				ENABLE_HARDENED_RUNTIME = YES;
-				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "RunProcess/beta-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "RunProcess Preview";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 3.6.3;
-				PRODUCT_BUNDLE_IDENTIFIER = com.HaoranCao.RunProcess.beta;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				REGISTER_APP_GROUPS = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG BETA RUNPROCESS_TEST $(inherited)";
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
-		AD1515DB3084B3E500073710 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = MVKBMZMN48;
-				ENABLE_APP_SANDBOX = NO;
-				ENABLE_HARDENED_RUNTIME = YES;
-				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "RunProcess/beta-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "RunProcess Preview";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 3.6.3;
-				PRODUCT_BUNDLE_IDENTIFIER = com.HaoranCao.RunProcess.beta;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				REGISTER_APP_GROUPS = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = BETA;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
-		};
 		AD17FC743035CC7E00A52CD6 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -661,7 +390,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG PTY $(inherited)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -722,6 +451,7 @@
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = PTY;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
@@ -743,7 +473,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RunProcess/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = RunProcess;
+				INFOPLIST_KEY_CFBundleDisplayName = "RunProcess PTY";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -752,11 +482,11 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 3.6.3;
-				PRODUCT_BUNDLE_IDENTIFIER = com.HaoranCao.RunProcess;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.HaoranCao.RunProcessPTY;
+				PRODUCT_NAME = RunProcessPTY;
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG RUNPROCESS_TEST $(inherited)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG PTY RUNPROCESS_TEST $(inherited)";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -781,7 +511,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RunProcess/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = RunProcess;
+				INFOPLIST_KEY_CFBundleDisplayName = "RunProcess PTY";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -790,10 +520,11 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 3.6.3;
-				PRODUCT_BUNDLE_IDENTIFIER = com.HaoranCao.RunProcess;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.HaoranCao.RunProcessPTY;
+				PRODUCT_NAME = RunProcessPTY;
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = PTY;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -813,15 +544,15 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.5;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.haoran.RunProcessTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.haoran.RunProcessPTYTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG RUNPROCESS_TEST $(inherited)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG PTY RUNPROCESS_TEST $(inherited)";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RunProcess.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RunProcess";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RunProcessPTY.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RunProcessPTY";
 			};
 			name = Debug;
 		};
@@ -836,75 +567,21 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.5;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.haoran.RunProcessTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.haoran.RunProcessPTYTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = PTY;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RunProcess.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RunProcess";
-			};
-			name = Release;
-		};
-		AD71287B30970B7800238EE5 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = MVKBMZMN48;
-				GENERATE_INFOPLIST_FILE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 14.5;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.haoran.RunProcessTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "BETA DEBUG RUNPROCESS_TEST $(inherited)";
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RunProcess Preview.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RunProcess Preview";
-			};
-			name = Debug;
-		};
-		AD71287C30970B7800238EE5 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = MVKBMZMN48;
-				GENERATE_INFOPLIST_FILE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 14.5;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.haoran.RunProcessTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = BETA;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RunProcess Preview.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RunProcess Preview";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RunProcessPTY.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RunProcessPTY";
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		AD1515D93084B3E500073710 /* Build configuration list for PBXNativeTarget "RunProcess Preview" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				AD1515DA3084B3E500073710 /* Debug */,
-				AD1515DB3084B3E500073710 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		AD17FC663035CC7A00A52CD6 /* Build configuration list for PBXProject "RunProcess" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -914,7 +591,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AD17FC763035CC7E00A52CD6 /* Build configuration list for PBXNativeTarget "RunProcess" */ = {
+		AD17FC763035CC7E00A52CD6 /* Build configuration list for PBXNativeTarget "RunProcess PTY" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AD17FC773035CC7E00A52CD6 /* Debug */,
@@ -932,42 +609,9 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AD71287A30970B7800238EE5 /* Build configuration list for PBXNativeTarget "RunProcessPreviewTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				AD71287B30970B7800238EE5 /* Debug */,
-				AD71287C30970B7800238EE5 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		AD1515C93084B3E500073710 /* XCRemoteSwiftPackageReference "Yams" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/jpsim/Yams";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 6.2.2;
-			};
-		};
-		AD1515CB3084B3E500073710 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/sindresorhus/KeyboardShortcuts";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 3.1.0;
-			};
-		};
-		AD1515CD3084B3E500073710 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/sparkle-project/Sparkle";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.10.0;
-			};
-		};
 		AD79ED6E309ED10C00D6847D /* XCRemoteSwiftPackageReference "RemoteLinkKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/CaoHaoran-Dev/RemoteLinkKit.git";
@@ -1003,37 +647,12 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		AD1515C83084B3E500073710 /* Yams */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = AD1515C93084B3E500073710 /* XCRemoteSwiftPackageReference "Yams" */;
-			productName = Yams;
-		};
-		AD1515CA3084B3E500073710 /* KeyboardShortcuts */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = AD1515CB3084B3E500073710 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */;
-			productName = KeyboardShortcuts;
-		};
-		AD1515CC3084B3E500073710 /* Sparkle */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = AD1515CD3084B3E500073710 /* XCRemoteSwiftPackageReference "Sparkle" */;
-			productName = Sparkle;
-		};
 		AD79ED70309ED14200D6847D /* RemoteLinkKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = AD79ED6E309ED10C00D6847D /* XCRemoteSwiftPackageReference "RemoteLinkKit" */;
 			productName = RemoteLinkKit;
 		};
 		AD79ED72309ED14200D6847D /* RemoteProcessProtocol */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = AD79ED6E309ED10C00D6847D /* XCRemoteSwiftPackageReference "RemoteLinkKit" */;
-			productName = RemoteProcessProtocol;
-		};
-		AD79ED74309ED15000D6847D /* RemoteLinkKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = AD79ED6E309ED10C00D6847D /* XCRemoteSwiftPackageReference "RemoteLinkKit" */;
-			productName = RemoteLinkKit;
-		};
-		AD79ED76309ED15000D6847D /* RemoteProcessProtocol */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = AD79ED6E309ED10C00D6847D /* XCRemoteSwiftPackageReference "RemoteLinkKit" */;
 			productName = RemoteProcessProtocol;

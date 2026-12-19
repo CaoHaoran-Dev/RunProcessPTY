@@ -1,6 +1,6 @@
 /*
   Localizable.strings (繁體中文)
-  RunProcess
+  RunProcess PTY
 */
 
 /* ========== TextField ========== */
@@ -30,9 +30,9 @@
 "menu.history" = "指令記錄...";
 "menu.settings" = "設定...";
 "menu.clear.history" = "清除指令記錄";
-"menu.help" = "RunProcess 輔助說明";
+"menu.help" = "RunProcess PTY 輔助說明";
 "menu.check.updates" = "檢查更新…";
-"menu.about" = "關於 RunProcess";
+"menu.about" = "關於 RunProcess PTY";
 "menu.quit" = "結束";
 "menu.remote.title" = "遠端連線";
 "menu.remote.local" = "本機";
@@ -92,10 +92,10 @@
 "error.explain.syntax" = "\n\n💡 解釋：Shell 語法錯誤。請檢查指令中的引號、括號和特殊字元是否成對。";
 
 /* ========== Window Titles ========== */
-"window.settings.title" = "RunProcess 設定";
-"window.about.title" = "關於 RunProcess";
-"window.help.title" = "RunProcess 輔助說明";
-"window.title.session" = "RunProcess - 工作階段模式";
+"window.settings.title" = "RunProcess PTY 設定";
+"window.about.title" = "關於 RunProcess PTY";
+"window.help.title" = "RunProcess PTY 輔助說明";
+"window.title.session" = "RunProcess PTY - 工作階段模式";
 
 /* ========== Settings — Categories ========== */
 "settings.category.general" = "一般";
@@ -111,7 +111,7 @@
 
 /* ========== Settings — Subtitles ========== */
 "settings.general.subtitle" = "設定全域快速鍵與視窗行為。";
-"settings.appearance.subtitle" = "自訂 RunProcess 的外觀與風格。";
+"settings.appearance.subtitle" = "自訂 RunProcess PTY 的外觀與風格。";
 "settings.session.subtitle" = "控制指令的執行方式與狀態保持。";
 "settings.paths.subtitle" = "設定預設工作目錄與自訂可執行檔搜尋路徑。";
 "settings.sudo.subtitle" = "設定 root 權限執行。";
@@ -119,7 +119,7 @@
 "settings.workflows.subtitle" = "為多行指令碼定義一鍵執行的快捷方式。";
 "settings.remote.unsupported" = "遠端功能需要 macOS 13 或更新版本。";
 "settings.remote.subtitle" = "管理和配對你的遠端裝置。";
-"settings.startup.subtitle" = "控制 RunProcess 的啟動方式。";
+"settings.startup.subtitle" = "控制 RunProcess PTY 的啟動方式。";
 "settings.updates.subtitle" = "管理自動更新與版本資訊。";
 
 /* ========== Settings — General ========== */
@@ -127,7 +127,7 @@
 "settings.shortcut.hint" = "點擊快速鍵欄位即可錄製新的組合鍵。";
 "settings.window.hideOnDeactivate" = "應用程式失去焦點時隱藏視窗";
 "settings.section.language" = "語言";
-"settings.language.hint" = "若要單獨為 RunProcess 設定語言：\n系統設定 → 一般 → 語言與地區 → 應用程式";
+"settings.language.hint" = "若要單獨為 RunProcess PTY 設定語言：\n系統設定 → 一般 → 語言與地區 → 應用程式";
 
 /* ========== Settings — Shortcut ========== */
 "shortcut.toggle.window.label" = "顯示 / 隱藏視窗";
@@ -282,7 +282,7 @@
 
 /* ========== Settings — Startup ========== */
 "settings.startup.launchAtLogin" = "開機自動啟動";
-"settings.startup.launchAtLogin.hint" = "登入時自動啟動 RunProcess。";
+"settings.startup.launchAtLogin.hint" = "登入時自動啟動 RunProcess PTY。";
 "settings.startup.launchAtLogin.unsupported" = "需要 macOS 13 或以上版本。";
 "settings.startup.launchAtLogin.error" = "無法更新登入項目。請檢查系統設定 → 一般 → 登入項目。";
 "settings.startup.hideOnLaunch" = "啟動後隱藏視窗";
@@ -295,7 +295,7 @@
 "settings.updates.autoCheck.hint" = "每天在背景自動檢查一次新版本。";
 "settings.updates.autoDownload" = "自動下載更新";
 "settings.updates.autoDownload.hint" = "在背景下載新版本。安裝仍需你確認。";
-"settings.updates.note" = "RunProcess 使用 Sparkle 分發更新。更新套件經過加密簽章，安裝前會驗證。手動檢查更新請使用選單列中的「檢查更新」（⌘U）。";
+"settings.updates.note" = "RunProcess PTY 使用 Sparkle 分發更新。更新套件經過加密簽章，安裝前會驗證。手動檢查更新請使用選單列中的「檢查更新」（⌘U）。";
 
 "settings.updates.channel" = "更新來源";
 "updates.channel.github" = "GitHub Releases";
@@ -326,7 +326,7 @@
 "help.topic.aliases" = "別名";
 "help.topic.appearance" = "外觀";
 
-"help.overview.p1" = "RunProcess 是 macOS 上的 Spotlight 風格指令啟動器。輸入 shell 指令，按 Enter 執行，查看輸出。";
+"help.overview.p1" = "RunProcess PTY 是 macOS 上的 Spotlight 風格指令啟動器。輸入 shell 指令，按 Enter 執行，查看輸出。";
 "help.overview.p2" = "它常駐選單列（❯_），不打擾你，需要時隨叫隨到。";
 "help.overview.quick" = "速查";
 
@@ -340,7 +340,7 @@
 "help.shortcut.rerun" = "重新執行上一條指令";
 "help.shortcut.settings" = "開啟設定";
 "help.shortcut.hide" = "隱藏視窗";
-"help.shortcut.quit" = "結束 RunProcess";
+"help.shortcut.quit" = "結束 RunProcess PTY";
 "help.shortcut.enter" = "執行指令";
 "help.shortcut.newline" = "插入換行（多行輸入）";
 "help.shortcut.complete" = "呼出補全浮窗";
@@ -350,7 +350,7 @@
 "help.tip.drag.desc" = "把任意檔案拖進輸入框，路徑會自動轉義並插入，可直接作為參數使用。";
 
 "help.tip.app.title" = "輸入 .app 路徑";
-"help.tip.app.desc" = "輸入應用程式套件路徑時，RunProcess 會自動加上 open 前綴。";
+"help.tip.app.desc" = "輸入應用程式套件路徑時，RunProcess PTY 會自動加上 open 前綴。";
 "help.tip.app.example" = "在這個路徑上按 Enter 會啟動 Safari。";
 
 "help.tip.multiline.title" = "多行指令";
@@ -388,7 +388,7 @@
 
 /* ========== App Intents ========== */
 "intent.runCommand.title" = "執行指令";
-"intent.runCommand.description" = "在 RunProcess 中執行 shell 指令並傳回輸出。";
+"intent.runCommand.description" = "在 RunProcess PTY 中執行 shell 指令並傳回輸出。";
 "intent.runCommand.shortTitle" = "執行指令";
 "intent.runCommand.parameter.command" = "指令";
 "intent.runCommand.parameter.runAsRoot" = "以 root 執行";

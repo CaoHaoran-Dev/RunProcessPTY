@@ -1,6 +1,6 @@
 /*
   Localizable.strings (日本語)
-  RunProcess
+  RunProcess PTY
 */
 
 /* ========== TextField ========== */
@@ -30,9 +30,9 @@
 "menu.history" = "コマンド履歴...";
 "menu.settings" = "設定...";
 "menu.clear.history" = "コマンド履歴を消去";
-"menu.help" = "RunProcess ヘルプ";
+"menu.help" = "RunProcess PTY ヘルプ";
 "menu.check.updates" = "アップデートを確認…";
-"menu.about" = "RunProcess について";
+"menu.about" = "RunProcess PTY について";
 "menu.quit" = "終了";
 "menu.remote.title" = "リモート接続";
 "menu.remote.local" = "ローカル";
@@ -92,10 +92,10 @@
 "error.explain.syntax" = "\n\n💡 解説: シェルの構文エラーです。コマンド内の引用符、括弧、特殊文字を確認してください。";
 
 /* ========== Window Titles ========== */
-"window.settings.title" = "RunProcess 設定";
-"window.about.title" = "RunProcess について";
-"window.help.title" = "RunProcess ヘルプ";
-"window.title.session" = "RunProcess - セッション";
+"window.settings.title" = "RunProcess PTY 設定";
+"window.about.title" = "RunProcess PTY について";
+"window.help.title" = "RunProcess PTY ヘルプ";
+"window.title.session" = "RunProcess PTY - セッション";
 
 /* ========== Settings — Categories ========== */
 "settings.category.general" = "一般";
@@ -111,7 +111,7 @@
 
 /* ========== Settings — Subtitles ========== */
 "settings.general.subtitle" = "グローバルショートカットとウィンドウの動作を設定します。";
-"settings.appearance.subtitle" = "RunProcess の外観をカスタマイズします。";
+"settings.appearance.subtitle" = "RunProcess PTY の外観をカスタマイズします。";
 "settings.session.subtitle" = "コマンドの実行方法と保持方法を設定します。";
 "settings.paths.subtitle" = "デフォルトの作業ディレクトリと、実行ファイルのカスタム検索パスを設定します。";
 "settings.sudo.subtitle" = "root 権限での実行を設定します。";
@@ -119,7 +119,7 @@
 "settings.workflows.subtitle" = "ワンクリックで実行する複数行スクリプトを定義します。";
 "settings.remote.unsupported" = "リモート機能には macOS 13 以降が必要です。";
 "settings.remote.subtitle" = "リモートデバイスの管理とペアリングを行います。";
-"settings.startup.subtitle" = "RunProcess の起動方法を設定します。";
+"settings.startup.subtitle" = "RunProcess PTY の起動方法を設定します。";
 "settings.updates.subtitle" = "自動アップデートとバージョン情報を管理します。";
 
 /* ========== Settings — General ========== */
@@ -127,7 +127,7 @@
 "settings.shortcut.hint" = "ショートカット欄を押して、新しいキーの組み合わせを記録します。";
 "settings.window.hideOnDeactivate" = "アプリがフォーカスを失ったらウィンドウを隠す";
 "settings.section.language" = "言語";
-"settings.language.hint" = "RunProcess の言語を変更するには:\nシステム設定 → 一般 → 言語と地域 → アプリケーション";
+"settings.language.hint" = "RunProcess PTY の言語を変更するには:\nシステム設定 → 一般 → 言語と地域 → アプリケーション";
 
 /* ========== Settings — Shortcut ========== */
 "shortcut.toggle.window.label" = "ウィンドウの表示 / 非表示";
@@ -282,7 +282,7 @@
 
 /* ========== Settings — Startup ========== */
 "settings.startup.launchAtLogin" = "ログイン時に起動";
-"settings.startup.launchAtLogin.hint" = "ログインすると RunProcess が自動的に起動します。";
+"settings.startup.launchAtLogin.hint" = "ログインすると RunProcess PTY が自動的に起動します。";
 "settings.startup.launchAtLogin.unsupported" = "macOS 13 以降が必要です。";
 "settings.startup.launchAtLogin.error" = "ログイン項目を更新できませんでした。システム設定 → 一般 → ログイン項目 を確認してください。";
 "settings.startup.hideOnLaunch" = "起動時にウィンドウを隠す";
@@ -292,10 +292,10 @@
 "settings.updates.currentVersion" = "現在のバージョン";
 "settings.updates.currentVersion.hint" = "実行中のアプリのバージョンとビルド番号です。";
 "settings.updates.autoCheck" = "アップデートを自動的に確認";
-"settings.updates.autoCheck.hint" = "RunProcess は 1 日 1 回、バックグラウンドで新しいバージョンを確認します。";
+"settings.updates.autoCheck.hint" = "RunProcess PTY は 1 日 1 回、バックグラウンドで新しいバージョンを確認します。";
 "settings.updates.autoDownload" = "アップデートを自動的にダウンロード";
 "settings.updates.autoDownload.hint" = "新しいバージョンをバックグラウンドでダウンロードします。インストールには引き続き確認が必要です。";
-"settings.updates.note" = "RunProcess はアップデートの配信に Sparkle を使用します。アップデートパッケージはインストール前に暗号学的に署名が検証されます。手動で確認するには、メニューバーの「アップデートを確認」（⌘U）を使用してください。";
+"settings.updates.note" = "RunProcess PTY はアップデートの配信に Sparkle を使用します。アップデートパッケージはインストール前に暗号学的に署名が検証されます。手動で確認するには、メニューバーの「アップデートを確認」（⌘U）を使用してください。";
 
 "settings.updates.channel" = "アップデートチャネル";
 "updates.channel.github" = "GitHub Releases";
@@ -326,7 +326,7 @@
 "help.topic.aliases" = "エイリアス";
 "help.topic.appearance" = "外観";
 
-"help.overview.p1" = "RunProcess は macOS 向けの Spotlight スタイルのコマンドランチャーです。シェルコマンドを入力して Return キーを押すと、出力が表示されます。";
+"help.overview.p1" = "RunProcess PTY は macOS 向けの Spotlight スタイルのコマンドランチャーです。シェルコマンドを入力して Return キーを押すと、出力が表示されます。";
 "help.overview.p2" = "メニューバー（❯_）に常駐し、必要なときだけ呼び出せます。";
 "help.overview.quick" = "クイックリファレンス";
 
@@ -340,7 +340,7 @@
 "help.shortcut.rerun" = "直前のコマンドを再実行";
 "help.shortcut.settings" = "設定を開く";
 "help.shortcut.hide" = "ウィンドウを隠す";
-"help.shortcut.quit" = "RunProcess を終了";
+"help.shortcut.quit" = "RunProcess PTY を終了";
 "help.shortcut.enter" = "コマンドを実行";
 "help.shortcut.newline" = "改行を挿入（複数行入力）";
 "help.shortcut.complete" = "補完候補を表示";
@@ -350,7 +350,7 @@
 "help.tip.drag.desc" = "ファイルを入力欄にドラッグすると、適切にエスケープされたパスが挿入され、引数としてすぐに使えます。";
 
 "help.tip.app.title" = ".app のパスを入力";
-"help.tip.app.desc" = "アプリバンドルのパスを入力すると、RunProcess が自動的に先頭に open を付けます。";
+"help.tip.app.desc" = "アプリバンドルのパスを入力すると、RunProcess PTY が自動的に先頭に open を付けます。";
 "help.tip.app.example" = "このパスで Return キーを押すと Safari が起動します。";
 
 "help.tip.multiline.title" = "複数行のコマンド";
@@ -388,7 +388,7 @@
 
 /* ========== App Intents ========== */
 "intent.runCommand.title" = "コマンドを実行";
-"intent.runCommand.description" = "RunProcess でシェルコマンドを実行し、その出力を返します。";
+"intent.runCommand.description" = "RunProcess PTY でシェルコマンドを実行し、その出力を返します。";
 "intent.runCommand.shortTitle" = "コマンドを実行";
 "intent.runCommand.parameter.command" = "コマンド";
 "intent.runCommand.parameter.runAsRoot" = "root として実行";

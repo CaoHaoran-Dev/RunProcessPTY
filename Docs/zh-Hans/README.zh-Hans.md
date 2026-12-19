@@ -2,7 +2,7 @@
 
 <img src="../../Images/AppIcon.png" width="112" alt="RunProcess 应用图标">
 
-<h1>RunProcess</h1>
+<h1>RunProcess PTY</h1>
 
 <p><strong>macOS 上的 Spotlight 风格命令启动器。</strong><br>
 一个快捷键，真实 shell，输出清晰可读。</p>
@@ -10,7 +10,6 @@
 <p>
   <a href="#系统要求"><img src="https://img.shields.io/badge/macOS-13.0%2B-1c1c1e?style=flat-square&logo=apple&logoColor=white" alt="macOS 13+"></a>
   <a href="#技术栈"><img src="https://img.shields.io/badge/SwiftUI-native-F05138?style=flat-square&logo=swift&logoColor=white" alt="SwiftUI"></a>
-  <a href="Releases-Notes/Stable/Release-Notes-3.6.3.zh-Hans.md"><img src="https://img.shields.io/badge/release-3.6.3-0A84FF?style=flat-square" alt="Release 3.6.3"></a>
   <a href="LICENSE.zh-Hans.md"><img src="https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square" alt="MIT License"></a>
 </p>
 
@@ -38,37 +37,13 @@
 RunProcess 是一个轻量的 macOS 命令启动器，灵感来自 Windows 的「运行」对话框，但跑在真正的 shell 上。一个快捷键叫出来，输入命令，直接看结果——支持 ANSI 颜色、Tab 补全、历史、别名、sudo 和远程 Mac。
 
 > [!NOTE]
-> **3.6.3 新内容** — 远程执行 2.0、五种新界面语言，以及全新的 App 图标和菜单栏图标。[查看发行说明 →](Releases-Notes/Stable/Release-Notes-3.6.3.zh-Hans.md)
+> **PTY 分支** — 本仓库（`RunProcessPTY`）是 RunProcess 的 PTY 分支。它只构建一个名为 **RunProcess PTY**（`RunProcessPTY.app`）的应用，没有 Preview / Beta 通道。配置中带有 `PTY` 分支标识（`PTY` 编译条件、`RunProcessBranch = PTY`、`RunProcessPTY` bundle identifier、`RunProcess-PTY` 数据目录、`pty.` 设置前缀，以及 `_runprocess-pty._tcp` Bonjour 服务），因此可以和上游 RunProcess 并存。
 
 <!-- 第 2 条：安装只有三步，但大多数人会跳过第三步。 -->
 
 ## 安装
 
-### 下载
-
-| 通道 | 说明 | 下载 |
-| :--- | :--- | :--- |
-| **正式版** | 当前发布版本（3.6.3） | [RunProcess.zip](https://downloads.caohaoran.dpdns.org/downloads/runprocess/RunProcess.zip) |
-| **预览版** | 独立数据目录和更新源的测试通道；可能不稳定 | [RunProcess-Preview.zip](https://downloads.caohaoran.dpdns.org/downloads/runprocess/RunProcess-Preview.zip) |
-
-1. 下载并解压。
-2. 把 `RunProcess.app` 拖进 `/Applications`。
-3. 启动应用，按 `⌘⌥R`。
-
-> [!WARNING]
-> RunProcess 未经过 Apple 公证。如果首次启动被 macOS 拦截，请打开 **系统设置 → 隐私与安全性**，点击 **仍要打开**。
-
-预览版把数据存放在 `~/Library/Application Support/RunProcess-Beta/`，并使用独立的更新源，可以和正式版并存。[了解预览版 →](About-Preview-Version.zh-Hans.md)
-
-### Homebrew
-
-```bash
-brew tap CaoHaoran-Dev/apptap
-brew trust CaoHaoran-Dev/apptap
-brew install runprocess
-```
-
-> 这个 tap 里的 cask 可能落后于上面的下载包。运行 `brew info runprocess` 查看实际会安装的版本。
+PTY 分支目前需要[从源码构建](#从源码构建)。
 
 ### 系统要求
 
@@ -192,7 +167,7 @@ RunProcess 是菜单栏应用：Dock 图标隐藏，主窗口是紧凑的 Spotli
 
 这里的文件夹会被 **追加到 PATH**，所以系统 PATH 和你配置文件里设置的 PATH 都会保留。命令行工具由 Shell 自己按 PATH 查找。`.app` 会大小写不敏感匹配，并通过 `open` 启动。
 
-自定义路径存放在 `~/Library/Application Support/RunProcess/paths.yml`：
+自定义路径存放在 `~/Library/Application Support/RunProcess-PTY/paths.yml`：
 
 ```yml
 paths:
@@ -214,7 +189,7 @@ paths:
 | `ll` | `ls -lah` |
 | `serve` | `python3 -m http.server 8000` |
 
-自定义别名存放在 `~/Library/Application Support/RunProcess/aliases.yml`：
+自定义别名存放在 `~/Library/Application Support/RunProcess-PTY/aliases.yml`：
 
 ```yml
 aliases:
@@ -233,11 +208,11 @@ aliases:
 - **`↑` / `↓` 浏览** —— 按 frecency 排序：频次高、最近用过的排前面
 - **`⌘H` 搜索** —— 全量模糊匹配（`gst` 能匹配到 `git status`）
 
-历史存放在 `~/Library/Application Support/RunProcess/history.yml`（预览版使用 `RunProcess-Beta`）。最多 500 条，超出时先淘汰最久未用的。可以在菜单栏点 **清除命令历史** 清空全部。
+历史存放在 `~/Library/Application Support/RunProcess-PTY/history.yml`。最多 500 条，超出时先淘汰最久未用的。可以在菜单栏点 **清除命令历史** 清空全部。
 
 ### 工作流
 
-在 **设置 → 工作流** 中保存多行脚本，然后在输入框里输入工作流名称即可执行。它们存放在 `~/Library/Application Support/RunProcess/workflows.yml`：
+在 **设置 → 工作流** 中保存多行脚本，然后在输入框里输入工作流名称即可执行。它们存放在 `~/Library/Application Support/RunProcess-PTY/workflows.yml`：
 
 ```yml
 workflows:
@@ -292,7 +267,7 @@ RunProcess 使用 [Sparkle](https://sparkle-project.org) 分发更新。
 
 ## 数据文件
 
-RunProcess 把用户数据存在 `~/Library/Application Support/RunProcess/`（预览版使用 `RunProcess-Beta`）：
+RunProcess PTY 把用户数据存在 `~/Library/Application Support/RunProcess-PTY/`：
 
 ```
 ├── aliases.yml         # 命令别名
@@ -307,16 +282,6 @@ RunProcess 把用户数据存在 `~/Library/Application Support/RunProcess/`（�
 
 旧的 JSON 文件（`aliases.json`、`history.json`）首次启动会自动迁移。
 
-## 更多运行方式
-
-### 每夜构建
-
-预览版还会由 [Night Build 工作流](https://github.com/CaoHaoran-Dev/RunProcess/actions/workflows/nightly.yml) 打包：北京时间每晚 22:00 定时触发，也可手动运行。每次运行会把 `RunProcess-Preview.YYYY.MM.DD.zip`（日期取北京时间）上传到该次运行的 **Artifacts**，下载需要登录 GitHub。
-
-### 在线体验
-
-访问 GitHub Pages：[Process WebHub](https://CaoHaoran-Dev.github.io/Process-WebHub/runprocess)。
-
 ## 语言
 
 RunProcess 支持英文、简体中文、繁体中文、日文、韩文、法文、德文和西班牙文。如果想单独给 RunProcess 换个语言，去 **系统设置 → 通用 → 语言与地区 → 应用程序** 里选。这个功能需要 macOS 13 及以上。
@@ -324,8 +289,8 @@ RunProcess 支持英文、简体中文、繁体中文、日文、韩文、法文
 ## 从源码构建
 
 ```bash
-git clone https://github.com/CaoHaoran-Dev/RunProcess.git
-cd RunProcess
+git clone https://github.com/CaoHaoran-Dev/RunProcessPTY.git
+cd RunProcessPTY
 xcodebuild -project RunProcess.xcodeproj \
   -scheme RunProcess \
   -configuration Release \
@@ -335,7 +300,7 @@ xcodebuild -project RunProcess.xcodeproj \
   build
 ```
 
-产物在 `build/Build/Products/Release/RunProcess.app`。把 `-scheme RunProcess` 换成 `-scheme "RunProcess Preview"` 可以构建预览版，产物在 `build/Build/Products/Release/RunProcess Preview.app`。需要 Xcode 16.0 或更高版本。
+产物在 `build/Build/Products/Release/RunProcessPTY.app`。需要 Xcode 16.0 或更高版本。
 
 ## 技术栈
 
@@ -394,11 +359,9 @@ Okay.
 ❯_ _
 ```
 
-## 贡献
+## PTY 分支
 
-欢迎提交 PR 或反馈问题！开发环境、代码风格和 PR 规范请先阅读 [贡献指南](CONTRIBUTING.zh-Hans.md)。
-
-安全问题：请不要开公开 issue，请通过 [GitHub Security Advisories](https://github.com/CaoHaoran-Dev/RunProcess/security/advisories/new) 私密报告，详见 [SECURITY.zh-Hans.md](SECURITY.zh-Hans.md)。
+本分支用于在 RunProcess 上进行 PTY 相关开发。CI 在 `main`、`master`、`dev` 和 `pty` 分支运行。已移除只适用于上游仓库的文件：每夜构建工作流、发行说明、预览版分发页面，以及贡献/安全文档。
 
 本项目基于 [MIT License](LICENSE.zh-Hans.md) 开源。
 

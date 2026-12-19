@@ -643,13 +643,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let defaultFeed: String
         let mirrorFeed: String
 
-        #if BETA
-        defaultFeed = "https://github.com/CaoHaoran-Dev/RunProcess/releases/download/beta-appcast/appcast-beta.xml"
-        mirrorFeed = "https://downloads.caohaoran.dpdns.org/downloads/runprocess/appcast-beta.xml"
-        #else
-        defaultFeed = "https://github.com/CaoHaoran-Dev/RunProcess/releases/latest/download/appcast.xml"
-        mirrorFeed = "https://downloads.caohaoran.dpdns.org/downloads/runprocess/appcast.xml"
-        #endif
+        defaultFeed = "https://github.com/CaoHaoran-Dev/RunProcessPTY/releases/latest/download/appcast.xml"
+        mirrorFeed = defaultFeed
 
         let feedURL: String
         switch AppSettings.updateChannel {
@@ -719,7 +714,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         if let code = userInfo["pairingCode"] as? String {
             DispatchQueue.main.async {
                 NSApp.activate(ignoringOtherApps: true)
-                // 这个原本报错的方法，现在也确保包裹在 BETA 里
+                // 配对码通知点击后回到应用内提示
                 self.presentPairingCodeInApp(code)
             }
         }

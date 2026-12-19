@@ -22,7 +22,7 @@
 | 被控端 WebSocket 端口 | `52731`（默认，TCP） |
 | 被控端配对端口 | `52732`（默认，HTTP/1.1） |
 | WebSocket 路径 | `/ws`（客户端默认；服务端目前不校验路径） |
-| Bonjour 服务 | `_runprocess._tcp` |
+| Bonjour 服务 | `_runprocess-pty._tcp` |
 | Bonjour TXT | `version=2`、`name=<主机名>`、`serverId=<稳定 UUID>` |
 | 配对协议 | `http://`（不是 HTTPS） |
 | 数据通道 | WebSocket 二进制消息 |
@@ -477,7 +477,7 @@ root 命令由**控制端**拼好，再交给被控端校验和执行。
 | `modifyHistory` | 清空被控端历史 |
 | `fileAccess` | 读/写/列文件 |
 
-策略文件：`~/Library/Application Support/RunProcess/remote_access.yml`（预览版为 `RunProcess-Beta`）。
+策略文件：`~/Library/Application Support/RunProcess-PTY/remote_access.yml`。
 
 - `allowedCapabilities` 是显式白名单。
 - `blockedWords` 在 shell token 化后匹配：空白和 `; | & ( ) { } \` $` 会切分 token，引号内不切；同时比较路径 basename。
@@ -511,7 +511,7 @@ root 命令由**控制端**拼好，再交给被控端校验和执行。
 
 被控端把每条远程命令追加为一行 JSON：
 
-`~/Library/Application Support/RunProcess/remote_audit.jsonl`
+`~/Library/Application Support/RunProcess-PTY/remote_audit.jsonl`
 
 字段：
 

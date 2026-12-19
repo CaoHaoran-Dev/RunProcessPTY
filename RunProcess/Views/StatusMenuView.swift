@@ -38,7 +38,7 @@ struct MenuBarExtraLabel: View {
     var body: some View {
         Image("MenuBarIcon")
             .renderingMode(.template)
-            .accessibilityLabel(Text("RunProcess"))
+            .accessibilityLabel(Text("RunProcess PTY"))
             .onReceive(NotificationCenter.default.publisher(for: .runProcessOpenWindow)) { note in
                 guard let id = note.object as? String else { return }
                 openWindow(id: id)

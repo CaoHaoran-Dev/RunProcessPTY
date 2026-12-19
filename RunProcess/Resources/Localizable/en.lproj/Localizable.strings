@@ -1,6 +1,6 @@
 /*
   Localizable.strings (English)
-  RunProcess
+  RunProcess PTY
 */
 
 /* ========== TextField ========== */
@@ -30,9 +30,9 @@
 "menu.history" = "Command History...";
 "menu.settings" = "Settings...";
 "menu.clear.history" = "Clear Command History";
-"menu.help" = "RunProcess Help";
+"menu.help" = "RunProcess PTY Help";
 "menu.check.updates" = "Check for Updates…";
-"menu.about" = "About RunProcess";
+"menu.about" = "About RunProcess PTY";
 "menu.quit" = "Quit";
 "menu.remote.title" = "Remote Connection";
 "menu.remote.local" = "Local";
@@ -92,10 +92,10 @@
 "error.explain.syntax" = "\n\n💡 Explanation: Shell syntax error. Check quotes, brackets, and special characters in the command.";
 
 /* ========== Window Titles ========== */
-"window.settings.title" = "RunProcess Settings";
-"window.about.title" = "About RunProcess";
-"window.help.title" = "RunProcess Help";
-"window.title.session" = "RunProcess - Session";
+"window.settings.title" = "RunProcess PTY Settings";
+"window.about.title" = "About RunProcess PTY";
+"window.help.title" = "RunProcess PTY Help";
+"window.title.session" = "RunProcess PTY - Session";
 
 /* ========== Settings — Categories ========== */
 "settings.category.general" = "General";
@@ -111,7 +111,7 @@
 
 /* ========== Settings — Subtitles ========== */
 "settings.general.subtitle" = "Configure the global shortcut and window behavior.";
-"settings.appearance.subtitle" = "Customize the look and feel of RunProcess.";
+"settings.appearance.subtitle" = "Customize the look and feel of RunProcess PTY.";
 "settings.session.subtitle" = "Control how commands are executed and persisted.";
 "settings.paths.subtitle" = "Set the default working directory and custom executable search paths.";
 "settings.sudo.subtitle" = "Configure root privilege execution.";
@@ -119,7 +119,7 @@
 "settings.workflows.subtitle" = "Define multi-line scripts for one-click execution.";
 "settings.remote.unsupported" = "Remote features require macOS 13 or later.";
 "settings.remote.subtitle" = "Manage and pair remote devices.";
-"settings.startup.subtitle" = "Control how RunProcess starts.";
+"settings.startup.subtitle" = "Control how RunProcess PTY starts.";
 "settings.updates.subtitle" = "Manage automatic updates and version information.";
 
 /* ========== Settings — General ========== */
@@ -127,7 +127,7 @@
 "settings.shortcut.hint" = "Press the shortcut field to record a new key combination.";
 "settings.window.hideOnDeactivate" = "Hide windows when the app loses focus";
 "settings.section.language" = "Language";
-"settings.language.hint" = "To use a different language for RunProcess:\nSystem Settings → General → Language & Region → Applications";
+"settings.language.hint" = "To use a different language for RunProcess PTY:\nSystem Settings → General → Language & Region → Applications";
 
 /* ========== Settings — Shortcut ========== */
 "shortcut.toggle.window.label" = "Show / Hide Window";
@@ -282,7 +282,7 @@
 
 /* ========== Settings — Startup ========== */
 "settings.startup.launchAtLogin" = "Launch at Login";
-"settings.startup.launchAtLogin.hint" = "RunProcess starts automatically when you log in.";
+"settings.startup.launchAtLogin.hint" = "RunProcess PTY starts automatically when you log in.";
 "settings.startup.launchAtLogin.unsupported" = "Requires macOS 13 or later.";
 "settings.startup.launchAtLogin.error" = "Could not update login item. Check System Settings → General → Login Items.";
 "settings.startup.hideOnLaunch" = "Hide window on launch";
@@ -292,10 +292,10 @@
 "settings.updates.currentVersion" = "Current Version";
 "settings.updates.currentVersion.hint" = "The version and build number of the running app.";
 "settings.updates.autoCheck" = "Automatically check for updates";
-"settings.updates.autoCheck.hint" = "RunProcess checks for new versions in the background once a day.";
+"settings.updates.autoCheck.hint" = "RunProcess PTY checks for new versions in the background once a day.";
 "settings.updates.autoDownload" = "Automatically download updates";
 "settings.updates.autoDownload.hint" = "Download new versions in the background. Installation still requires your confirmation.";
-"settings.updates.note" = "RunProcess uses Sparkle to deliver updates. Update packages are cryptographically signed and verified before installation. To check for updates manually, use Check for Updates (⌘U) in the menu bar.";
+"settings.updates.note" = "RunProcess PTY uses Sparkle to deliver updates. Update packages are cryptographically signed and verified before installation. To check for updates manually, use Check for Updates (⌘U) in the menu bar.";
 
 "settings.updates.channel" = "Update Channel";
 "updates.channel.github" = "GitHub Releases";
@@ -326,7 +326,7 @@
 "help.topic.aliases" = "Aliases";
 "help.topic.appearance" = "Appearance";
 
-"help.overview.p1" = "RunProcess is a Spotlight-style command launcher for macOS. Type a shell command, press Enter, see the output.";
+"help.overview.p1" = "RunProcess PTY is a Spotlight-style command launcher for macOS. Type a shell command, press Enter, see the output.";
 "help.overview.p2" = "It lives in the menu bar (❯_) and stays out of your way until you need it.";
 "help.overview.quick" = "Quick Reference";
 
@@ -340,7 +340,7 @@
 "help.shortcut.rerun" = "Re-run last command";
 "help.shortcut.settings" = "Open settings";
 "help.shortcut.hide" = "Hide window";
-"help.shortcut.quit" = "Quit RunProcess";
+"help.shortcut.quit" = "Quit RunProcess PTY";
 "help.shortcut.enter" = "Execute command";
 "help.shortcut.newline" = "Insert newline (multi-line input)";
 "help.shortcut.complete" = "Trigger completion popup";
@@ -350,7 +350,7 @@
 "help.tip.drag.desc" = "Drag any file into the input field. The path is inserted with proper escaping, ready to use as an argument.";
 
 "help.tip.app.title" = "Type a .app path";
-"help.tip.app.desc" = "If you type the path to an app bundle, RunProcess automatically prefixes it with open.";
+"help.tip.app.desc" = "If you type the path to an app bundle, RunProcess PTY automatically prefixes it with open.";
 "help.tip.app.example" = "Pressing Enter on this path launches Safari.";
 
 "help.tip.multiline.title" = "Multi-line commands";
@@ -388,7 +388,7 @@
 
 /* ========== App Intents ========== */
 "intent.runCommand.title" = "Run Command";
-"intent.runCommand.description" = "Execute a shell command in RunProcess and return its output.";
+"intent.runCommand.description" = "Execute a shell command in RunProcess PTY and return its output.";
 "intent.runCommand.shortTitle" = "Run Command";
 "intent.runCommand.parameter.command" = "Command";
 "intent.runCommand.parameter.runAsRoot" = "Run as root";

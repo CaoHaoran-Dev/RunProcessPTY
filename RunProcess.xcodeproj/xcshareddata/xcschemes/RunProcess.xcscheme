@@ -16,8 +16,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "AD17FC6A3035CC7A00A52CD6"
-               BuildableName = "RunProcess.app"
-               BlueprintName = "RunProcess"
+               BuildableName = "RunProcessPTY.app"
+               BlueprintName = "RunProcess PTY"
                ReferencedContainer = "container:RunProcess.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -58,8 +58,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "AD17FC6A3035CC7A00A52CD6"
-            BuildableName = "RunProcess.app"
-            BlueprintName = "RunProcess"
+            BuildableName = "RunProcessPTY.app"
+            BlueprintName = "RunProcess PTY"
             ReferencedContainer = "container:RunProcess.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -75,8 +75,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "AD17FC6A3035CC7A00A52CD6"
-            BuildableName = "RunProcess.app"
-            BlueprintName = "RunProcess"
+            BuildableName = "RunProcessPTY.app"
+            BlueprintName = "RunProcess PTY"
             ReferencedContainer = "container:RunProcess.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

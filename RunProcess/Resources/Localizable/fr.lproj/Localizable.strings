@@ -1,6 +1,6 @@
 /*
   Localizable.strings (Français)
-  RunProcess
+  RunProcess PTY
 */
 
 /* ========== TextField ========== */
@@ -30,9 +30,9 @@
 "menu.history" = "Historique des commandes...";
 "menu.settings" = "Réglages...";
 "menu.clear.history" = "Effacer l'historique des commandes";
-"menu.help" = "Aide de RunProcess";
+"menu.help" = "Aide de RunProcess PTY";
 "menu.check.updates" = "Rechercher les mises à jour…";
-"menu.about" = "À propos de RunProcess";
+"menu.about" = "À propos de RunProcess PTY";
 "menu.quit" = "Quitter";
 "menu.remote.title" = "Connexion distante";
 "menu.remote.local" = "Local";
@@ -92,10 +92,10 @@
 "error.explain.syntax" = "\n\n💡 Explication : erreur de syntaxe du shell. Vérifiez les guillemets, les crochets et les caractères spéciaux de la commande.";
 
 /* ========== Window Titles ========== */
-"window.settings.title" = "Réglages de RunProcess";
-"window.about.title" = "À propos de RunProcess";
-"window.help.title" = "Aide de RunProcess";
-"window.title.session" = "RunProcess - Session";
+"window.settings.title" = "Réglages de RunProcess PTY";
+"window.about.title" = "À propos de RunProcess PTY";
+"window.help.title" = "Aide de RunProcess PTY";
+"window.title.session" = "RunProcess PTY - Session";
 
 /* ========== Settings — Categories ========== */
 "settings.category.general" = "Général";
@@ -111,7 +111,7 @@
 
 /* ========== Settings — Subtitles ========== */
 "settings.general.subtitle" = "Configurez le raccourci global et le comportement des fenêtres.";
-"settings.appearance.subtitle" = "Personnalisez l'apparence de RunProcess.";
+"settings.appearance.subtitle" = "Personnalisez l'apparence de RunProcess PTY.";
 "settings.session.subtitle" = "Contrôlez la manière dont les commandes sont exécutées et conservées.";
 "settings.paths.subtitle" = "Définissez le dossier de travail par défaut et les chemins de recherche personnalisés des exécutables.";
 "settings.sudo.subtitle" = "Configurez l'exécution avec les privilèges root.";
@@ -119,7 +119,7 @@
 "settings.workflows.subtitle" = "Définissez des scripts multilignes exécutables en un clic.";
 "settings.remote.unsupported" = "Les fonctions distantes nécessitent macOS 13 ou ultérieur.";
 "settings.remote.subtitle" = "Gérez et associez des appareils distants.";
-"settings.startup.subtitle" = "Contrôlez le démarrage de RunProcess.";
+"settings.startup.subtitle" = "Contrôlez le démarrage de RunProcess PTY.";
 "settings.updates.subtitle" = "Gérez les mises à jour automatiques et les informations de version.";
 
 /* ========== Settings — General ========== */
@@ -127,7 +127,7 @@
 "settings.shortcut.hint" = "Cliquez sur le champ de raccourci pour enregistrer une nouvelle combinaison de touches.";
 "settings.window.hideOnDeactivate" = "Masquer les fenêtres lorsque l'app perd le focus";
 "settings.section.language" = "Langue";
-"settings.language.hint" = "Pour utiliser une autre langue pour RunProcess :\nRéglages Système → Général → Langue et région → Applications";
+"settings.language.hint" = "Pour utiliser une autre langue pour RunProcess PTY :\nRéglages Système → Général → Langue et région → Applications";
 
 /* ========== Settings — Shortcut ========== */
 "shortcut.toggle.window.label" = "Afficher / Masquer la fenêtre";
@@ -282,7 +282,7 @@
 
 /* ========== Settings — Startup ========== */
 "settings.startup.launchAtLogin" = "Lancer à l'ouverture de session";
-"settings.startup.launchAtLogin.hint" = "RunProcess démarre automatiquement à l'ouverture de votre session.";
+"settings.startup.launchAtLogin.hint" = "RunProcess PTY démarre automatiquement à l'ouverture de votre session.";
 "settings.startup.launchAtLogin.unsupported" = "Nécessite macOS 13 ou ultérieur.";
 "settings.startup.launchAtLogin.error" = "Impossible de mettre à jour l'élément d'ouverture de session. Vérifiez Réglages Système → Général → Ouverture de session.";
 "settings.startup.hideOnLaunch" = "Masquer la fenêtre au démarrage";
@@ -292,10 +292,10 @@
 "settings.updates.currentVersion" = "Version actuelle";
 "settings.updates.currentVersion.hint" = "La version et le numéro de build de l'app en cours d'exécution.";
 "settings.updates.autoCheck" = "Rechercher automatiquement les mises à jour";
-"settings.updates.autoCheck.hint" = "RunProcess recherche les nouvelles versions en arrière-plan une fois par jour.";
+"settings.updates.autoCheck.hint" = "RunProcess PTY recherche les nouvelles versions en arrière-plan une fois par jour.";
 "settings.updates.autoDownload" = "Télécharger automatiquement les mises à jour";
 "settings.updates.autoDownload.hint" = "Télécharge les nouvelles versions en arrière-plan. L'installation nécessite toujours votre confirmation.";
-"settings.updates.note" = "RunProcess utilise Sparkle pour distribuer les mises à jour. Les paquets de mise à jour sont signés cryptographiquement et vérifiés avant l'installation. Pour rechercher manuellement les mises à jour, utilisez Rechercher les mises à jour (⌘U) dans la barre des menus.";
+"settings.updates.note" = "RunProcess PTY utilise Sparkle pour distribuer les mises à jour. Les paquets de mise à jour sont signés cryptographiquement et vérifiés avant l'installation. Pour rechercher manuellement les mises à jour, utilisez Rechercher les mises à jour (⌘U) dans la barre des menus.";
 
 "settings.updates.channel" = "Canal de mise à jour";
 "updates.channel.github" = "GitHub Releases";
@@ -326,7 +326,7 @@
 "help.topic.aliases" = "Alias";
 "help.topic.appearance" = "Apparence";
 
-"help.overview.p1" = "RunProcess est un lanceur de commandes de type Spotlight pour macOS. Saisissez une commande shell, appuyez sur Entrée et consultez la sortie.";
+"help.overview.p1" = "RunProcess PTY est un lanceur de commandes de type Spotlight pour macOS. Saisissez une commande shell, appuyez sur Entrée et consultez la sortie.";
 "help.overview.p2" = "Il réside dans la barre des menus (❯_) et reste discret jusqu'à ce que vous en ayez besoin.";
 "help.overview.quick" = "Référence rapide";
 
@@ -340,7 +340,7 @@
 "help.shortcut.rerun" = "Relancer la dernière commande";
 "help.shortcut.settings" = "Ouvrir les réglages";
 "help.shortcut.hide" = "Masquer la fenêtre";
-"help.shortcut.quit" = "Quitter RunProcess";
+"help.shortcut.quit" = "Quitter RunProcess PTY";
 "help.shortcut.enter" = "Exécuter la commande";
 "help.shortcut.newline" = "Insérer un saut de ligne (saisie multiligne)";
 "help.shortcut.complete" = "Ouvrir la fenêtre de complétion";
@@ -350,7 +350,7 @@
 "help.tip.drag.desc" = "Glissez n'importe quel fichier dans le champ de saisie. Le chemin est inséré avec l'échappement approprié, prêt à être utilisé comme argument.";
 
 "help.tip.app.title" = "Saisir un chemin .app";
-"help.tip.app.desc" = "Si vous saisissez le chemin d'un paquet d'app, RunProcess le préfixe automatiquement par open.";
+"help.tip.app.desc" = "Si vous saisissez le chemin d'un paquet d'app, RunProcess PTY le préfixe automatiquement par open.";
 "help.tip.app.example" = "Appuyer sur Entrée sur ce chemin lance Safari.";
 
 "help.tip.multiline.title" = "Commandes multilignes";
@@ -388,7 +388,7 @@
 
 /* ========== App Intents ========== */
 "intent.runCommand.title" = "Exécuter une commande";
-"intent.runCommand.description" = "Exécute une commande shell dans RunProcess et renvoie sa sortie.";
+"intent.runCommand.description" = "Exécute une commande shell dans RunProcess PTY et renvoie sa sortie.";
 "intent.runCommand.shortTitle" = "Exécuter une commande";
 "intent.runCommand.parameter.command" = "Commande";
 "intent.runCommand.parameter.runAsRoot" = "Exécuter en tant que root";

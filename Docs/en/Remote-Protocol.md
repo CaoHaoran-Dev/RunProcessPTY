@@ -22,7 +22,7 @@ The protocol is implemented in the app plus the `RemoteLinkKit` package. The app
 | Host WebSocket port | `52731` (default, TCP) |
 | Host pairing port | `52732` (default, HTTP/1.1) |
 | WebSocket path | `/ws` (client default; the host currently accepts any path) |
-| Bonjour service | `_runprocess._tcp` |
+| Bonjour service | `_runprocess-pty._tcp` |
 | Bonjour TXT | `version=2`, `name=<host name>`, `serverId=<stable UUID>` |
 | Pairing scheme | `http://` (not HTTPS) |
 | Data channel | WebSocket binary messages |
@@ -479,7 +479,7 @@ Capabilities (all default **deny**):
 | `modifyHistory` | Clear host history |
 | `fileAccess` | Read/write/list files |
 
-Policy file: `~/Library/Application Support/RunProcess/remote_access.yml` (or `RunProcess-Beta`).
+Policy file: `~/Library/Application Support/RunProcess-PTY/remote_access.yml`.
 
 - `allowedCapabilities` is an explicit allow-list.
 - `blockedWords` are matched after shell tokenization: whitespace and `; | & ( ) { } \` $` split tokens; quotes are respected; path basenames are also compared.
@@ -513,7 +513,7 @@ Remote aliases, workflows and history belong to the host. The client's local `al
 
 The host appends a JSON object per executed remote command to:
 
-`~/Library/Application Support/RunProcess/remote_audit.jsonl`
+`~/Library/Application Support/RunProcess-PTY/remote_audit.jsonl`
 
 Fields:
 
@@ -637,4 +637,3 @@ Client                                      Host
   |<------------- encrypted output frames -----|
   |<------------- encrypted done/error --------|
 ```
-
