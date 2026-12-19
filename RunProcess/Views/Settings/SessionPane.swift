@@ -10,45 +10,65 @@ import SwiftUI
 struct SessionPane: View {
     @State private var sessionModeEnabled = AppSettings.sessionModeEnabled
     @State private var ptyEnabled = AppSettings.ptyEnabled
+    @State private var ptyInteractionEnabled = AppSettings.ptyInteractionEnabled
     @State private var isZsh = AppSettings.isZshShell
 
     var body: some View {
-        Section {
-            Toggle(NSLocalizedString("settings.session.enabled", comment: ""), isOn: $sessionModeEnabled)
-                .font(.system(size: 13))
-                .disabled(!isZsh)
-                .onChange(of: sessionModeEnabled) { enabled in
-                    AppSettings.sessionModeEnabled = enabled
+        Group {
+            Section {
+                Toggle(NSLocalizedString("settings.session.enabled", comment: ""), isOn: $sessionModeEnabled)
+                    .font(.system(size: 13))
+                    .disabled(!isZsh)
+                    .onChange(of: sessionModeEnabled) { enabled in
+                        AppSettings.sessionModeEnabled = enabled
+                    }
+
+                Text(NSLocalizedString("settings.session.description", comment: ""))
+                    .font(.system(size: 11))
+                    .foregroundColor(.secondary)
+
+                if !isZsh {
+                    Text(NSLocalizedString("settings.session.requiresZsh", comment: ""))
+                        .font(.system(size: 11))
+                        .foregroundColor(.orange)
                 }
 
-            Text(NSLocalizedString("settings.session.description", comment: ""))
-                .font(.system(size: 11))
-                .foregroundColor(.secondary)
-
-            if !isZsh {
-                Text(NSLocalizedString("settings.session.requiresZsh", comment: ""))
+                Text(NSLocalizedString("settings.session.new.window.hint", comment: ""))
                     .font(.system(size: 11))
-                    .foregroundColor(.orange)
+                    .foregroundColor(.secondary)
             }
 
-            Text(NSLocalizedString("settings.session.new.window.hint", comment: ""))
-                .font(.system(size: 11))
-                .foregroundColor(.secondary)
+            Section {
+                Toggle(NSLocalizedString("settings.pty.enabled", comment: ""), isOn: $ptyEnabled)
+                    .font(.system(size: 13))
+                    .onChange(of: ptyEnabled) { enabled in
+                        AppSettings.ptyEnabled = enabled
+                    }
 
-            Toggle(NSLocalizedString("settings.pty.enabled", comment: ""), isOn: $ptyEnabled)
-                .font(.system(size: 13))
-                .onChange(of: ptyEnabled) { enabled in
-                    AppSettings.ptyEnabled = enabled
-                }
+                Text(NSLocalizedString("settings.pty.hint", comment: ""))
+                    .font(.system(size: 11))
+                    .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
 
-            Text(NSLocalizedString("settings.pty.hint", comment: ""))
-                .font(.system(size: 11))
-                .foregroundColor(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+                Toggle(NSLocalizedString("settings.pty.interaction", comment: ""), isOn: $ptyInteractionEnabled)
+                    .font(.system(size: 13))
+                    .disabled(!ptyEnabled)
+                    .onChange(of: ptyInteractionEnabled) { enabled in
+                        AppSettings.ptyInteractionEnabled = enabled
+                    }
+
+                Text(NSLocalizedString("settings.pty.interaction.hint", comment: ""))
+                    .font(.system(size: 11))
+                    .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } header: {
+                Text(NSLocalizedString("settings.pty.header", comment: ""))
+            }
         }
         .onAppear {
             isZsh = AppSettings.isZshShell
             ptyEnabled = AppSettings.ptyEnabled
+            ptyInteractionEnabled = AppSettings.ptyInteractionEnabled
             if !isZsh {
                 sessionModeEnabled = false
             }
