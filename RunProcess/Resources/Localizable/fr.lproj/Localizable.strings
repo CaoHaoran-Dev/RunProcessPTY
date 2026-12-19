@@ -131,7 +131,7 @@
 
 "settings.pty.header" = "PTY";
 "settings.pty.enabled" = "Mode PTY";
-"settings.pty.hint" = "Exécute les commandes locales dans un pseudo-terminal (PTY) pour prendre en charge les commandes nécessitant un TTY et la sortie terminal. Le mode session reste prioritaire s’il est activé.";
+"settings.pty.hint" = "Nécessite d’abord le mode session. Les commandes locales de session s’exécutent dans un pseudo-terminal (PTY) pour permettre aux programmes interactifs comme nano et vim. S’applique uniquement aux nouvelles fenêtres.";
 "settings.pty.interaction" = "Interaction PTY-PTY";
 "settings.pty.interaction.hint" = "Interrupteur expérimental réservé à l’interaction distante PTY-PTY. Il est enregistré pour l’instant et ne modifie pas les connexions distantes existantes.";
 

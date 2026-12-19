@@ -33,7 +33,9 @@ struct ContentView: View {
 
     var body: some View {
         Group {
-            if uiMode == .classic {
+            if viewModel.isTerminalActive {
+                terminalLayout
+            } else if uiMode == .classic {
                 classicLayout
             } else {
                 liteLayout
@@ -91,8 +93,10 @@ struct ContentView: View {
             restoreInputFocus()
         }
         .onChange(of: contentHeight) { newHeight in
-            guard uiMode == .lite else { return }
             viewModel.session?.setContentHeight(newHeight)
+        }
+        .onChange(of: viewModel.isTerminalActive) { active in
+            if !active { restoreInputFocus() }
         }
         // 👇 新增：监听菜单栏切换远程主机的广播
         .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("RemoteHostDidChange"))) { notification in
@@ -117,13 +121,23 @@ struct ContentView: View {
     }
 
     private var contentHeight: CGFloat {
-        if uiMode == .classic {
+        if viewModel.isTerminalActive {
+            return 420
+        } else if uiMode == .classic {
             return viewModel.outputText.isEmpty ? 140 : 120 + outputHeight
         } else {
             return viewModel.outputText.isEmpty
                 ? 56
                 : 56 + outputHeight + 24
         }
+    }
+
+    // MARK: - Interactive PTY
+    private var terminalLayout: some View {
+        TerminalView(viewModel: viewModel)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .padding(12)
     }
 
     // MARK: - Classic

@@ -16,6 +16,17 @@ nonisolated final class PTYCommandRunner: @unchecked Sendable {
     /// 单次执行的句柄，用于取消。
     final class Execution: @unchecked Sendable {
         fileprivate let token = UUID()
+        fileprivate var run: Run?
+
+        /// 向 PTY 写入键盘输入。
+        func write(_ data: Data) {
+            run?.write(data)
+        }
+
+        /// 调整 PTY 窗口大小（行列数）。
+        func resize(cols: Int, rows: Int) {
+            run?.resize(cols: cols, rows: rows)
+        }
     }
 
     private let maxOutputSize = 10 * 1024 * 1024
@@ -33,13 +44,14 @@ nonisolated final class PTYCommandRunner: @unchecked Sendable {
                  extraPath: String,
                  timeout: TimeInterval = 10.0,
                  onOutput: ((String) -> Void)? = nil,
+                 onData: ((Data) -> Void)? = nil,
                  completion: @escaping (Result<String, Error>) -> Void) -> Execution {
         let execution = Execution()
         let token = execution.token
 
         var masterFD: Int32 = -1
         var slaveFD: Int32 = -1
-        var window = winsize(ws_row: 40, ws_col: 120, ws_xpixel: 0, ws_ypixel: 0)
+        var window = winsize(ws_row: 24, ws_col: 80, ws_xpixel: 0, ws_ypixel: 0)
         guard openpty(&masterFD, &slaveFD, nil, nil, &window) == 0 else {
             let code = errno
             let message = String(cString: strerror(code))
@@ -61,8 +73,8 @@ nonisolated final class PTYCommandRunner: @unchecked Sendable {
         task.standardError = slaveHandle
 
         var environment = ProcessInfo.processInfo.environment
-        if environment["TERM"]?.isEmpty ?? true { environment["TERM"] = "xterm-256color" }
-        if environment["COLORTERM"]?.isEmpty ?? true { environment["COLORTERM"] = "truecolor" }
+        environment["TERM"] = "xterm-256color"
+        environment["COLORTERM"] = "truecolor"
         task.environment = environment
 
         let masterHandle = FileHandle(fileDescriptor: masterFD, closeOnDealloc: true)
@@ -73,9 +85,11 @@ nonisolated final class PTYCommandRunner: @unchecked Sendable {
             timeout: timeout,
             maxOutputSize: maxOutputSize,
             onOutput: onOutput,
+            onData: onData,
             completion: completion,
             onFinish: { [weak self] token in self?.remove(token) }
         )
+        execution.run = run
         run.attachHandlers()
         lock.withLock { runs[token] = run }
 
@@ -125,6 +139,7 @@ private nonisolated final class Run: @unchecked Sendable {
     private let timeout: TimeInterval
     private let maxOutputSize: Int
     private let onOutput: ((String) -> Void)?
+    private let onData: ((Data) -> Void)?
     private let completion: (Result<String, Error>) -> Void
     private let onFinish: (UUID) -> Void
 
@@ -146,6 +161,7 @@ private nonisolated final class Run: @unchecked Sendable {
          timeout: TimeInterval,
          maxOutputSize: Int,
          onOutput: ((String) -> Void)?,
+         onData: ((Data) -> Void)?,
          completion: @escaping (Result<String, Error>) -> Void,
          onFinish: @escaping (UUID) -> Void) {
         self.token = token
@@ -154,6 +170,7 @@ private nonisolated final class Run: @unchecked Sendable {
         self.timeout = timeout
         self.maxOutputSize = maxOutputSize
         self.onOutput = onOutput
+        self.onData = onData
         self.completion = completion
         self.onFinish = onFinish
     }
@@ -200,6 +217,7 @@ private nonisolated final class Run: @unchecked Sendable {
     }
 
     func armTimeout() {
+        guard timeout.isFinite, timeout > 0 else { return }
         let work = DispatchWorkItem { [weak self] in
             guard let self else { return }
             self.queue.async {
@@ -241,6 +259,31 @@ private nonisolated final class Run: @unchecked Sendable {
         }
     }
 
+    func write(_ data: Data) {
+        queue.async {
+            guard !self.finished, !self.exited, !data.isEmpty else { return }
+            try? self.masterHandle.write(contentsOf: data)
+        }
+    }
+
+    func resize(cols: Int, rows: Int) {
+        guard cols > 0, rows > 0 else { return }
+        queue.async {
+            guard !self.finished, !self.exited else { return }
+            var window = winsize(
+                ws_row: UInt16(clamping: rows),
+                ws_col: UInt16(clamping: cols),
+                ws_xpixel: 0,
+                ws_ypixel: 0
+            )
+            _ = ioctl(self.masterHandle.fileDescriptor, TIOCSWINSZ, &window)
+            let pid = self.task.processIdentifier
+            if pid > 0 {
+                kill(-pid, SIGWINCH)
+            }
+        }
+    }
+
     private func append(_ data: Data) {
         guard !data.isEmpty else { return }
         if !truncated, output.count + data.count <= maxOutputSize {
@@ -256,6 +299,9 @@ private nonisolated final class Run: @unchecked Sendable {
         if !truncated, let onOutput {
             let text = String(decoding: data, as: UTF8.self)
             DispatchQueue.main.async { onOutput(text) }
+        }
+        if !truncated, let onData {
+            DispatchQueue.main.async { onData(data) }
         }
     }
 

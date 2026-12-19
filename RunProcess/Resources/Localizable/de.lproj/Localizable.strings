@@ -131,7 +131,7 @@
 
 "settings.pty.header" = "PTY";
 "settings.pty.enabled" = "PTY-Modus";
-"settings.pty.hint" = "Führt lokale Befehle in einem Pseudo-Terminal (PTY) aus, damit TTY-abhängige Befehle und Terminalausgaben funktionieren. Der Sitzungsmodus hat Vorrang, wenn er aktiviert ist.";
+"settings.pty.hint" = "Erfordert zuerst den Sitzungsmodus. Lokale Sitzungsbefehle laufen dann in einem Pseudo-Terminal (PTY), damit interaktive Programme wie nano und vim funktionieren. Gilt nur für neu geöffnete Fenster.";
 "settings.pty.interaction" = "PTY-zu-PTY-Interaktion";
 "settings.pty.interaction.hint" = "Experimenteller Schalter für die spätere PTY-zu-PTY-Interaktion. Er wird vorerst nur gespeichert und ändert bestehende Remote-Verbindungen nicht.";
 

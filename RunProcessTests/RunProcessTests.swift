@@ -165,16 +165,24 @@ final class AppSettingsTests: XCTestCase {
     }
 
     func testPTYSettingsRoundTrip() {
+        let oldSession = AppSettings.sessionModeEnabled
         let oldPTY = AppSettings.ptyEnabled
         let oldInteraction = AppSettings.ptyInteractionEnabled
         defer {
+            AppSettings.sessionModeEnabled = oldSession
             AppSettings.ptyEnabled = oldPTY
             AppSettings.ptyInteractionEnabled = oldInteraction
         }
+        AppSettings.sessionModeEnabled = true
         AppSettings.ptyEnabled = true
         AppSettings.ptyInteractionEnabled = true
         XCTAssertTrue(AppSettings.ptyEnabled)
         XCTAssertTrue(AppSettings.ptyInteractionEnabled)
+
+        AppSettings.sessionModeEnabled = false
+        XCTAssertFalse(AppSettings.ptyEnabled, "PTY requires Session Mode")
+        AppSettings.sessionModeEnabled = true
+
         AppSettings.ptyEnabled = false
         AppSettings.ptyInteractionEnabled = false
         XCTAssertFalse(AppSettings.ptyEnabled)
@@ -218,6 +226,35 @@ final class PTYCommandRunnerTests: XCTestCase {
                 XCTFail("PTY execution failed: \(error)")
             }
         }
+    }
+}
+
+// MARK: - Terminal Emulator
+
+final class TerminalEmulatorTests: XCTestCase {
+
+    func testPlainTextAndCursorPositioning() {
+        let terminal = TerminalEmulator(cols: 20, rows: 4)
+        terminal.feed(Data("hello\r\nworld".utf8))
+        let rendered = terminal.render().string
+        XCTAssertTrue(rendered.contains("hello"))
+        XCTAssertTrue(rendered.contains("world"))
+
+        terminal.feed(Data("\u{1B}[2;1HX".utf8))
+        let updated = terminal.render().string
+        XCTAssertTrue(updated.contains("Xorld"))
+    }
+
+    func testAlternateScreenRestoresMainScreen() {
+        let terminal = TerminalEmulator(cols: 20, rows: 4)
+        terminal.feed(Data("main".utf8))
+        terminal.feed(Data("\u{1B}[?1049h\u{1B}[HALT".utf8))
+        XCTAssertTrue(terminal.render().string.contains("ALT"))
+
+        terminal.feed(Data("\u{1B}[?1049l".utf8))
+        let restored = terminal.render().string
+        XCTAssertTrue(restored.contains("main"))
+        XCTAssertFalse(restored.contains("ALT"))
     }
 }
 

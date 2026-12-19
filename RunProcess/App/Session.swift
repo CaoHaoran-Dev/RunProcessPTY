@@ -93,7 +93,7 @@ final class Session {
         viewModel.session = self
 
         if effectiveSessionMode {
-            let shell = PersistentShell(initialCWD: initialCWD)
+            let shell = PersistentShell(initialCWD: initialCWD, usesPTY: AppSettings.ptyEnabled)
             shell.onCWDChange = { [weak self] cwd in
                 self?.currentWorkingDirectory = cwd
                 self?.updateWindowTitle()
@@ -323,12 +323,32 @@ final class Session {
             }
             sudoAuth.executeSudo(command, password: password, timeout: 10.0, completion: completion)
         } else if usesSessionMode, let shell = persistentShell {
-            shell.execute(command, timeout: 10.0) { result in
-                switch result {
-                case .success(let r): completion(.success(r.output))
-                case .failure(let e): completion(.failure(e))
-                }
+            let interactive = AppSettings.ptyEnabled && CommandPreprocessor.isInteractive(command)
+            if interactive {
+                viewModel.beginInteractiveTerminal(
+                    onInput: { [weak shell] data in shell?.writeInput(data) },
+                    onResize: { [weak shell] cols, rows in shell?.resize(cols: cols, rows: rows) }
+                )
             }
+            shell.execute(
+                command,
+                timeout: interactive ? 0 : 10.0,
+                interactive: interactive,
+                onData: interactive ? { [weak self] data in
+                    self?.viewModel.feedTerminal(data)
+                } : nil,
+                completion: { [weak self] result in
+                    DispatchQueue.main.async {
+                        if interactive {
+                            self?.viewModel.endInteractiveTerminal()
+                        }
+                        switch result {
+                        case .success(let r): completion(.success(r.output))
+                        case .failure(let e): completion(.failure(e))
+                        }
+                    }
+                }
+            )
         } else if AppSettings.ptyEnabled {
             executeWithPTY(command, timeout: 10.0, onOutput: onOutput, completion: completion)
         } else {
@@ -347,19 +367,34 @@ final class Session {
             extraPath = ""
         }
 
+        let interactive = CommandPreprocessor.isInteractive(command)
         let execution = PTYCommandRunner.shared.execute(
             command,
             shellPath: AppSettings.resolvedShellPath,
             workingDirectory: AppSettings.resolvedWorkingDirectory,
             extraPath: extraPath,
-            timeout: timeout,
-            onOutput: onOutput,
+            timeout: interactive ? 0 : timeout,
+            onOutput: interactive ? nil : onOutput,
+            onData: interactive ? { [weak self] data in
+                DispatchQueue.main.async { self?.viewModel.feedTerminal(data) }
+            } : nil,
             completion: { [weak self] result in
                 self?.activePTYLock.withLock { self?.activePTYExecution = nil }
-                DispatchQueue.main.async { completion(result) }
+                DispatchQueue.main.async {
+                    if interactive {
+                        self?.viewModel.endInteractiveTerminal()
+                    }
+                    completion(result)
+                }
             }
         )
         activePTYLock.withLock { activePTYExecution = execution }
+        if interactive {
+            viewModel.beginInteractiveTerminal(
+                onInput: { execution.write($0) },
+                onResize: { cols, rows in execution.resize(cols: cols, rows: rows) }
+            )
+        }
     }
 
     private func executeWithSelectedShell(_ command: String, timeout: TimeInterval,
@@ -531,7 +566,7 @@ final class Session {
             self.viewModel.showSessionResetNotice()
 
             let cwd = AppSettings.resolvedWorkingDirectory
-            let shell = PersistentShell(initialCWD: cwd)
+            let shell = PersistentShell(initialCWD: cwd, usesPTY: AppSettings.ptyEnabled)
             shell.onCWDChange = { [weak self] cwd in
                 self?.currentWorkingDirectory = cwd
                 self?.updateWindowTitle()

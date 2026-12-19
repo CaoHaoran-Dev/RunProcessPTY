@@ -131,7 +131,7 @@
 
 "settings.pty.header" = "PTY";
 "settings.pty.enabled" = "PTY Mode";
-"settings.pty.hint" = "Run local commands in a pseudo-terminal (PTY) so TTY-dependent commands and terminal output work. Session Mode still takes precedence when enabled.";
+"settings.pty.hint" = "Requires Session Mode. Runs local session commands in a pseudo-terminal (PTY) so interactive programs such as nano and vim can work. Only affects newly opened windows.";
 "settings.pty.interaction" = "PTY-to-PTY Interaction";
 "settings.pty.interaction.hint" = "Experimental switch reserved for PTY-to-PTY remote interaction. It is stored now and does not change existing remote connections.";
 

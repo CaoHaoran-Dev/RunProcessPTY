@@ -11,7 +11,6 @@ internal import AppKit
 
 struct GeneralPane: View {
     @State private var hideOnDeactivate = AppSettings.hideOnDeactivate
-    @State private var ptyEnabled = AppSettings.ptyEnabled
     @State private var ptyInteractionEnabled = AppSettings.ptyInteractionEnabled
 
     @State private var shells: [ShellStore.Entry] = ShellStore.shared.availableShells()
@@ -39,15 +38,6 @@ struct GeneralPane: View {
 
             // PTY
             Section {
-                Toggle(NSLocalizedString("settings.pty.enabled", comment: ""), isOn: $ptyEnabled)
-                    .font(.system(size: 13))
-                    .onChange(of: ptyEnabled) { AppSettings.ptyEnabled = $0 }
-
-                Text(NSLocalizedString("settings.pty.hint", comment: ""))
-                    .font(.system(size: 11))
-                    .foregroundColor(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-
                 Toggle(NSLocalizedString("settings.pty.interaction", comment: ""), isOn: $ptyInteractionEnabled)
                     .font(.system(size: 13))
                     .onChange(of: ptyInteractionEnabled) { AppSettings.ptyInteractionEnabled = $0 }
