@@ -10,7 +10,6 @@ import SwiftUI
 struct SessionPane: View {
     @State private var sessionModeEnabled = AppSettings.sessionModeEnabled
     @State private var ptyEnabled = AppSettings.ptyEnabled
-    @State private var ptyInteractionEnabled = AppSettings.ptyInteractionEnabled
     @State private var isZsh = AppSettings.isZshShell
 
     var body: some View {
@@ -49,18 +48,6 @@ struct SessionPane: View {
                     .font(.system(size: 11))
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-
-                Toggle(NSLocalizedString("settings.pty.interaction", comment: ""), isOn: $ptyInteractionEnabled)
-                    .font(.system(size: 13))
-                    .disabled(!ptyEnabled)
-                    .onChange(of: ptyInteractionEnabled) { enabled in
-                        AppSettings.ptyInteractionEnabled = enabled
-                    }
-
-                Text(NSLocalizedString("settings.pty.interaction.hint", comment: ""))
-                    .font(.system(size: 11))
-                    .foregroundColor(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
             } header: {
                 Text(NSLocalizedString("settings.pty.header", comment: ""))
             }
@@ -68,7 +55,6 @@ struct SessionPane: View {
         .onAppear {
             isZsh = AppSettings.isZshShell
             ptyEnabled = AppSettings.ptyEnabled
-            ptyInteractionEnabled = AppSettings.ptyInteractionEnabled
             if !isZsh {
                 sessionModeEnabled = false
             }

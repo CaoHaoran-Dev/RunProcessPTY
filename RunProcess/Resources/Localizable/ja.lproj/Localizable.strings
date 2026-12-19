@@ -132,8 +132,6 @@
 "settings.pty.header" = "PTY";
 "settings.pty.enabled" = "PTY モード";
 "settings.pty.hint" = "ローカルコマンドを疑似端末（PTY）で実行し、nano や vim などの対話型プログラムを動作させます。セッションモードは不要です。セッションモードが有効な場合、新しく開くセッションウィンドウも PTY シェルを使用します。";
-"settings.pty.interaction" = "PTY 間インタラクション";
-"settings.pty.interaction.hint" = "PTY 間のリモートインタラクション用の実験的なスイッチです。現在は設定を保存するだけで、既存のリモート接続には影響しません。";
 "terminal.input.hint" = "PTY 入力 ⇄ RunProcess 入力";
 "terminal.toggle.input" = "入力を切り替え (⌘I)";
 

@@ -132,8 +132,6 @@
 "settings.pty.header" = "PTY";
 "settings.pty.enabled" = "PTY 模式";
 "settings.pty.hint" = "在偽終端（PTY）中執行本機命令，nano、vim 等互動式程式可以正常運作。無需開啟工作階段模式；開啟工作階段模式時，新開啟的工作階段視窗也會使用 PTY shell。";
-"settings.pty.interaction" = "PTY 與 PTY 互動";
-"settings.pty.interaction.hint" = "實驗性的 PTY 與 PTY 遠端互動開關；目前僅儲存設定，不影響原有遠端連線。";
 "terminal.input.hint" = "PTY 輸入 ⇄ RunProcess 輸入";
 "terminal.toggle.input" = "切換輸入 (⌘I)";
 

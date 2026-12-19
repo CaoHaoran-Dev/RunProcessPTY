@@ -98,7 +98,6 @@ enum AppSettings {
 
         // PTY
         static var ptyEnabled: String              { keyPrefix + "pty.enabled" }
-        static var ptyInteractionEnabled: String   { keyPrefix + "pty.interaction.enabled" }
 
         // 远程控制
         static var allowRemoteControl: String      { keyPrefix + "remote.allowControl" }
@@ -329,12 +328,6 @@ enum AppSettings {
     static var ptyEnabled: Bool {
         get { defaults.bool(forKey: Keys.ptyEnabled) }
         set { defaults.set(newValue, forKey: Keys.ptyEnabled) }
-    }
-
-    /// PTY 与 PTY 交互开关。当前仅保存配置，尚未改变原有远程连接行为。
-    static var ptyInteractionEnabled: Bool {
-        get { defaults.bool(forKey: Keys.ptyInteractionEnabled) }
-        set { defaults.set(newValue, forKey: Keys.ptyInteractionEnabled) }
     }
 
     /// 由更新渠道推导出的 appcast 地址，通过 SPUUpdaterDelegate 交给 Sparkle；
